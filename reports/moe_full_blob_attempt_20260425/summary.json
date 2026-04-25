@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-04-25T10:21:01.931736",
+  "full_blob_download_status": "failed",
+  "attempts": [
+    "git lfs pull from hf-mirror.com: DNS failure for cas-bridge.xethub.hf-mirror.org",
+    "git lfs pull from huggingface.co: connection to huggingface.co:443 timed out / hung without downloading",
+    "hosts mapping cas-bridge.xethub.hf-mirror.org to cas-bridge.xethub.hf.co CloudFront IP: TLS handshake failure",
+    "MoE-only git lfs pull from both mirror and official remote: failed/hung, no files replaced pointers"
+  ],
+  "synthetic_probe": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_synthetic_full_axes_probe_20260425.json",
+  "synthetic_rows_completed": 16,
+  "synthetic_all_completed": false,
+  "synthetic_last_seq": 80,
+  "synthetic_failures": [],
+  "conclusion": "Full real-blob correctness is still not testable in this environment. Synthetic full-axis probe shows M23a can match baseline on completed seq_lens but has severe performance pathologies for some T>1 cases."
+}
