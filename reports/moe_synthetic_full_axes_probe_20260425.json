@@ -1,0 +1,181 @@
+{
+  "task": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "rows": [
+    {
+      "seq_len": 1,
+      "axes": {
+        "seq_len": 1
+      },
+      "baseline_once_s": 0.8237046524882317,
+      "candidate_once_s": 0.05867389589548111,
+      "max_abs": 0.0,
+      "matched_ratio": 1.0,
+      "ok": true
+    },
+    {
+      "seq_len": 7,
+      "axes": {
+        "seq_len": 7
+      },
+      "baseline_once_s": 0.8594028651714325,
+      "candidate_once_s": 0.0008572842925786972,
+      "max_abs": 0.0,
+      "matched_ratio": 1.0,
+      "ok": true
+    },
+    {
+      "seq_len": 14,
+      "axes": {
+        "seq_len": 14
+      },
+      "baseline_once_s": 0.005355305969715118,
+      "candidate_once_s": 0.0018405243754386902,
+      "max_abs": 0.0,
+      "matched_ratio": 1.0,
+      "ok": true
+    },
+    {
+      "seq_len": 15,
+      "axes": {
+        "seq_len": 15
+      },
+      "baseline_once_s": 0.9143886268138885,
+      "candidate_once_s": 5.3303228225559,
+      "max_abs": 512.0,
+      "matched_ratio": 0.9999441964285715,
+      "ok": true
+    },
+    {
+      "seq_len": 16,
+      "axes": {
+        "seq_len": 16
+      },
+      "baseline_once_s": 0.019700851291418076,
+      "candidate_once_s": 2.264395046979189,
+      "max_abs": 512.0,
+      "matched_ratio": 0.9999564034598214,
+      "ok": true
+    },
+    {
+      "seq_len": 32,
+      "axes": {
+        "seq_len": 32
+      },
+      "baseline_once_s": 0.03702864050865173,
+      "candidate_once_s": 1.4903579037636518,
+      "max_abs": 256.0,
+      "matched_ratio": 0.9999956403459821,
+      "ok": true
+    },
+    {
+      "seq_len": 52,
+      "axes": {
+        "seq_len": 52
+      },
+      "baseline_once_s": 0.03266403637826443,
+      "candidate_once_s": 18.69026036001742,
+      "max_abs": 1024.0,
+      "matched_ratio": 0.9999409769917582,
+      "ok": true
+    },
+    {
+      "seq_len": 53,
+      "axes": {
+        "seq_len": 53
+      },
+      "baseline_once_s": 0.006570504978299141,
+      "candidate_once_s": 0.0008470639586448669,
+      "max_abs": 0.0,
+      "matched_ratio": 1.0,
+      "ok": true
+    },
+    {
+      "seq_len": 54,
+      "axes": {
+        "seq_len": 54
+      },
+      "baseline_once_s": 0.0070040542632341385,
+      "candidate_once_s": 0.0009503811597824097,
+      "max_abs": 0.0,
+      "matched_ratio": 1.0,
+      "ok": true
+    },
+    {
+      "seq_len": 55,
+      "axes": {
+        "seq_len": 55
+      },
+      "baseline_once_s": 0.007439456880092621,
+      "candidate_once_s": 0.000993344932794571,
+      "max_abs": 0.0,
+      "matched_ratio": 1.0,
+      "ok": true
+    },
+    {
+      "seq_len": 56,
+      "axes": {
+        "seq_len": 56
+      },
+      "baseline_once_s": 0.03676929138600826,
+      "candidate_once_s": 18.595956018194556,
+      "max_abs": 1024.0,
+      "matched_ratio": 0.9999551578443877,
+      "ok": true
+    },
+    {
+      "seq_len": 57,
+      "axes": {
+        "seq_len": 57
+      },
+      "baseline_once_s": 0.006415467709302902,
+      "candidate_once_s": 0.0007322151213884354,
+      "max_abs": 0.0,
+      "matched_ratio": 1.0,
+      "ok": true
+    },
+    {
+      "seq_len": 58,
+      "axes": {
+        "seq_len": 58
+      },
+      "baseline_once_s": 0.018572689965367317,
+      "candidate_once_s": 10.540338519960642,
+      "max_abs": 512.0,
+      "matched_ratio": 0.9999350561884236,
+      "ok": true
+    },
+    {
+      "seq_len": 59,
+      "axes": {
+        "seq_len": 59
+      },
+      "baseline_once_s": 0.03610538691282272,
+      "candidate_once_s": 0.6375548951327801,
+      "max_abs": 256.0,
+      "matched_ratio": 0.9999952708837773,
+      "ok": true
+    },
+    {
+      "seq_len": 62,
+      "axes": {
+        "seq_len": 62
+      },
+      "baseline_once_s": 0.006531316787004471,
+      "candidate_once_s": 0.17838821187615395,
+      "max_abs": 64.0,
+      "matched_ratio": 1.0,
+      "ok": true
+    },
+    {
+      "seq_len": 80,
+      "axes": {
+        "seq_len": 80
+      },
+      "baseline_once_s": 0.021939711645245552,
+      "candidate_once_s": 21.627385584637523,
+      "max_abs": 2048.0,
+      "matched_ratio": 0.9999476841517857,
+      "ok": true
+    }
+  ]
+}
