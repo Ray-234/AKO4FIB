@@ -1,0 +1,21 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "created_at": "2026-04-24T03:21:49.302429",
+  "source": "ncu_csv",
+  "profile_ok": true,
+  "requires_true_ncu": false,
+  "bottleneck": "memory_bound",
+  "metrics": {
+    "dram_throughput_pct": 82.5,
+    "l2_hit_rate": 61.0,
+    "sm_throughput_pct": 37.0,
+    "eligible_warps_per_cycle": 1.8,
+    "registers_per_thread": 132.0,
+    "occupancy": 31.5
+  },
+  "recommendations": [
+    "Prioritize traffic reduction, layout, and vectorized/coalesced access.",
+    "Inspect L2 hit rate and state residency opportunities."
+  ],
+  "ncu_source_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/synthetic_ncu.csv"
+}

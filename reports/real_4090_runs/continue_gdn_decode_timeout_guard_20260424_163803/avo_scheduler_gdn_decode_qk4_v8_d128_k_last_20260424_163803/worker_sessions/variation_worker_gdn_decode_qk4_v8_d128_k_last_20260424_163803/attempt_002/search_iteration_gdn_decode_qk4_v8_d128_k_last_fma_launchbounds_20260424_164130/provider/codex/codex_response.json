@@ -1,0 +1,1 @@
+{"variants":[{"base":"gdn_decode_cuda_warp8","hypothesis":"Increase ROWS_PER_BLOCK to 8 to reduce launch overhead and improve latency hiding while preserving warp-row mapping, coalesced state IO, and stable numerics.","name_suffix":"warp8_fma_launchbounds","transforms":["fma_update","launch_bounds"]}]}

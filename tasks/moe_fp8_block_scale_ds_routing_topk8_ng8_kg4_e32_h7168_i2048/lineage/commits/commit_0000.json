@@ -1,0 +1,12 @@
+{
+  "commit_id": "commit_0000",
+  "solution_name": "moe_torch_compile_streaming_baseline",
+  "solution_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_torch_compile_streaming_baseline.json",
+  "parent_commit": null,
+  "strategy": "torch_compile_baseline",
+  "score": 1.0,
+  "created_at": "2026-04-25T00:00:00",
+  "correctness_ok": null,
+  "benchmark_json": null,
+  "notes": "Baseline requested by user. It uses torch.compile helpers and streams per-expert FP8 block-scale dequantization to avoid full-reference OOM on 4090."
+}

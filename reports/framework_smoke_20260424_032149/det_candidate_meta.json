@@ -1,0 +1,59 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_cuda_warp8",
+  "candidate_name": "gdn_decode_deterministic_20260424_032149_det_20260424_032149_fma_launchbounds",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/det_candidate.json",
+  "variant": {
+    "name_suffix": "det_20260424_032149_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance."
+  },
+  "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance.",
+  "strategy": "fma_launchbounds",
+  "generator": "deterministic",
+  "fallback_used": false,
+  "provider_record": {
+    "provider": {
+      "name": "deterministic"
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1
+  },
+  "primary_provider_record": {
+    "provider": {
+      "name": "deterministic"
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1
+  },
+  "fallback_provider_record": null,
+  "selected_variant": {
+    "name_suffix": "det_20260424_032149_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance."
+  },
+  "all_variants": [
+    {
+      "name_suffix": "det_20260424_032149_fma_launchbounds",
+      "base": "gdn_decode_cuda_warp8",
+      "transforms": [
+        "fma_update",
+        "launch_bounds"
+      ],
+      "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance."
+    }
+  ],
+  "branch_packet": null,
+  "profile_json": null,
+  "prompt_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/provider/prompt.md"
+}

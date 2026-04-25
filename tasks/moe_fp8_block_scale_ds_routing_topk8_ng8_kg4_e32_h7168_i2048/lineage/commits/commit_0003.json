@@ -1,0 +1,15 @@
+{
+  "commit_id": "commit_0003",
+  "solution_name": "moe_codex_20260425_m06_triton_t1_routing_fix1",
+  "solution_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m06_triton_t1_routing_fix1.json",
+  "parent_commit": "commit_0002",
+  "parent_solution": "moe_codex_20260425_m05_t1_compact_routing",
+  "strategy": "M06_triton_t1_routing",
+  "score": 1.221963105165488,
+  "incremental_score_vs_parent": 1.0072849145424927,
+  "created_at": "2026-04-25T01:58:28",
+  "correctness_ok": true,
+  "benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m06_triton_t1_routing_20260425_fix1_vs_torchbaseline.json",
+  "parent_benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m06_triton_t1_routing_20260425_fix1_retest_vs_m05.json",
+  "notes": "Triton T=1 routing kernel fuses sigmoid, group top2/top4, expert top8, and route weight normalization. Low-bit matched_ratio=1.0, max_abs=0.5. One parent-comparison repeat was noisy below 1.0x, but median passed gate."
+}

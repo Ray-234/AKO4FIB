@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-04-25T03:23:37.482520",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "baseline_solution": "moe_codex_20260425_m19a_cache_local_execution_plan",
+  "candidate_solution": "moe_codex_20260425_m20a_triton_gemv_swiglu_fix1",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m20a_triton_gemv_swiglu_fix1.json",
+  "compile_ok": true,
+  "correctness_ok": true,
+  "latency_by_seq_len": {
+    "1": {
+      "baseline_ms": 0.40642561912536623,
+      "candidate_ms": 0.39280641078948975
+    }
+  },
+  "speedup_by_seq_len": {
+    "1": 1.0346715531157031
+  },
+  "geomean_speedup": 1.0346715531157031,
+  "max_abs": 1024.0,
+  "min_matched_ratio": 1.0,
+  "decision": "keep",
+  "reason": "candidate improves baseline with geomean speedup 1.034672x",
+  "compile_records": {
+    "moe_codex_20260425_m19a_cache_local_execution_plan": {
+      "built": true
+    },
+    "moe_codex_20260425_m20a_triton_gemv_swiglu_fix1": {
+      "built": true
+    }
+  },
+  "runtime_errors": [],
+  "rows": [
+    {
+      "seq_len": 1,
+      "baseline_ms": 0.40642561912536623,
+      "candidate_ms": 0.39280641078948975,
+      "speedup": 1.0346715531157031,
+      "max_abs": 1024.0,
+      "matched_ratio": 1.0,
+      "repeat_rows": [
+        {
+          "repeat_index": 1,
+          "baseline_ms": 0.40642561912536623,
+          "candidate_ms": 0.39280641078948975,
+          "speedup": 1.0346715531157031
+        }
+      ]
+    }
+  ],
+  "benchmark_repeats": 1,
+  "correctness_thresholds": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "required_matched_ratio": 0.95,
+    "min_accept_speedup": 1.005,
+    "min_seq_speedup": 0.99
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "created_at": "2026-04-25T03:41:01.403795",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "baseline_solution": "moe_torch_compile_streaming_baseline_v2",
+  "candidate_solution": "moe_codex_20260425_m22a_reuse_c_scratch",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m22a_reuse_c_scratch.json",
+  "compile_ok": true,
+  "correctness_ok": true,
+  "latency_by_seq_len": {
+    "1": {
+      "baseline_ms": 8.706266021728515,
+      "candidate_ms": 0.22145280838012696
+    }
+  },
+  "speedup_by_seq_len": {
+    "1": 39.314317508153174
+  },
+  "geomean_speedup": 39.314317508153174,
+  "max_abs": 128.0,
+  "min_matched_ratio": 1.0,
+  "decision": "keep",
+  "reason": "candidate improves baseline with geomean speedup 39.314318x",
+  "compile_records": {
+    "moe_torch_compile_streaming_baseline_v2": {
+      "built": true
+    },
+    "moe_codex_20260425_m22a_reuse_c_scratch": {
+      "built": true
+    }
+  },
+  "runtime_errors": [],
+  "rows": [
+    {
+      "seq_len": 1,
+      "baseline_ms": 8.706266021728515,
+      "candidate_ms": 0.22145280838012696,
+      "speedup": 39.314317508153174,
+      "max_abs": 128.0,
+      "matched_ratio": 1.0,
+      "repeat_rows": [
+        {
+          "repeat_index": 1,
+          "baseline_ms": 8.697201538085938,
+          "candidate_ms": 0.22700800895690917,
+          "speedup": 38.312311438037625
+        },
+        {
+          "repeat_index": 2,
+          "baseline_ms": 8.69375991821289,
+          "candidate_ms": 0.2516864061355591,
+          "speedup": 34.54203209342345
+        },
+        {
+          "repeat_index": 3,
+          "baseline_ms": 8.834982299804688,
+          "candidate_ms": 0.2147455930709839,
+          "speedup": 41.14162332022476
+        },
+        {
+          "repeat_index": 4,
+          "baseline_ms": 8.711743927001953,
+          "candidate_ms": 0.2170367956161499,
+          "speedup": 40.139479125048894
+        },
+        {
+          "repeat_index": 5,
+          "baseline_ms": 8.706266021728515,
+          "candidate_ms": 0.22145280838012696,
+          "speedup": 39.314317508153174
+        }
+      ]
+    }
+  ],
+  "benchmark_repeats": 5,
+  "correctness_thresholds": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "required_matched_ratio": 0.95,
+    "min_accept_speedup": 1.005,
+    "min_seq_speedup": 0.99
+  }
+}

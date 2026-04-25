@@ -1,0 +1,15 @@
+{
+  "name": "gdn_decode_qk4_v8_d128_k_last",
+  "op_type": "cuda_gdn_decode",
+  "tags": [
+    "mock",
+    "gdn",
+    "decode"
+  ],
+  "axes": {
+    "qk_heads": 4,
+    "v_heads": 8,
+    "head_dim": 128,
+    "layout": "k_last"
+  }
+}

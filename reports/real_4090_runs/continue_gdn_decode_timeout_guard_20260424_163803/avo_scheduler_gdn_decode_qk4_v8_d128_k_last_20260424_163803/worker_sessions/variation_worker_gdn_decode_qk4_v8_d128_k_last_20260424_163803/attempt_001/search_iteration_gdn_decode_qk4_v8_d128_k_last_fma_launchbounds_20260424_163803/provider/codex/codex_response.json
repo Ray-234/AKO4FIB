@@ -1,0 +1,1 @@
+{"variants":[{"base":"gdn_decode_cuda_warp8","hypothesis":"Sweep to 8 rows per block to reduce launch overhead and improve memory-latency hiding while preserving warp-row mapping and numerics.","name_suffix":"warp8_fma_launchbounds","transforms":["fma_update","launch_bounds"]}]}

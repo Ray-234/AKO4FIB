@@ -1,0 +1,1 @@
+{"variants":[{"base":"gdn_decode_cuda_warp4","hypothesis":"Smallest safe variant: keep warp4 and apply only FMA update for a low-risk speedup.","name_suffix":"tiny","transforms":["fma_update"]}]}

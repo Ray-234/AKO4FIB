@@ -1,0 +1,6 @@
+{
+  "stagnated": true,
+  "reason": "repeated_no_improvement",
+  "window": 1,
+  "suggested_action": "redirect"
+}

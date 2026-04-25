@@ -1,0 +1,1314 @@
+{
+  "nodes": [
+    {
+      "node_id": "root",
+      "parent_id": null,
+      "task": "gdn_decode_qk4_v8_d128_k_last",
+      "solution": "gdn_decode_cuda_warp8",
+      "status": "initialized",
+      "strategies": [
+        "warp_row_mapping",
+        "flashinfer_bench_contract"
+      ]
+    },
+    {
+      "node_id": "node_20260424_000307_gdn_decode_ako4allv2_20260424_000053_fma_launchbounds_warp8",
+      "parent_id": "root",
+      "solution_name": "gdn_decode_ako4allv2_20260424_000053_fma_launchbounds_warp8",
+      "strategy": "fma_launchbounds",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_ako4allv2_20260424_000053_fma_launchbounds_warp8.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.012294399738311767,
+            "candidate_ms": 0.012084266543388367
+          },
+          "8": {
+            "baseline_ms": 0.012151466806729634,
+            "candidate_ms": 0.012083199620246888
+          },
+          "32": {
+            "baseline_ms": 0.01225386659304301,
+            "candidate_ms": 0.012288000186284382
+          }
+        },
+        "speedup_by_batch": {
+          "1": 1.017388990400776,
+          "8": 1.0056497607114225,
+          "32": 0.9972222011129629
+        },
+        "geomean_speedup": 1.0067197195410322,
+        "max_output_abs": 3.0517578125e-05,
+        "max_state_abs": 7.62939453125e-06
+      },
+      "decision": "keep",
+      "reason": "candidate improves baseline with geomean speedup 1.006720x",
+      "created_at": "2026-04-24T00:03:06.903390",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_000053.json",
+      "verify": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "solution": "gdn_decode_ako4allv2_20260424_000053_fma_launchbounds_warp8",
+        "passed": true,
+        "strategy_checks": [
+          {
+            "strategy_id": "warp_row_mapping",
+            "markers": [
+              "WARP_SIZE",
+              "ROWS_PER_BLOCK",
+              "warp_sum",
+              "lane",
+              "warp"
+            ],
+            "missing": [],
+            "passed": true
+          },
+          {
+            "strategy_id": "flashinfer_bench_contract",
+            "markers": [
+              "PYBIND11_MODULE",
+              "torch::Tensor output",
+              "torch::Tensor new_state"
+            ],
+            "missing": [],
+            "passed": true
+          }
+        ],
+        "contract_checks": {
+          "has_pybind": true,
+          "has_run": true,
+          "has_output_tensor": true,
+          "has_new_state_tensor": true
+        }
+      }
+    },
+    {
+      "node_id": "node_20260424_032433_gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+      "parent_id": "root",
+      "solution_name": "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+      "strategy": "fma_launchbounds",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032219/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032219/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032219/candidate_solution.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.01443839967250824,
+            "candidate_ms": 0.014028799533843995
+          },
+          "8": {
+            "baseline_ms": 0.014131200313568116,
+            "candidate_ms": 0.013926400244235993
+          },
+          "32": {
+            "baseline_ms": 0.014643199741840363,
+            "candidate_ms": 0.014233599603176116
+          }
+        },
+        "speedup_by_batch": {
+          "1": 1.029197091146402,
+          "8": 1.014705887073502,
+          "32": 1.0287769889615868
+        },
+        "geomean_speedup": 1.0242044472258578,
+        "max_output_abs": 3.0517578125e-05,
+        "max_state_abs": 7.62939453125e-06
+      },
+      "decision": "keep",
+      "reason": "candidate improves baseline with geomean speedup 1.024204x",
+      "created_at": "2026-04-24T03:24:32.568800",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_032219.json",
+      "verify": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "solution": "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+        "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032219/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032219/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032219/candidate_solution.json",
+        "passed": true,
+        "strategy_checks": [
+          {
+            "strategy_id": "warp_row_mapping",
+            "markers": [
+              "WARP_SIZE",
+              "ROWS_PER_BLOCK",
+              "warp_sum",
+              "lane",
+              "warp"
+            ],
+            "missing": [],
+            "passed": true
+          },
+          {
+            "strategy_id": "flashinfer_bench_contract",
+            "markers": [
+              "PYBIND11_MODULE",
+              "torch::Tensor output",
+              "torch::Tensor new_state"
+            ],
+            "missing": [],
+            "passed": true
+          }
+        ],
+        "contract_checks": {
+          "has_pybind": true,
+          "has_run": true,
+          "has_output_tensor": true,
+          "has_new_state_tensor": true
+        }
+      }
+    },
+    {
+      "node_id": "node_20260424_033030_gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds",
+      "parent_id": "node_20260424_032433_gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+      "solution_name": "gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds",
+      "strategy": "fma_launchbounds",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032816/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032816/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032816/candidate_solution.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.013823999464511872,
+            "candidate_ms": 0.013619199395179749
+          },
+          "8": {
+            "baseline_ms": 0.014233599603176116,
+            "candidate_ms": 0.013312000036239623
+          },
+          "32": {
+            "baseline_ms": 0.013414399325847625,
+            "candidate_ms": 0.013312000036239623
+          }
+        },
+        "speedup_by_batch": {
+          "1": 1.0150375997435361,
+          "8": 1.0692307365104865,
+          "32": 1.0076922543065834
+        },
+        "geomean_speedup": 1.0302923970404938,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "keep",
+      "reason": "candidate improves baseline with geomean speedup 1.030292x",
+      "created_at": "2026-04-24T03:30:29.717668",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_032816.json",
+      "verify": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "solution": "gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds",
+        "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032816/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032816/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032816/candidate_solution.json",
+        "passed": true,
+        "strategy_checks": [
+          {
+            "strategy_id": "warp_row_mapping",
+            "markers": [
+              "WARP_SIZE",
+              "ROWS_PER_BLOCK",
+              "warp_sum",
+              "lane",
+              "warp"
+            ],
+            "missing": [],
+            "passed": true
+          },
+          {
+            "strategy_id": "flashinfer_bench_contract",
+            "markers": [
+              "PYBIND11_MODULE",
+              "torch::Tensor output",
+              "torch::Tensor new_state"
+            ],
+            "missing": [],
+            "passed": true
+          }
+        ],
+        "contract_checks": {
+          "has_pybind": true,
+          "has_run": true,
+          "has_output_tensor": true,
+          "has_new_state_tensor": true
+        }
+      }
+    },
+    {
+      "node_id": "node_20260424_033205_gdn_decode_codex_20260424_033205_det_20260424_033205_fma_launchbounds",
+      "parent_id": "node_20260424_033030_gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds",
+      "solution_name": "gdn_decode_codex_20260424_033205_det_20260424_033205_fma_launchbounds",
+      "strategy": "fma_launchbounds",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_033205/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_033205/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_033205/candidate_solution.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": null,
+            "candidate_ms": null
+          },
+          "8": {
+            "baseline_ms": null,
+            "candidate_ms": null
+          },
+          "32": {
+            "baseline_ms": null,
+            "candidate_ms": null
+          }
+        },
+        "speedup_by_batch": {
+          "1": null,
+          "8": null,
+          "32": null
+        },
+        "geomean_speedup": 1.0,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "reject",
+      "reason": "candidate source is identical to baseline",
+      "created_at": "2026-04-24T03:32:05.377199",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_033205.json",
+      "verify": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "solution": "gdn_decode_codex_20260424_033205_det_20260424_033205_fma_launchbounds",
+        "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_033205/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_033205/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_033205/candidate_solution.json",
+        "passed": true,
+        "strategy_checks": [
+          {
+            "strategy_id": "warp_row_mapping",
+            "markers": [
+              "WARP_SIZE",
+              "ROWS_PER_BLOCK",
+              "warp_sum",
+              "lane",
+              "warp"
+            ],
+            "missing": [],
+            "passed": true
+          },
+          {
+            "strategy_id": "flashinfer_bench_contract",
+            "markers": [
+              "PYBIND11_MODULE",
+              "torch::Tensor output",
+              "torch::Tensor new_state"
+            ],
+            "missing": [],
+            "passed": true
+          }
+        ],
+        "contract_checks": {
+          "has_pybind": true,
+          "has_run": true,
+          "has_output_tensor": true,
+          "has_new_state_tensor": true
+        }
+      }
+    },
+    {
+      "node_id": "node_20260424_104609_gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+      "parent_id": "node_20260424_032433_gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+      "solution_name": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+      "strategy": "fma_launchbounds",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_104241/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_104241/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_104241/candidate_solution.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.014556799829006196,
+            "candidate_ms": 0.01372160017490387
+          },
+          "8": {
+            "baseline_ms": 0.01648640036582947,
+            "candidate_ms": 0.013926400244235993
+          },
+          "32": {
+            "baseline_ms": 0.015052799880504609,
+            "candidate_ms": 0.01372160017490387
+          }
+        },
+        "speedup_by_batch": {
+          "1": 1.0608675113293176,
+          "8": 1.1838235349190855,
+          "32": 1.0970149026813534
+        },
+        "geomean_speedup": 1.112722531596379,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "keep",
+      "reason": "candidate improves baseline with geomean speedup 1.112723x",
+      "created_at": "2026-04-24T10:46:08.967024",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_104241.json",
+      "verify": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "solution": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+        "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_104241/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_104241/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_104241/candidate_solution.json",
+        "passed": true,
+        "strategy_checks": [
+          {
+            "strategy_id": "warp_row_mapping",
+            "markers": [
+              "WARP_SIZE",
+              "ROWS_PER_BLOCK",
+              "warp_sum",
+              "lane",
+              "warp"
+            ],
+            "missing": [],
+            "passed": true
+          },
+          {
+            "strategy_id": "flashinfer_bench_contract",
+            "markers": [
+              "PYBIND11_MODULE",
+              "torch::Tensor output",
+              "torch::Tensor new_state"
+            ],
+            "missing": [],
+            "passed": true
+          }
+        ],
+        "contract_checks": {
+          "has_pybind": true,
+          "has_run": true,
+          "has_output_tensor": true,
+          "has_new_state_tensor": true
+        }
+      }
+    },
+    {
+      "node_id": "node_20260424_164129_gdn_decode_codex_20260424_163829_warp8_fma_launchbounds",
+      "parent_id": "node_20260424_104609_gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+      "solution_name": "gdn_decode_codex_20260424_163829_warp8_fma_launchbounds",
+      "strategy": "fma_launchbounds",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_163803/candidate_solution.json",
+      "metrics": {
+        "compile_ok": false,
+        "correctness_ok": false,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": null,
+            "candidate_ms": null
+          },
+          "8": {
+            "baseline_ms": null,
+            "candidate_ms": null
+          },
+          "32": {
+            "baseline_ms": null,
+            "candidate_ms": null
+          }
+        },
+        "speedup_by_batch": {
+          "1": null,
+          "8": null,
+          "32": null
+        },
+        "geomean_speedup": null,
+        "max_output_abs": null,
+        "max_state_abs": null
+      },
+      "decision": "reject",
+      "reason": "benchmark command did not produce result json",
+      "created_at": "2026-04-24T16:41:29.978850",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_163803.json",
+      "verify": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "solution": "gdn_decode_codex_20260424_163829_warp8_fma_launchbounds",
+        "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_163803/candidate_solution.json",
+        "passed": true,
+        "strategy_checks": [
+          {
+            "strategy_id": "warp_row_mapping",
+            "markers": [
+              "WARP_SIZE",
+              "ROWS_PER_BLOCK",
+              "warp_sum",
+              "lane",
+              "warp"
+            ],
+            "missing": [],
+            "passed": true
+          },
+          {
+            "strategy_id": "flashinfer_bench_contract",
+            "markers": [
+              "PYBIND11_MODULE",
+              "torch::Tensor output",
+              "torch::Tensor new_state"
+            ],
+            "missing": [],
+            "passed": true
+          }
+        ],
+        "contract_checks": {
+          "has_pybind": true,
+          "has_run": true,
+          "has_output_tensor": true,
+          "has_new_state_tensor": true
+        }
+      }
+    },
+    {
+      "node_id": "node_20260424_164514_gdn_decode_codex_20260424_164214_warp8_fma_launchbounds",
+      "parent_id": "node_20260424_104609_gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+      "solution_name": "gdn_decode_codex_20260424_164214_warp8_fma_launchbounds",
+      "strategy": "fma_launchbounds",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_164130/candidate_solution.json",
+      "metrics": {
+        "compile_ok": false,
+        "correctness_ok": false,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": null,
+            "candidate_ms": null
+          },
+          "8": {
+            "baseline_ms": null,
+            "candidate_ms": null
+          },
+          "32": {
+            "baseline_ms": null,
+            "candidate_ms": null
+          }
+        },
+        "speedup_by_batch": {
+          "1": null,
+          "8": null,
+          "32": null
+        },
+        "geomean_speedup": null,
+        "max_output_abs": null,
+        "max_state_abs": null
+      },
+      "decision": "reject",
+      "reason": "benchmark command did not produce result json",
+      "created_at": "2026-04-24T16:45:14.445578",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_164130.json",
+      "verify": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "solution": "gdn_decode_codex_20260424_164214_warp8_fma_launchbounds",
+        "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_164130/candidate_solution.json",
+        "passed": true,
+        "strategy_checks": [
+          {
+            "strategy_id": "warp_row_mapping",
+            "markers": [
+              "WARP_SIZE",
+              "ROWS_PER_BLOCK",
+              "warp_sum",
+              "lane",
+              "warp"
+            ],
+            "missing": [],
+            "passed": true
+          },
+          {
+            "strategy_id": "flashinfer_bench_contract",
+            "markers": [
+              "PYBIND11_MODULE",
+              "torch::Tensor output",
+              "torch::Tensor new_state"
+            ],
+            "missing": [],
+            "passed": true
+          }
+        ],
+        "contract_checks": {
+          "has_pybind": true,
+          "has_run": true,
+          "has_output_tensor": true,
+          "has_new_state_tensor": true
+        }
+      }
+    },
+    {
+      "node_id": "node_20260424_184235_gdn_decode_codex_20260424_184019_warp4_fma_launchbounds_occ",
+      "parent_id": "node_20260424_164514_gdn_decode_codex_20260424_164214_warp8_fma_launchbounds",
+      "solution_name": "gdn_decode_codex_20260424_184019_warp4_fma_launchbounds_occ",
+      "strategy": "fma_launchbounds",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/codex_gpt54_gdn_decode_20260424_183921/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_183921/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_183921/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_183921/candidate_solution.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.011673600226640702,
+            "candidate_ms": 0.01178639978170395
+          },
+          "8": {
+            "baseline_ms": 0.011903999745845795,
+            "candidate_ms": 0.011776000261306763
+          },
+          "32": {
+            "baseline_ms": 0.011827199906110763,
+            "candidate_ms": 0.011878400295972823
+          }
+        },
+        "speedup_by_batch": {
+          "1": 0.9904296853023477,
+          "8": 1.0108695212040382,
+          "32": 0.995689622458723
+        },
+        "geomean_speedup": 0.9989588004604135,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "reject",
+      "reason": "candidate does not beat baseline, geomean speedup 0.998959x",
+      "created_at": "2026-04-24T18:42:34.694489",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_183921.json",
+      "verify": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "solution": "gdn_decode_codex_20260424_184019_warp4_fma_launchbounds_occ",
+        "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/codex_gpt54_gdn_decode_20260424_183921/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_183921/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_183921/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_183921/candidate_solution.json",
+        "passed": true,
+        "strategy_checks": [
+          {
+            "strategy_id": "warp_row_mapping",
+            "markers": [
+              "WARP_SIZE",
+              "ROWS_PER_BLOCK",
+              "warp_sum",
+              "lane",
+              "warp"
+            ],
+            "missing": [],
+            "passed": true
+          },
+          {
+            "strategy_id": "flashinfer_bench_contract",
+            "markers": [
+              "PYBIND11_MODULE",
+              "torch::Tensor output",
+              "torch::Tensor new_state"
+            ],
+            "missing": [],
+            "passed": true
+          }
+        ],
+        "contract_checks": {
+          "has_pybind": true,
+          "has_run": true,
+          "has_output_tensor": true,
+          "has_new_state_tensor": true
+        }
+      }
+    },
+    {
+      "node_id": "node_20260424_184608_gdn_decode_codex_20260424_184352_warp16_fma_launchbounds",
+      "parent_id": "node_20260424_164514_gdn_decode_codex_20260424_164214_warp8_fma_launchbounds",
+      "solution_name": "gdn_decode_codex_20260424_184352_warp16_fma_launchbounds",
+      "strategy": "fma_launchbounds",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/codex_gpt54_gdn_decode_20260424_183921/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_183921/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_183921/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_184235/candidate_solution.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.012570400536060334,
+            "candidate_ms": 0.011980800330638886
+          },
+          "8": {
+            "baseline_ms": 0.01340160071849823,
+            "candidate_ms": 0.012505599856376648
+          },
+          "32": {
+            "baseline_ms": 0.013017599284648896,
+            "candidate_ms": 0.0126460000872612
+          }
+        },
+        "speedup_by_batch": {
+          "1": 1.0492120884373346,
+          "8": 1.0716479715017195,
+          "32": 1.0293847220325438
+        },
+        "geomean_speedup": 1.0499397626818427,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "keep",
+      "reason": "candidate improves baseline with geomean speedup 1.049940x",
+      "created_at": "2026-04-24T18:46:07.639319",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_184235.json",
+      "verify": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "solution": "gdn_decode_codex_20260424_184352_warp16_fma_launchbounds",
+        "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/codex_gpt54_gdn_decode_20260424_183921/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_183921/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_183921/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_184235/candidate_solution.json",
+        "passed": true,
+        "strategy_checks": [
+          {
+            "strategy_id": "warp_row_mapping",
+            "markers": [
+              "WARP_SIZE",
+              "ROWS_PER_BLOCK",
+              "warp_sum",
+              "lane",
+              "warp"
+            ],
+            "missing": [],
+            "passed": true
+          },
+          {
+            "strategy_id": "flashinfer_bench_contract",
+            "markers": [
+              "PYBIND11_MODULE",
+              "torch::Tensor output",
+              "torch::Tensor new_state"
+            ],
+            "missing": [],
+            "passed": true
+          }
+        ],
+        "contract_checks": {
+          "has_pybind": true,
+          "has_run": true,
+          "has_output_tensor": true,
+          "has_new_state_tensor": true
+        }
+      }
+    },
+    {
+      "node_id": "node_20260424_184916_gdn_decode_codex_20260424_184701_fma_launchbounds_balance",
+      "parent_id": "node_20260424_184608_gdn_decode_codex_20260424_184352_warp16_fma_launchbounds",
+      "solution_name": "gdn_decode_codex_20260424_184701_fma_launchbounds_balance",
+      "strategy": "fma_launchbounds",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/codex_gpt54_gdn_decode_20260424_183921/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_183921/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_184608/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_184608/candidate_solution.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.01145559996366501,
+            "candidate_ms": 0.011392000317573547
+          },
+          "8": {
+            "baseline_ms": 0.013836799561977387,
+            "candidate_ms": 0.013990400731563568
+          },
+          "32": {
+            "baseline_ms": 0.012160000205039979,
+            "candidate_ms": 0.011675199866294861
+          }
+        },
+        "speedup_by_batch": {
+          "1": 1.0055828339464978,
+          "8": 0.989020959975818,
+          "32": 1.0415239434268435
+        },
+        "geomean_speedup": 1.011806662860114,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "keep",
+      "reason": "candidate improves baseline with geomean speedup 1.011807x",
+      "created_at": "2026-04-24T18:49:16.280826",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_184608.json",
+      "verify": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "solution": "gdn_decode_codex_20260424_184701_fma_launchbounds_balance",
+        "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/codex_gpt54_gdn_decode_20260424_183921/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_183921/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_184608/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_184608/candidate_solution.json",
+        "passed": true,
+        "strategy_checks": [
+          {
+            "strategy_id": "warp_row_mapping",
+            "markers": [
+              "WARP_SIZE",
+              "ROWS_PER_BLOCK",
+              "warp_sum",
+              "lane",
+              "warp"
+            ],
+            "missing": [],
+            "passed": true
+          },
+          {
+            "strategy_id": "flashinfer_bench_contract",
+            "markers": [
+              "PYBIND11_MODULE",
+              "torch::Tensor output",
+              "torch::Tensor new_state"
+            ],
+            "missing": [],
+            "passed": true
+          }
+        ],
+        "contract_checks": {
+          "has_pybind": true,
+          "has_run": true,
+          "has_output_tensor": true,
+          "has_new_state_tensor": true
+        }
+      }
+    },
+    {
+      "node_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "parent_id": "node_20260424_184916_gdn_decode_codex_20260424_184701_fma_launchbounds_balance",
+      "solution_name": "gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "strategy": "d10_batch_regime_specialization",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.012480000406503678,
+            "candidate_ms": 0.012121200188994407
+          },
+          "8": {
+            "baseline_ms": 0.01186559982597828,
+            "candidate_ms": 0.011777200177311898
+          },
+          "32": {
+            "baseline_ms": 0.012070399895310401,
+            "candidate_ms": 0.012070000171661377
+          }
+        },
+        "speedup_by_batch": {
+          "1": 1.0296010470840211,
+          "8": 1.0075059986529462,
+          "32": 1.0000331171204093
+        },
+        "geomean_speedup": 1.0123025546448245,
+        "max_output_abs": 3.0517578125e-05,
+        "max_state_abs": 7.62939453125e-06
+      },
+      "decision": "keep",
+      "reason": "candidate improves baseline with geomean speedup 1.012303x",
+      "created_at": "2026-04-24T23:26:27.556998",
+      "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_231957.json",
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260424_233716_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260424_233045_d11_launchbounds_regctl",
+      "strategy": "d11_register_pressure_control",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_233045_d11_launchbounds_regctl.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.012029599770903588,
+            "candidate_ms": 0.012211200222373009
+          },
+          "8": {
+            "baseline_ms": 0.012019200250506401,
+            "candidate_ms": 0.012403199821710587
+          },
+          "32": {
+            "baseline_ms": 0.012086400017142295,
+            "candidate_ms": 0.013838400319218635
+          }
+        },
+        "speedup_by_batch": {
+          "1": 0.9851283700076674,
+          "8": 0.9690402818043751,
+          "32": 0.87339574938852
+        },
+        "geomean_speedup": 0.9411999820597335,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.873396x",
+      "created_at": "2026-04-24T23:33:59.249689",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260424_233716_gdn_decode_codex_20260424_233418_d11_regarray_trim",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260424_233418_d11_regarray_trim",
+      "strategy": "d11_register_pressure_control",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_233418_d11_regarray_trim.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.011980800330638884,
+            "candidate_ms": 0.014466799795627594
+          },
+          "8": {
+            "baseline_ms": 0.012029600143432618,
+            "candidate_ms": 0.012812800705432892
+          },
+          "32": {
+            "baseline_ms": 0.013043200224637985,
+            "candidate_ms": 0.013245999813079834
+          }
+        },
+        "speedup_by_batch": {
+          "1": 0.8281583003768345,
+          "8": 0.9388735858766475,
+          "32": 0.9846897485049341
+        },
+        "geomean_speedup": 0.9148290889470494,
+        "max_output_abs": 3.0517578125e-05,
+        "max_state_abs": 7.62939453125e-06
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.828158x",
+      "created_at": "2026-04-24T23:36:50.840126",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260424_235415_gdn_decode_codex_20260424_234210_d10_d03_gated_b8",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260424_234210_d10_d03_gated_b8",
+      "strategy": "d10_d03_gated_hybrid",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_234210_d10_d03_gated_b8.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.012708000093698501,
+            "candidate_ms": 0.011840799823403358
+          },
+          "8": {
+            "baseline_ms": 0.012774400040507316,
+            "candidate_ms": 0.013207600265741349
+          },
+          "32": {
+            "baseline_ms": 0.01205960027873516,
+            "candidate_ms": 0.01191679984331131
+          }
+        },
+        "speedup_by_batch": {
+          "1": 1.0732383186295507,
+          "8": 0.9672006862323285,
+          "32": 1.0119831194029831
+        },
+        "geomean_speedup": 1.0165498442191996,
+        "max_output_abs": 3.0517578125e-05,
+        "max_state_abs": 3.814697265625e-06
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.967201x",
+      "created_at": "2026-04-24T23:47:27.522572",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260424_235415_gdn_decode_codex_20260424_235005_d10_d03_pair_direct_b8",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260424_235005_d10_d03_pair_direct_b8",
+      "strategy": "d10_d03_gated_hybrid",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_235005_d10_d03_pair_direct_b8.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.012157200276851654,
+            "candidate_ms": 0.01268479973077774
+          },
+          "8": {
+            "baseline_ms": 0.012108799815177918,
+            "candidate_ms": 0.011840000003576278
+          },
+          "32": {
+            "baseline_ms": 0.013083599507808685,
+            "candidate_ms": 0.014028799533843995
+          }
+        },
+        "speedup_by_batch": {
+          "1": 0.9584069543765877,
+          "8": 1.0227026867838218,
+          "32": 0.9326243115987902
+        },
+        "geomean_speedup": 0.9705145004647197,
+        "max_output_abs": 3.0517578125e-05,
+        "max_state_abs": 3.814697265625e-06
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.932624x",
+      "created_at": "2026-04-24T23:53:50.336274",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260425_003951_gdn_decode_codex_20260425_0009_d10_b8_rows2",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260425_0009_d10_b8_rows2",
+      "strategy": "d10_regime_tuning",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0009_d10_b8_rows2.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.011468800157308579,
+            "candidate_ms": 0.011852800101041793
+          },
+          "8": {
+            "baseline_ms": 0.011584000289440155,
+            "candidate_ms": 0.011633999645709991
+          },
+          "32": {
+            "baseline_ms": 0.011852800101041793,
+            "candidate_ms": 0.011801599711179733
+          }
+        },
+        "speedup_by_batch": {
+          "1": 0.9676025968159656,
+          "8": 0.9957023072208642,
+          "32": 1.004338427934779
+        },
+        "geomean_speedup": 0.9890893817092986,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.967603x",
+      "created_at": "2026-04-25T00:37:01.165319",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260425_003951_gdn_decode_codex_20260425_0009_d10_b8_rows8",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260425_0009_d10_b8_rows8",
+      "strategy": "d10_regime_tuning",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0009_d10_b8_rows8.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.011814399808645248,
+            "candidate_ms": 0.012211199849843979
+          },
+          "8": {
+            "baseline_ms": 0.012121599912643433,
+            "candidate_ms": 0.012531200051307678
+          },
+          "32": {
+            "baseline_ms": 0.011929599940776825,
+            "candidate_ms": 0.012277200073003768
+          }
+        },
+        "speedup_by_batch": {
+          "1": 0.9675052373167243,
+          "8": 0.9673135743594244,
+          "32": 0.9716873448212937
+        },
+        "geomean_speedup": 0.9688332855579058,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.967314x",
+      "created_at": "2026-04-25T00:39:18.293137",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260425_003951_gdn_decode_codex_20260425_0009_d10_b8_rows16",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260425_0009_d10_b8_rows16",
+      "strategy": "d10_regime_tuning",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0009_d10_b8_rows16.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.011825600266456605,
+            "candidate_ms": 0.011839199811220169
+          },
+          "8": {
+            "baseline_ms": 0.012300800159573555,
+            "candidate_ms": 0.012813200056552888
+          },
+          "32": {
+            "baseline_ms": 0.012083199992775916,
+            "candidate_ms": 0.01306999996304512
+          }
+        },
+        "speedup_by_batch": {
+          "1": 0.998851312168017,
+          "8": 0.9600099979148236,
+          "32": 0.9244988543948478
+        },
+        "geomean_speedup": 0.9606407219065962,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.924499x",
+      "created_at": "2026-04-25T00:29:41.699082",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260425_003951_gdn_decode_codex_20260425_0009_d04_lite_shared_gate",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260425_0009_d04_lite_shared_gate",
+      "strategy": "d04_lite_smem_swizzle",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0009_d04_lite_shared_gate.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.013464399427175523,
+            "candidate_ms": 0.012812799960374831
+          },
+          "8": {
+            "baseline_ms": 0.01226240023970604,
+            "candidate_ms": 0.012223999947309494
+          },
+          "32": {
+            "baseline_ms": 0.01223680004477501,
+            "candidate_ms": 0.013964799791574478
+          }
+        },
+        "speedup_by_batch": {
+          "1": 1.0508553531480898,
+          "8": 1.0031413851899595,
+          "32": 0.8762603279252138
+        },
+        "geomean_speedup": 0.9738963679398167,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.876260x",
+      "created_at": "2026-04-25T00:31:58.385281",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260425_003951_gdn_decode_codex_20260425_0009_d09_fmaf_cleanup",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260425_0009_d09_fmaf_cleanup",
+      "strategy": "d09_output_accum_cleanup",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0009_d09_fmaf_cleanup.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.011620799824595452,
+            "candidate_ms": 0.01331159994006157
+          },
+          "8": {
+            "baseline_ms": 0.011830399930477142,
+            "candidate_ms": 0.012914399802684783
+          },
+          "32": {
+            "baseline_ms": 0.012060000002384184,
+            "candidate_ms": 0.012685199826955795
+          }
+        },
+        "speedup_by_batch": {
+          "1": 0.8729829529824122,
+          "8": 0.9160626983235962,
+          "32": 0.9507142313010258
+        },
+        "geomean_speedup": 0.9126977623558221,
+        "max_output_abs": 3.0517578125e-05,
+        "max_state_abs": 7.62939453125e-06
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.872983x",
+      "created_at": "2026-04-25T00:34:13.905578",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260425_005500_gdn_decode_codex_20260425_0043_d12_warp_gate_broadcast",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260425_0043_d12_warp_gate_broadcast",
+      "strategy": "d12_warp_gate_broadcast",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0043_d12_warp_gate_broadcast.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.012608399614691734,
+            "candidate_ms": 0.013247600197792052
+          },
+          "8": {
+            "baseline_ms": 0.012031999975442888,
+            "candidate_ms": 0.01309639997780323
+          },
+          "32": {
+            "baseline_ms": 0.012096000090241431,
+            "candidate_ms": 0.01265919953584671
+          }
+        },
+        "speedup_by_batch": {
+          "1": 0.9517497076031286,
+          "8": 0.9187257563785186,
+          "32": 0.9555106589472357
+        },
+        "geomean_speedup": 0.9418492436634196,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.918726x",
+      "created_at": "2026-04-25T00:49:49.485411",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260425_005500_gdn_decode_codex_20260425_0043_d13_exp2_gate_path",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260425_0043_d13_exp2_gate_path",
+      "strategy": "d13_exp2_gate_path",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0043_d13_exp2_gate_path.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": false,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.01199360005557537,
+            "candidate_ms": 0.01187960021197796
+          },
+          "8": {
+            "baseline_ms": 0.012695199996232986,
+            "candidate_ms": 0.011816400289535522
+          },
+          "32": {
+            "baseline_ms": 0.012121599912643433,
+            "candidate_ms": 0.012096000090241431
+          }
+        },
+        "speedup_by_batch": {
+          "1": 1.0095962693662424,
+          "8": 1.0743711862466034,
+          "32": 1.0021163874182388
+        },
+        "geomean_speedup": 1.0281900999048528,
+        "max_output_abs": 0.001953125,
+        "max_state_abs": 1.52587890625e-05
+      },
+      "decision": "reject",
+      "reason": "correctness exceeded tolerance: output<=0.0005, state<=0.0001, observed output=0.001953125, state=1.52587890625e-05",
+      "created_at": "2026-04-25T00:52:05.480594",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    },
+    {
+      "node_id": "node_20260425_005500_gdn_decode_codex_20260425_0043_d14_alog_broadcast",
+      "parent_id": "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "solution_name": "gdn_decode_codex_20260425_0043_d14_alog_broadcast",
+      "strategy": "d14_alog_broadcast",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0043_d14_alog_broadcast.json",
+      "metrics": {
+        "compile_ok": true,
+        "correctness_ok": true,
+        "latency_by_batch": {
+          "1": {
+            "baseline_ms": 0.012314800173044205,
+            "candidate_ms": 0.01233920007944107
+          },
+          "8": {
+            "baseline_ms": 0.012004800140857697,
+            "candidate_ms": 0.01295199990272522
+          },
+          "32": {
+            "baseline_ms": 0.012070400267839431,
+            "candidate_ms": 0.012070400267839431
+          }
+        },
+        "speedup_by_batch": {
+          "1": 0.9980225698392298,
+          "8": 0.9268684551435008,
+          "32": 1.0
+        },
+        "geomean_speedup": 0.97436009293366,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      "decision": "reject",
+      "reason": "candidate has per-batch regression below 0.990000x, worst 0.926868x",
+      "created_at": "2026-04-25T00:54:21.780559",
+      "branch_packet": null,
+      "verify": {},
+      "disasm": {
+        "path": null,
+        "signals": null,
+        "summary_lines": null
+      }
+    }
+  ],
+  "frontier": [
+    "root",
+    "node_20260424_000307_gdn_decode_ako4allv2_20260424_000053_fma_launchbounds_warp8",
+    "node_20260424_032433_gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+    "node_20260424_033030_gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds",
+    "node_20260424_104609_gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+    "node_20260424_184608_gdn_decode_codex_20260424_184352_warp16_fma_launchbounds",
+    "node_20260424_184916_gdn_decode_codex_20260424_184701_fma_launchbounds_balance",
+    "node_20260424_232704_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4"
+  ],
+  "latest_node_id": "node_20260425_005500_gdn_decode_codex_20260425_0043_d14_alog_broadcast"
+}

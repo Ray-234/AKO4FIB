@@ -1,0 +1,7 @@
+Metric Name,Metric Value
+dram__throughput.avg.pct_of_peak_sustained_elapsed,82.5
+lts__t_sector_hit_rate.pct,61.0
+sm__throughput.avg.pct_of_peak_sustained_elapsed,37.0
+smsp__warps_eligible.avg.per_cycle_active,1.8
+launch__registers_per_thread,132
+sm__warps_active.avg.pct_of_peak_sustained_active,31.5

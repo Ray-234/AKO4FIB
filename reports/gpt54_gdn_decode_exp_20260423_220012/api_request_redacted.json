@@ -1,0 +1,9 @@
+{
+  "model": "gpt-5.4",
+  "input": "Return JSON only.\nYou are choosing 3 CUDA optimization branches for FlashInfer-Bench `gdn_decode_qk4_v8_d128_k_last`.\nUse model gpt-5.4 with xhigh reasoning. The kernel is memory-bound and uses one warp per K=128 state row.\n\nAllowed bases:\n- gdn_decode_cuda_warp4\n- gdn_decode_cuda_warp8\n- gdn_decode_cuda_warp16\n\nAllowed transforms:\n- fma_update\n- launch_bounds\n- fast_exp\n\nPrefer correctness-preserving branches. Do not invent new transform names.\nReturn exactly:\n{\"variants\":[{\"name_suffix\":\"short_snake_case\",\"base\":\"gdn_decode_cuda_warp8\",\"transforms\":[\"fma_update\"],\"hypothesis\":\"short reason\"}]}",
+  "reasoning": {
+    "effort": "xhigh"
+  },
+  "store": false,
+  "max_output_tokens": 512
+}

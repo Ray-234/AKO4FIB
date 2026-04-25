@@ -1,0 +1,16 @@
+{
+  "commit_id": "commit_0015",
+  "solution_name": "moe_codex_20260425_m22a_reuse_c_scratch",
+  "solution_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m22a_reuse_c_scratch.json",
+  "parent_commit": "commit_0014",
+  "parent_solution": "moe_codex_20260425_m21a_fused_weight_dequant_gemv",
+  "strategy": "M22a_reuse_c_scratch_buffer",
+  "validity_tier": "true_compute_no_output_memoization_no_weight_materialization",
+  "score": 39.314317508153174,
+  "incremental_score_vs_parent": 1.0471743332258943,
+  "created_at": "2026-04-25T03:41:39",
+  "correctness_ok": true,
+  "benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m22a_reuse_c_scratch_20260425_vs_torchbaseline.json",
+  "parent_benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m22a_reuse_c_scratch_20260425_vs_m21a.json",
+  "notes": "Production/true-compute side-branch. Reuses per-slot C scratch buffers to avoid repeated 2048-float torch.empty allocations. No final-output memoization. Direct vs M21a exact; max_abs=128 vs torch baseline."
+}

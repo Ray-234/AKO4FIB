@@ -1,0 +1,63 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_cuda_warp16",
+  "candidate_name": "gdn_decode_codex_20260424_094154_warp16_fma_launchbounds",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/manual_codex_iteration_20260424_094034/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_094034/candidate_solution.json",
+  "variant": {
+    "name_suffix": "warp16_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp16",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Sweep to 16 rows per block to reduce launch overhead and improve q/k reuse while preserving the exact warp-row FMA update."
+  },
+  "hypothesis": "Sweep to 16 rows per block to reduce launch overhead and improve q/k reuse while preserving the exact warp-row FMA update.",
+  "strategy": "fma_launchbounds",
+  "generator": "codex",
+  "fallback_used": false,
+  "provider_record": {
+    "provider": {
+      "name": "codex",
+      "binary": "/usr/local/bin/codex",
+      "model": null
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1
+  },
+  "primary_provider_record": {
+    "provider": {
+      "name": "codex",
+      "binary": "/usr/local/bin/codex",
+      "model": null
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1
+  },
+  "fallback_provider_record": null,
+  "selected_variant": {
+    "name_suffix": "warp16_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp16",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Sweep to 16 rows per block to reduce launch overhead and improve q/k reuse while preserving the exact warp-row FMA update."
+  },
+  "all_variants": [
+    {
+      "name_suffix": "warp16_fma_launchbounds",
+      "base": "gdn_decode_cuda_warp16",
+      "transforms": [
+        "fma_update",
+        "launch_bounds"
+      ],
+      "hypothesis": "Sweep to 16 rows per block to reduce launch overhead and improve q/k reuse while preserving the exact warp-row FMA update."
+    }
+  ],
+  "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_094034.json",
+  "profile_json": null,
+  "prompt_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/manual_codex_iteration_20260424_094034/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_094034/provider/prompt.md"
+}

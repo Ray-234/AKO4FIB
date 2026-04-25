@@ -1,0 +1,88 @@
+{
+  "branch_id": "branch_20260423_185951",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "target_gpu": {
+    "name": "B200",
+    "sm": "sm_100a"
+  },
+  "parent_variant": "gdn_decode_cuda_warp8",
+  "hypothesis": "Try a B200 large-batch memory-layout branch that preserves warp-row mapping and reduces state traffic overhead.",
+  "allowed_files": [
+    "solution/kernel.cu",
+    "solution JSON source content"
+  ],
+  "forbidden_changes": [
+    "split state update into multiple kernels unless explicitly benchmarking that path",
+    "change output dtype",
+    "change new_state dtype",
+    "change run signature"
+  ],
+  "relevant_skills": [
+    "gdn_decode_memory_bound.md",
+    "ptx_isa_retrieval.md",
+    "b200_ncu_interpretation.md",
+    "flashinfer_bench_correctness_debug.md"
+  ],
+  "doc_snippets": [
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/hardware/PTX_ISA_KB_SETUP.md",
+      "line": 16,
+      "snippet": "python3 agent/retrieve_docs.py --query \"warp shuffle reduction memory coalesced\" --top-k 8",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/prompts/README.md",
+      "line": 18,
+      "snippet": "2. 再写要注入的优化策略，例如 warp-row mapping、chunkwise recurrence、state precision。",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/README.md",
+      "line": 8,
+      "snippet": "- `operator/gdn_decode_warp_row_mapping.md`: decode 中 one-warp-per-state-row 的实现与验证要点。",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/hardware/ptx_isa_retrieval.md",
+      "line": 5,
+      "snippet": "- Need PTX instruction, state space, memory model, or warp primitive facts.",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_decode_memory_bound.md",
+      "line": 20,
+      "snippet": "3. Use warp-row mapping for K=128 state rows.",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_decode_memory_bound.md",
+      "line": 42,
+      "snippet": "coalesced global memory",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_decode_warp_row_mapping.md",
+      "line": 10,
+      "snippet": "Use one warp per state row:",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/hardware/ptx-isa-cn/README.md",
+      "line": 485,
+      "snippet": " - global memory，可读可写，线程共享；",
+      "score": 2
+    }
+  ],
+  "code_examples": [
+    "gdn_decode_cuda_warp8"
+  ],
+  "eval_commands": [
+    "flashinfer-bench run --local smoke_dataset --definitions <definition> --solutions <candidate>",
+    "python3 benchmark_gdn_decode_variants.py or python3 benchmark_gdn_prefill_variants.py"
+  ],
+  "success_criteria": [
+    "correctness passes",
+    "latency improves on target workloads",
+    "no official contract violation"
+  ]
+}

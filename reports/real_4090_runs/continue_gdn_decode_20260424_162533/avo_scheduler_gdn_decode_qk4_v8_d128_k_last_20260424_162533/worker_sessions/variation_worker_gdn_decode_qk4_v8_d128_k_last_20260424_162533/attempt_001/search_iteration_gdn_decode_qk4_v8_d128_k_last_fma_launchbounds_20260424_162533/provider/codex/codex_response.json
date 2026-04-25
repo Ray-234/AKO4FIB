@@ -1,0 +1,1 @@
+{"variants":[{"name_suffix":"warp8_fma_launchbounds","base":"gdn_decode_cuda_warp8","transforms":["fma_update","launch_bounds"],"hypothesis":"Sweep rows-per-block from 4 to 8 to cut launch overhead and improve state-traffic efficiency while preserving warp-row mapping and exact math."}]}

@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-04-25T01:57:17.216867",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "baseline_solution": "moe_codex_20260425_m05_t1_compact_routing",
+  "candidate_solution": "moe_codex_20260425_m06_triton_t1_routing",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m06_triton_t1_routing.json",
+  "compile_ok": true,
+  "correctness_ok": false,
+  "latency_by_seq_len": {
+    "1": {
+      "baseline_ms": null,
+      "candidate_ms": null
+    }
+  },
+  "speedup_by_seq_len": {
+    "1": null
+  },
+  "geomean_speedup": null,
+  "max_abs": null,
+  "min_matched_ratio": null,
+  "decision": "reject",
+  "reason": "runtime error while collecting correctness or latency",
+  "compile_records": {
+    "moe_codex_20260425_m05_t1_compact_routing": {
+      "built": true
+    },
+    "moe_codex_20260425_m06_triton_t1_routing": {
+      "built": true
+    }
+  },
+  "runtime_errors": [
+    {
+      "seq_len": 1,
+      "error": "at 32:26:\n    work = group_scores\n    for _ in range(0, 4):\n        best = tl.max(work, axis=0)\n        is_best = work == best\n        keep = keep | is_best\n        work = tl.where(is_best, -3.4028234663852886e38, work)\n\n    expert_group = offs // 32\n    kept_score = tl.load(logits_ptr + offs).to(tl.float32)\n    kept_sig = 1.0 / (1.0 + tl.exp(-kept_score))\n    kept_score = kept_sig + tl.load(bias_ptr + offs).to(tl.float32)\n    keep_expert = tl.load(keep + expert_group)\n                          ^\nValueError('Cannot make_shape_compatible: incompatible dimensions at index 0: 8 and 256')"
+    }
+  ],
+  "rows": [
+    {
+      "seq_len": 1,
+      "baseline_ms": null,
+      "candidate_ms": null,
+      "speedup": null,
+      "max_abs": null,
+      "matched_ratio": null,
+      "repeat_rows": []
+    }
+  ],
+  "benchmark_repeats": 1,
+  "correctness_thresholds": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "required_matched_ratio": 0.95,
+    "min_accept_speedup": 1.001,
+    "min_seq_speedup": 0.95
+  }
+}

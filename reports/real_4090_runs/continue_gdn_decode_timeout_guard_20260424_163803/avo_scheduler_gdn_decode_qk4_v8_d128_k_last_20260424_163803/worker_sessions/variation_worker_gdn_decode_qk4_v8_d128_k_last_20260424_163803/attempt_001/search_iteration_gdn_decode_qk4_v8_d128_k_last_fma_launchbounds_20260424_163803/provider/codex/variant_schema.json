@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "variants"
+  ],
+  "properties": {
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name_suffix",
+          "base",
+          "transforms",
+          "hypothesis"
+        ],
+        "properties": {
+          "name_suffix": {
+            "type": "string"
+          },
+          "base": {
+            "type": "string",
+            "enum": [
+              "gdn_decode_cuda_warp4",
+              "gdn_decode_cuda_warp8",
+              "gdn_decode_cuda_warp16"
+            ]
+          },
+          "transforms": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "fma_update",
+                "launch_bounds",
+                "fast_exp"
+              ]
+            }
+          },
+          "hypothesis": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

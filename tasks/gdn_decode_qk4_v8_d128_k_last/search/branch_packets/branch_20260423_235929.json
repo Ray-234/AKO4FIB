@@ -1,0 +1,96 @@
+{
+  "branch_id": "branch_20260423_235929",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "target_gpu": {
+    "name": "B200",
+    "sm": "sm_100a"
+  },
+  "parent_variant": "gdn_decode_cuda_warp8",
+  "strategy": "fma_launchbounds",
+  "hypothesis": "Root bottleneck is `memory_bound_state_traffic` and current parent is `gdn_decode_cuda_warp8`. Use deterministic local-subagent strategy `fma_launchbounds` to preserve warp-row mapping while changing only the allowed kernel body. Current search tree has 1 nodes and history has 0 entries; no prior memory. Success means compile passes, correctness stays within tolerance, and measured latency beats the baseline geomean.",
+  "allowed_files": [
+    "solution/kernel.cu",
+    "solution JSON source content"
+  ],
+  "forbidden_changes": [
+    "split state update into multiple kernels unless explicitly benchmarking that path",
+    "change output dtype",
+    "change new_state dtype",
+    "change run signature"
+  ],
+  "skills": [
+    "gdn_decode_memory_bound.md",
+    "ptx_isa_retrieval.md",
+    "b200_ncu_interpretation.md",
+    "flashinfer_bench_correctness_debug.md"
+  ],
+  "relevant_skills": [
+    "gdn_decode_memory_bound.md",
+    "ptx_isa_retrieval.md",
+    "b200_ncu_interpretation.md",
+    "flashinfer_bench_correctness_debug.md"
+  ],
+  "doc_snippets": [
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/prompts/README.md",
+      "line": 18,
+      "snippet": "2. 再写要注入的优化策略，例如 warp-row mapping、chunkwise recurrence、state precision。",
+      "score": 4
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/README.md",
+      "line": 8,
+      "snippet": "- `operator/gdn_decode_warp_row_mapping.md`: decode 中 one-warp-per-state-row 的实现与验证要点。",
+      "score": 4
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_decode_memory_bound.md",
+      "line": 20,
+      "snippet": "3. Use warp-row mapping for K=128 state rows.",
+      "score": 4
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_decode_memory_bound.md",
+      "line": 22,
+      "snippet": "5. Move to state layout/compression only after row mapping is stable.",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_decode_warp_row_mapping.md",
+      "line": 1,
+      "snippet": "# Skill: GDN Decode Warp-Row Mapping",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_decode_warp_row_mapping.md",
+      "line": 10,
+      "snippet": "Use one warp per state row:",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/hardware/ptx_isa_retrieval.md",
+      "line": 5,
+      "snippet": "- Need PTX instruction, state space, memory model, or warp primitive facts.",
+      "score": 2
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_decode_warp_row_mapping.md",
+      "line": 5,
+      "snippet": "- GDN decode state row has K=128.",
+      "score": 2
+    }
+  ],
+  "code_examples": [
+    "gdn_decode_cuda_warp8"
+  ],
+  "eval_command": "/root/mlsys_flashinfer_challenge/.venv/bin/python3 /root/mlsys_flashinfer_challenge/ako4all_v2_framework/agent/benchmark_gdn_decode_candidate.py --workspace <workspace> --candidate-json <candidate_json> --baseline-solution gdn_decode_cuda_warp8 --batch-sizes 1,8,32 --warmup 3 --iters 30 --out-json <out_json>",
+  "eval_commands": [
+    "/root/mlsys_flashinfer_challenge/.venv/bin/python3 /root/mlsys_flashinfer_challenge/ako4all_v2_framework/agent/benchmark_gdn_decode_candidate.py --workspace <workspace> --candidate-json <candidate_json> --baseline-solution gdn_decode_cuda_warp8 --batch-sizes 1,8,32 --warmup 3 --iters 30 --out-json <out_json>",
+    "flashinfer-bench run --local smoke_dataset --definitions <definition> --solutions <candidate>"
+  ],
+  "success_criteria": [
+    "correctness passes",
+    "latency improves on target workloads",
+    "no official contract violation"
+  ]
+}

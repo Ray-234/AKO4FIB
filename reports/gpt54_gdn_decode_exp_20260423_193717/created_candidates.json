@@ -1,0 +1,54 @@
+[
+  {
+    "name": "gdn_decode_gpt54_20260423_193717_fma_warp8",
+    "path": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_gpt54_20260423_193717_fma_warp8.json",
+    "name_suffix": "fma_warp8",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update"
+    ],
+    "hypothesis": "Fold remove/update into fmaf(k, new_v-old_v, old_state) to reduce arithmetic instructions without changing memory traffic."
+  },
+  {
+    "name": "gdn_decode_gpt54_20260423_193717_fma_launchbounds_warp8",
+    "path": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_gpt54_20260423_193717_fma_launchbounds_warp8.json",
+    "name_suffix": "fma_launchbounds_warp8",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Keep warp-row mapping and add launch bounds to help register/occupancy decisions on fixed 256-thread blocks."
+  },
+  {
+    "name": "gdn_decode_gpt54_20260423_193717_fma_fastmath_warp8",
+    "path": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_gpt54_20260423_193717_fma_fastmath_warp8.json",
+    "name_suffix": "fma_fastmath_warp8",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update",
+      "fast_exp"
+    ],
+    "hypothesis": "Use approximate device exponentials for gate computation while preserving FP32 state update."
+  },
+  {
+    "name": "gdn_decode_gpt54_20260423_193717_fma_warp4",
+    "path": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_gpt54_20260423_193717_fma_warp4.json",
+    "name_suffix": "fma_warp4",
+    "base": "gdn_decode_cuda_warp4",
+    "transforms": [
+      "fma_update"
+    ],
+    "hypothesis": "Apply the arithmetic simplification to the 4-row block mapping, which was competitive for small batches."
+  },
+  {
+    "name": "gdn_decode_gpt54_20260423_193717_fma_warp16",
+    "path": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_gpt54_20260423_193717_fma_warp16.json",
+    "name_suffix": "fma_warp16",
+    "base": "gdn_decode_cuda_warp16",
+    "transforms": [
+      "fma_update"
+    ],
+    "hypothesis": "Apply the arithmetic simplification to the 16-row block mapping, which was best among earlier large-batch variants."
+  }
+]

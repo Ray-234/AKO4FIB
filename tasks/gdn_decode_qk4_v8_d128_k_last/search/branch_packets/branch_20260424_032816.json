@@ -1,0 +1,96 @@
+{
+  "branch_id": "branch_20260424_032816",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "target_gpu": {
+    "name": "B200",
+    "sm": "sm_100a"
+  },
+  "parent_variant": "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+  "strategy": "fma_launchbounds",
+  "hypothesis": "Root bottleneck is `memory_bound_state_traffic` and current parent is `gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds`. Use deterministic local-subagent strategy `fma_launchbounds` to preserve warp-row mapping while changing only the allowed kernel body. Current search tree has 3 nodes and history has 2 entries; 2 prior attempts recorded. Success means compile passes, correctness stays within tolerance, and measured latency beats the baseline geomean.",
+  "allowed_files": [
+    "solution/kernel.cu",
+    "solution JSON source content"
+  ],
+  "forbidden_changes": [
+    "split state update into multiple kernels unless explicitly benchmarking that path",
+    "change output dtype",
+    "change new_state dtype",
+    "change run signature"
+  ],
+  "skills": [
+    "gdn_decode_memory_bound.md",
+    "ptx_isa_retrieval.md",
+    "b200_ncu_interpretation.md",
+    "flashinfer_bench_correctness_debug.md"
+  ],
+  "relevant_skills": [
+    "gdn_decode_memory_bound.md",
+    "ptx_isa_retrieval.md",
+    "b200_ncu_interpretation.md",
+    "flashinfer_bench_correctness_debug.md"
+  ],
+  "doc_snippets": [
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/GDN_B200_PLAYBOOK.md",
+      "line": 45,
+      "snippet": "gdn decode state traffic warp row mapping launch bounds",
+      "score": 7
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+      "line": 4,
+      "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+      "score": 6
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/workflow/init_base_strategy_injection.md",
+      "line": 49,
+      "snippet": "warp row mapping launch bounds reduction correctness",
+      "score": 5
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/prompts/README.md",
+      "line": 26,
+      "snippet": "2. 再写要注入的优化策略，例如 warp-row mapping、chunkwise recurrence、state precision。",
+      "score": 4
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/README.md",
+      "line": 8,
+      "snippet": "- `operator/gdn_decode_warp_row_mapping.md`: decode 中 one-warp-per-state-row 的实现与验证要点。",
+      "score": 4
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_decode_memory_bound.md",
+      "line": 20,
+      "snippet": "3. Use warp-row mapping for K=128 state rows.",
+      "score": 4
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/blackwell/B200_SM100_OPTIMIZATION_NOTES.md",
+      "line": 11,
+      "snippet": "3. Recurrent decode kernels often remain dominated by state traffic or launch overhead.",
+      "score": 3
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+      "line": 3,
+      "snippet": "{\"doc_id\":\"cutlass_cute\",\"chunk_id\":\"cutlass_cute_001\",\"title\":\"When CUTLASS CuTe fits\",\"path\":\"docs/reference/cutlass/CUTLASS_CUTE_B200_NOTES.md\",\"keywords\":[\"cutlass\",\"cute\",\"grouped gemm\",\"epilogue\",\"tile\"],\"text\":\"CUTLASS and CuTe are strong fits for grouped GEMM and matrixized chunk work, but weak fits for tiny recurrent decode kernels dominated by state traffic or launch overhead.\"}",
+      "score": 3
+    }
+  ],
+  "code_examples": [
+    "gdn_decode_cuda_warp8"
+  ],
+  "eval_command": "/root/mlsys_flashinfer_challenge/.venv/bin/python3 /root/mlsys_flashinfer_challenge/ako4all_v2_framework/agent/benchmark_gdn_decode_candidate.py --workspace <workspace> --candidate-json <candidate_json> --baseline-solution gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds --batch-sizes 1,8,32 --warmup 2 --iters 10 --out-json <out_json>",
+  "eval_commands": [
+    "/root/mlsys_flashinfer_challenge/.venv/bin/python3 /root/mlsys_flashinfer_challenge/ako4all_v2_framework/agent/benchmark_gdn_decode_candidate.py --workspace <workspace> --candidate-json <candidate_json> --baseline-solution gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds --batch-sizes 1,8,32 --warmup 2 --iters 10 --out-json <out_json>",
+    "flashinfer-bench run --local smoke_dataset --definitions <definition> --solutions <candidate>"
+  ],
+  "success_criteria": [
+    "correctness passes",
+    "latency improves on target workloads",
+    "no official contract violation"
+  ]
+}

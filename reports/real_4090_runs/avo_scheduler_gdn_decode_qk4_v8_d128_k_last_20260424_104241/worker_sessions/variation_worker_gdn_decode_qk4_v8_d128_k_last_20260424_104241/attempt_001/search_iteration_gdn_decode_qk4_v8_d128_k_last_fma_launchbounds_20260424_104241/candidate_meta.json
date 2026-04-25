@@ -1,0 +1,71 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_cuda_warp4",
+  "candidate_name": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_104241/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_104241/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_104241/candidate_solution.json",
+  "variant": {
+    "name_suffix": "warp4_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp4",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Preserve one-warp-per-row numerics; 4 rows per block is the safest occupancy sweep for a state-traffic-bound decode kernel."
+  },
+  "hypothesis": "Preserve one-warp-per-row numerics; 4 rows per block is the safest occupancy sweep for a state-traffic-bound decode kernel.",
+  "strategy": "fma_launchbounds",
+  "generator": "codex",
+  "fallback_used": false,
+  "provider_record": {
+    "provider": {
+      "name": "codex",
+      "binary": "/usr/local/bin/codex",
+      "model": null
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1,
+    "elapsed_seconds": 74.10891438089311,
+    "process_stop_status": "terminated",
+    "returncode": -15,
+    "output_ready_before_exit": true
+  },
+  "primary_provider_record": {
+    "provider": {
+      "name": "codex",
+      "binary": "/usr/local/bin/codex",
+      "model": null
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1,
+    "elapsed_seconds": 74.10891438089311,
+    "process_stop_status": "terminated",
+    "returncode": -15,
+    "output_ready_before_exit": true
+  },
+  "fallback_provider_record": null,
+  "selected_variant": {
+    "name_suffix": "warp4_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp4",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Preserve one-warp-per-row numerics; 4 rows per block is the safest occupancy sweep for a state-traffic-bound decode kernel."
+  },
+  "all_variants": [
+    {
+      "name_suffix": "warp4_fma_launchbounds",
+      "base": "gdn_decode_cuda_warp4",
+      "transforms": [
+        "fma_update",
+        "launch_bounds"
+      ],
+      "hypothesis": "Preserve one-warp-per-row numerics; 4 rows per block is the safest occupancy sweep for a state-traffic-bound decode kernel."
+    }
+  ],
+  "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_104241.json",
+  "profile_json": null,
+  "prompt_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_104241/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_104241/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_104241/provider/prompt.md"
+}

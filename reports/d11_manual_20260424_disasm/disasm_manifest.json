@@ -1,0 +1,176 @@
+{
+  "created_at": "2026-04-24T23:37:29.426552",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "tools": {
+    "cuobjdump": "/usr/local/cuda/bin/cuobjdump",
+    "nvdisasm": "/usr/local/cuda/bin/nvdisasm"
+  },
+  "solutions": [
+    {
+      "solution_name": "gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+      "task": "gdn_decode_qk4_v8_d128_k_last",
+      "created_at": "2026-04-24T23:37:29.426618",
+      "build": {
+        "build_ok": true,
+        "build_type": "torch",
+        "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395.so",
+        "build_dir": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395",
+        "entry_symbol": "run"
+      },
+      "artifacts": {
+        "build_dir": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395",
+        "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395.so",
+        "kernel_cu": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395/kernel.cu",
+        "kernel_cuda_o": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395/kernel.cuda.o",
+        "build_ninja": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395/build.ninja"
+      },
+      "tool_status": {
+        "cuobjdump": "/usr/local/cuda/bin/cuobjdump",
+        "nvdisasm": "/usr/local/cuda/bin/nvdisasm"
+      },
+      "ptx_dump": {
+        "ok": true,
+        "returncode": 0,
+        "command": [
+          "/usr/local/cuda/bin/cuobjdump",
+          "--dump-ptx",
+          "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395.so"
+        ],
+        "output_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/d11_manual_20260424_disasm/gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4/ptx.txt",
+        "timeout": false
+      },
+      "sass_dump": {
+        "ok": true,
+        "returncode": 0,
+        "command": [
+          "/usr/local/cuda/bin/cuobjdump",
+          "--dump-sass",
+          "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395.so"
+        ],
+        "output_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/d11_manual_20260424_disasm/gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4/sass.txt",
+        "timeout": false
+      },
+      "nvdisasm_dump": {
+        "ok": false,
+        "returncode": 1,
+        "command": [
+          "/usr/local/cuda/bin/nvdisasm",
+          "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395/kernel.cuda.o"
+        ],
+        "output_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/d11_manual_20260424_disasm/gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4/nvdisasm.txt",
+        "timeout": false
+      }
+    },
+    {
+      "solution_name": "gdn_decode_codex_20260424_233045_d11_launchbounds_regctl",
+      "task": "gdn_decode_qk4_v8_d128_k_last",
+      "created_at": "2026-04-24T23:38:37.710769",
+      "build": {
+        "build_ok": true,
+        "build_type": "torch",
+        "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597.so",
+        "build_dir": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597",
+        "entry_symbol": "run"
+      },
+      "artifacts": {
+        "build_dir": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597",
+        "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597.so",
+        "kernel_cu": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597/kernel.cu",
+        "kernel_cuda_o": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597/kernel.cuda.o",
+        "build_ninja": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597/build.ninja"
+      },
+      "tool_status": {
+        "cuobjdump": "/usr/local/cuda/bin/cuobjdump",
+        "nvdisasm": "/usr/local/cuda/bin/nvdisasm"
+      },
+      "ptx_dump": {
+        "ok": true,
+        "returncode": 0,
+        "command": [
+          "/usr/local/cuda/bin/cuobjdump",
+          "--dump-ptx",
+          "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597.so"
+        ],
+        "output_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/d11_manual_20260424_disasm/gdn_decode_codex_20260424_233045_d11_launchbounds_regctl/ptx.txt",
+        "timeout": false
+      },
+      "sass_dump": {
+        "ok": true,
+        "returncode": 0,
+        "command": [
+          "/usr/local/cuda/bin/cuobjdump",
+          "--dump-sass",
+          "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597.so"
+        ],
+        "output_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/d11_manual_20260424_disasm/gdn_decode_codex_20260424_233045_d11_launchbounds_regctl/sass.txt",
+        "timeout": false
+      },
+      "nvdisasm_dump": {
+        "ok": false,
+        "returncode": 1,
+        "command": [
+          "/usr/local/cuda/bin/nvdisasm",
+          "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233045_d11_launchbounds_regctl_86f597/kernel.cuda.o"
+        ],
+        "output_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/d11_manual_20260424_disasm/gdn_decode_codex_20260424_233045_d11_launchbounds_regctl/nvdisasm.txt",
+        "timeout": false
+      }
+    },
+    {
+      "solution_name": "gdn_decode_codex_20260424_233418_d11_regarray_trim",
+      "task": "gdn_decode_qk4_v8_d128_k_last",
+      "created_at": "2026-04-24T23:39:44.152487",
+      "build": {
+        "build_ok": true,
+        "build_type": "torch",
+        "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd.so",
+        "build_dir": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd",
+        "entry_symbol": "run"
+      },
+      "artifacts": {
+        "build_dir": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd",
+        "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd.so",
+        "kernel_cu": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd/kernel.cu",
+        "kernel_cuda_o": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd/kernel.cuda.o",
+        "build_ninja": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd/build.ninja"
+      },
+      "tool_status": {
+        "cuobjdump": "/usr/local/cuda/bin/cuobjdump",
+        "nvdisasm": "/usr/local/cuda/bin/nvdisasm"
+      },
+      "ptx_dump": {
+        "ok": true,
+        "returncode": 0,
+        "command": [
+          "/usr/local/cuda/bin/cuobjdump",
+          "--dump-ptx",
+          "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd.so"
+        ],
+        "output_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/d11_manual_20260424_disasm/gdn_decode_codex_20260424_233418_d11_regarray_trim/ptx.txt",
+        "timeout": false
+      },
+      "sass_dump": {
+        "ok": true,
+        "returncode": 0,
+        "command": [
+          "/usr/local/cuda/bin/cuobjdump",
+          "--dump-sass",
+          "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd.so"
+        ],
+        "output_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/d11_manual_20260424_disasm/gdn_decode_codex_20260424_233418_d11_regarray_trim/sass.txt",
+        "timeout": false
+      },
+      "nvdisasm_dump": {
+        "ok": false,
+        "returncode": 1,
+        "command": [
+          "/usr/local/cuda/bin/nvdisasm",
+          "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_233418_d11_regarray_trim_0ecefd/kernel.cuda.o"
+        ],
+        "output_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/d11_manual_20260424_disasm/gdn_decode_codex_20260424_233418_d11_regarray_trim/nvdisasm.txt",
+        "timeout": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"variants":[{"base":"gdn_decode_cuda_warp4","hypothesis":"Preserve one-warp-per-row numerics; 4 rows per block is the safest occupancy sweep for a state-traffic-bound decode kernel.","name_suffix":"warp4_fma_launchbounds","transforms":["fma_update","launch_bounds"]}]}

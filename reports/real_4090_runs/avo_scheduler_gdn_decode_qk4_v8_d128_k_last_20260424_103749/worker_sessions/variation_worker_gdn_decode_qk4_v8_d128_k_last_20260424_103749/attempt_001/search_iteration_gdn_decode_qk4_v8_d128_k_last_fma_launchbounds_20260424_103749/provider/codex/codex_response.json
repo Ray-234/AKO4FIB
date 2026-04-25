@@ -1,0 +1,1 @@
+{"variants":[{"name_suffix":"warp16_fma_launchbounds","base":"gdn_decode_cuda_warp16","transforms":["fma_update","launch_bounds"],"hypothesis":"Keep proven warp-row mapping and FMA update, but raise rows per block to 16 to reduce block launches and improve q/k cache reuse in a state-traffic-bound decode kernel."}]}

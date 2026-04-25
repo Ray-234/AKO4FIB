@@ -1,0 +1,59 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_cuda_warp8",
+  "candidate_name": "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032219/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032219/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032219/candidate_solution.json",
+  "variant": {
+    "name_suffix": "det_20260424_032220_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance."
+  },
+  "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance.",
+  "strategy": "fma_launchbounds",
+  "generator": "deterministic",
+  "fallback_used": false,
+  "provider_record": {
+    "provider": {
+      "name": "deterministic"
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1
+  },
+  "primary_provider_record": {
+    "provider": {
+      "name": "deterministic"
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1
+  },
+  "fallback_provider_record": null,
+  "selected_variant": {
+    "name_suffix": "det_20260424_032220_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance."
+  },
+  "all_variants": [
+    {
+      "name_suffix": "det_20260424_032220_fma_launchbounds",
+      "base": "gdn_decode_cuda_warp8",
+      "transforms": [
+        "fma_update",
+        "launch_bounds"
+      ],
+      "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance."
+    }
+  ],
+  "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_032219.json",
+  "profile_json": null,
+  "prompt_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032219/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032219/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032219/provider/prompt.md"
+}

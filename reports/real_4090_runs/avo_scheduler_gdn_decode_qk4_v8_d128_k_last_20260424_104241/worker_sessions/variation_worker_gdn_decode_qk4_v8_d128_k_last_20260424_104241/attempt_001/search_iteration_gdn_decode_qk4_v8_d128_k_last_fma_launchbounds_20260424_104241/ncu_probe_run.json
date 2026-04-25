@@ -1,0 +1,10 @@
+{
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "solution_name": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+  "batch_size": 32,
+  "warmup": 2,
+  "profiled_launches": 1,
+  "build_manifest": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_104241/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_104241/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_104241/ncu_prebuild_manifest.json",
+  "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_104355_warp4_fma_launchbounds_995440/torch_gdn_decode_codex_20260424_104355_warp4_fma_launchbounds_995440.so"
+}

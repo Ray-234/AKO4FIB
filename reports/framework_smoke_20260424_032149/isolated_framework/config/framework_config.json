@@ -1,0 +1,33 @@
+{
+  "framework_name": "AKO4ALL-v2-FlashInfer",
+  "default_workspace": "/root/mlsys_flashinfer_challenge",
+  "target_hardware": {
+    "name": "NVIDIA B200",
+    "sm": "sm_100a",
+    "cuda_expected": "13.x"
+  },
+  "llm_backends": {
+    "main_agent": "codex",
+    "subagent_codegen": "gpt-5.4",
+    "verifier": "gpt-5.4",
+    "ncu_analyst": "gpt-5.4"
+  },
+  "doc_roots": [
+    "docs/hardware",
+    "skills",
+    "prompts"
+  ],
+  "flashinfer_bench": {
+    "smoke_dataset": "smoke_dataset",
+    "correctness_timeout_seconds": 240,
+    "default_warmup_runs": 1,
+    "default_iterations": 5,
+    "default_num_trials": 3
+  },
+  "search": {
+    "initial_algorithm": "beam_search",
+    "beam_width": 4,
+    "max_depth": 5,
+    "expand_per_node": 2
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "candidate_name": "gdn_decode_deterministic_20260424_032149_det_20260424_032149_fma_launchbounds",
+  "generator": "deterministic",
+  "strategy": "fma_launchbounds",
+  "baseline_solution": "gdn_decode_cuda_warp8",
+  "worker_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_032149",
+  "attempt_index": 2,
+  "report_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/reports/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032149/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032149"
+}

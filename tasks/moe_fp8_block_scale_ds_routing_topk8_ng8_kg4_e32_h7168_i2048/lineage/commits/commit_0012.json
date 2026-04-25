@@ -1,0 +1,16 @@
+{
+  "commit_id": "commit_0012",
+  "solution_name": "moe_codex_20260425_m19a_cache_local_execution_plan",
+  "solution_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m19a_cache_local_execution_plan.json",
+  "parent_commit": "commit_0006",
+  "parent_solution": "moe_codex_20260425_m17_cache_route_input_dequant",
+  "strategy": "M19a_cache_local_execution_plan",
+  "validity_tier": "stateful_preprocess_no_output_memoization",
+  "score": 21.942154654600422,
+  "incremental_score_vs_parent": 1.4268454002679731,
+  "created_at": "2026-04-25T03:18:24",
+  "correctness_ok": true,
+  "benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m19a_cache_local_execution_plan_20260425_vs_torchbaseline.json",
+  "parent_benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m19a_cache_local_execution_plan_20260425_vs_m17.json",
+  "notes": "Side-branch production/preprocess track. Does not memoize final output; caches local execution plan from cached routing and recomputes GEMM/SwiGLU/GEMM2 each call. Not set as global current_incumbent because benchmark-memoization commit_0011 has higher score."
+}

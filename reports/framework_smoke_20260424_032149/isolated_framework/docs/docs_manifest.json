@@ -1,0 +1,63 @@
+{
+  "documents": [
+    {
+      "id": "ptx_isa_cn",
+      "path": "docs/hardware/ptx-isa-cn",
+      "source": "https://github.com/FdyCN/PTX-ISA",
+      "type": "community_translation",
+      "tags": ["ptx", "isa", "cuda", "chinese", "rg"]
+    },
+    {
+      "id": "ptx_isa_official",
+      "path": "docs/hardware/ptx-isa-official",
+      "source": "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html",
+      "type": "official_reference",
+      "tags": ["ptx", "isa", "nvidia", "official"]
+    },
+    {
+      "id": "local_flashinfer_notes",
+      "path": "docs/hardware/flashinfer",
+      "source": "local",
+      "type": "local_notes",
+      "tags": ["flashinfer", "bench", "gdn", "moe", "dsa"]
+    },
+    {
+      "id": "b200_sm100_playbook",
+      "path": "docs/hardware/blackwell",
+      "source": "local_compilation",
+      "type": "architecture_notes",
+      "tags": ["b200", "sm100", "blackwell", "ncu", "tma", "tensor-core"]
+    },
+    {
+      "id": "cutlass_cute_notes",
+      "path": "docs/reference/cutlass",
+      "source": "local_compilation",
+      "type": "library_notes",
+      "tags": ["cutlass", "cute", "gemm", "epilogue", "tile", "pipeline"]
+    },
+    {
+      "id": "dual_workflow_playbook",
+      "path": "docs/workflows",
+      "source": "local_compilation",
+      "type": "workflow_notes",
+      "tags": ["initialization", "strategy-injection", "ncu", "micro-tuning", "avo"]
+    },
+    {
+      "id": "operator_playbooks",
+      "path": "docs/operators",
+      "source": "local_compilation",
+      "type": "operator_notes",
+      "tags": ["gdn", "dsa", "fused-moe", "layout", "state", "grouped-gemm"]
+    }
+  ],
+  "retrieval_policy": {
+    "prefer_local_docs": true,
+    "prefer_official_for_new_arch_features": true,
+    "default_tool": "rg",
+    "max_snippet_chars": 500,
+    "workflow_bias": {
+      "init_phase": ["contract", "layout", "strategy", "baseline", "debug"],
+      "opt_phase": ["ncu", "throughput", "occupancy", "bank conflict", "cutlass", "cute", "tma"]
+    }
+  }
+}

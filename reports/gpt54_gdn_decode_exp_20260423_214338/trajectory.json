@@ -1,0 +1,215 @@
+{
+  "created_at": "20260423_214338",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "framework_root": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework",
+  "api_record": {
+    "provider": {
+      "model_provider": "OpenAI",
+      "base_url": "https://ccmaxshop.de5.net",
+      "wire_api": "responses",
+      "model": "gpt-5.4",
+      "review_model": "gpt-5.4",
+      "model_reasoning_effort": "xhigh",
+      "disable_response_storage": true,
+      "network_access": "enabled",
+      "model_context_window": 1000000,
+      "model_auto_compact_token_limit": 900000
+    },
+    "attempted": true,
+    "status": "TimeoutError",
+    "error": "The read operation timed out",
+    "elapsed_seconds": 240.65137553215027
+  },
+  "candidates": [
+    {
+      "name": "gdn_decode_gpt54_20260423_214338_fma_warp8",
+      "path": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_gpt54_20260423_214338_fma_warp8.json",
+      "name_suffix": "fma_warp8",
+      "base": "gdn_decode_cuda_warp8",
+      "transforms": [
+        "fma_update"
+      ],
+      "hypothesis": "Fold remove/update into fmaf(k, new_v-old_v, old_state) to reduce arithmetic instructions without changing memory traffic."
+    },
+    {
+      "name": "gdn_decode_gpt54_20260423_214338_fma_launchbounds_warp8",
+      "path": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_gpt54_20260423_214338_fma_launchbounds_warp8.json",
+      "name_suffix": "fma_launchbounds_warp8",
+      "base": "gdn_decode_cuda_warp8",
+      "transforms": [
+        "fma_update",
+        "launch_bounds"
+      ],
+      "hypothesis": "Keep warp-row mapping and add launch bounds to help register/occupancy decisions on fixed 256-thread blocks."
+    },
+    {
+      "name": "gdn_decode_gpt54_20260423_214338_fma_fastmath_warp8",
+      "path": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_gpt54_20260423_214338_fma_fastmath_warp8.json",
+      "name_suffix": "fma_fastmath_warp8",
+      "base": "gdn_decode_cuda_warp8",
+      "transforms": [
+        "fma_update",
+        "fast_exp"
+      ],
+      "hypothesis": "Use approximate device exponentials for gate computation while preserving FP32 state update."
+    }
+  ],
+  "benchmark": {
+    "build_records": {
+      "gdn_decode_cuda_warp8": {
+        "built": true
+      },
+      "gdn_decode_gpt54_20260423_214338_fma_warp8": {
+        "built": true
+      },
+      "gdn_decode_gpt54_20260423_214338_fma_launchbounds_warp8": {
+        "built": true
+      },
+      "gdn_decode_gpt54_20260423_214338_fma_fastmath_warp8": {
+        "built": true
+      }
+    },
+    "rows": [
+      {
+        "batch_size": 1,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_warp8",
+        "baseline_ms": 0.011919199675321578,
+        "candidate_ms": 0.012275200337171555,
+        "speedup_vs_baseline": 0.9709983827496533,
+        "output_max_abs_vs_baseline": 0.0,
+        "state_max_abs_vs_baseline": 0.0
+      },
+      {
+        "batch_size": 1,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_launchbounds_warp8",
+        "baseline_ms": 0.011919199675321578,
+        "candidate_ms": 0.011865600198507308,
+        "speedup_vs_baseline": 1.0045172158102051,
+        "output_max_abs_vs_baseline": 0.0,
+        "state_max_abs_vs_baseline": 0.0
+      },
+      {
+        "batch_size": 1,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_fastmath_warp8",
+        "baseline_ms": 0.011919199675321578,
+        "candidate_ms": 0.011660800129175187,
+        "speedup_vs_baseline": 1.0221596754325528,
+        "output_max_abs_vs_baseline": 0.0,
+        "state_max_abs_vs_baseline": 1.52587890625e-05
+      },
+      {
+        "batch_size": 8,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_warp8",
+        "baseline_ms": 0.011878400295972823,
+        "candidate_ms": 0.011723999679088593,
+        "speedup_vs_baseline": 1.013169619678481,
+        "output_max_abs_vs_baseline": 0.0,
+        "state_max_abs_vs_baseline": 0.0
+      },
+      {
+        "batch_size": 8,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_launchbounds_warp8",
+        "baseline_ms": 0.011878400295972823,
+        "candidate_ms": 0.012017600238323212,
+        "speedup_vs_baseline": 0.9884169934437917,
+        "output_max_abs_vs_baseline": 0.0,
+        "state_max_abs_vs_baseline": 0.0
+      },
+      {
+        "batch_size": 8,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_fastmath_warp8",
+        "baseline_ms": 0.011878400295972823,
+        "candidate_ms": 0.011686400324106217,
+        "speedup_vs_baseline": 1.016429350915744,
+        "output_max_abs_vs_baseline": 0.001953125,
+        "state_max_abs_vs_baseline": 1.1444091796875e-05
+      },
+      {
+        "batch_size": 32,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_warp8",
+        "baseline_ms": 0.011980800330638886,
+        "candidate_ms": 0.011929599940776825,
+        "speedup_vs_baseline": 1.0042918781950978,
+        "output_max_abs_vs_baseline": 0.0,
+        "state_max_abs_vs_baseline": 0.0
+      },
+      {
+        "batch_size": 32,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_launchbounds_warp8",
+        "baseline_ms": 0.011980800330638886,
+        "candidate_ms": 0.013107199966907502,
+        "speedup_vs_baseline": 0.914062527533531,
+        "output_max_abs_vs_baseline": 0.0,
+        "state_max_abs_vs_baseline": 0.0
+      },
+      {
+        "batch_size": 32,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_fastmath_warp8",
+        "baseline_ms": 0.011980800330638886,
+        "candidate_ms": 0.01258160024881363,
+        "speedup_vs_baseline": 0.9522477342871074,
+        "output_max_abs_vs_baseline": 1.1920928955078125e-07,
+        "state_max_abs_vs_baseline": 1.1444091796875e-05
+      },
+      {
+        "batch_size": 128,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_warp8",
+        "baseline_ms": 0.14708479642868041,
+        "candidate_ms": 0.1469696044921875,
+        "speedup_vs_baseline": 1.0007837806796238,
+        "output_max_abs_vs_baseline": 0.0,
+        "state_max_abs_vs_baseline": 0.0
+      },
+      {
+        "batch_size": 128,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_launchbounds_warp8",
+        "baseline_ms": 0.14708479642868041,
+        "candidate_ms": 0.14851839542388917,
+        "speedup_vs_baseline": 0.9903473304359565,
+        "output_max_abs_vs_baseline": 0.0,
+        "state_max_abs_vs_baseline": 0.0
+      },
+      {
+        "batch_size": 128,
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_fastmath_warp8",
+        "baseline_ms": 0.14708479642868041,
+        "candidate_ms": 0.14978280067443847,
+        "speedup_vs_baseline": 0.9819872226076055,
+        "output_max_abs_vs_baseline": 0.001953125,
+        "state_max_abs_vs_baseline": 2.288818359375e-05
+      }
+    ],
+    "summary": [
+      {
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_warp8",
+        "geomean_speedup_vs_baseline": 0.9971838094165292,
+        "best_batch": 8,
+        "best_speedup": 1.013169619678481,
+        "worst_batch": 1,
+        "worst_speedup": 0.9709983827496533,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      },
+      {
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_fastmath_warp8",
+        "geomean_speedup_vs_baseline": 0.9928026587829905,
+        "best_batch": 1,
+        "best_speedup": 1.0221596754325528,
+        "worst_batch": 32,
+        "worst_speedup": 0.9522477342871074,
+        "max_output_abs": 0.001953125,
+        "max_state_abs": 2.288818359375e-05
+      },
+      {
+        "solution": "gdn_decode_gpt54_20260423_214338_fma_launchbounds_warp8",
+        "geomean_speedup_vs_baseline": 0.9736777750908279,
+        "best_batch": 1,
+        "best_speedup": 1.0045172158102051,
+        "worst_batch": 32,
+        "worst_speedup": 0.914062527533531,
+        "max_output_abs": 0.0,
+        "max_state_abs": 0.0
+      }
+    ]
+  }
+}

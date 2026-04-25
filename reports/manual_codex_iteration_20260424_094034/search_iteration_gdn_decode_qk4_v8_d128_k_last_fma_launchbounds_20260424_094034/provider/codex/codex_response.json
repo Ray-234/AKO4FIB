@@ -1,0 +1,1 @@
+{"variants":[{"name_suffix":"warp16_fma_launchbounds","base":"gdn_decode_cuda_warp16","transforms":["fma_update","launch_bounds"],"hypothesis":"Sweep to 16 rows per block to reduce launch overhead and improve q/k reuse while preserving the exact warp-row FMA update."}]}

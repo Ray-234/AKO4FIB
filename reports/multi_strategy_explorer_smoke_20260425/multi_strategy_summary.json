@@ -1,0 +1,124 @@
+{
+  "created_at": "2026-04-25T01:07:02.945838",
+  "framework_root": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+  "batch_sizes": [
+    1,
+    8,
+    32
+  ],
+  "thresholds": {
+    "min_accept_speedup": 1.005,
+    "min_batch_speedup": 0.99
+  },
+  "dry_run": true,
+  "update_search_tree": false,
+  "candidate_count": 2,
+  "ranked_results": [
+    {
+      "strategy": "D12",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0043_d12_warp_gate_broadcast.json",
+      "solution_name": "gdn_decode_codex_20260425_0043_d12_warp_gate_broadcast",
+      "definition": "gdn_decode_qk4_v8_d128_k_last",
+      "primary_metrics_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/multi_strategy_explorer_smoke_20260425/01_D12_gdn_decode_codex_20260425_0043_d12_warp_gate_broadcast_primary.json",
+      "primary_log": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/multi_strategy_explorer_smoke_20260425/01_D12_gdn_decode_codex_20260425_0043_d12_warp_gate_broadcast_primary.log",
+      "primary_metrics": {
+        "compile_ok": null,
+        "correctness_ok": null,
+        "decision": "dry_run",
+        "reason": "dry run; benchmark not executed",
+        "geomean_speedup": null,
+        "speedup_by_batch": {},
+        "latency_by_batch": {}
+      },
+      "final_metrics": {
+        "compile_ok": null,
+        "correctness_ok": null,
+        "decision": "dry_run",
+        "reason": "dry run; benchmark not executed",
+        "geomean_speedup": null,
+        "speedup_by_batch": {},
+        "latency_by_batch": {}
+      },
+      "primary_summary": {
+        "compile_ok": null,
+        "correctness_ok": null,
+        "decision": "dry_run",
+        "reason": "dry run; benchmark not executed",
+        "geomean_speedup": null,
+        "worst_batch_speedup": null,
+        "max_output_abs": null,
+        "max_state_abs": null,
+        "latency_by_batch": {},
+        "speedup_by_batch": {}
+      },
+      "retest_summary": null,
+      "final_summary": {
+        "compile_ok": null,
+        "correctness_ok": null,
+        "decision": "dry_run",
+        "reason": "dry run; benchmark not executed",
+        "geomean_speedup": null,
+        "worst_batch_speedup": null,
+        "max_output_abs": null,
+        "max_state_abs": null,
+        "latency_by_batch": {},
+        "speedup_by_batch": {}
+      }
+    },
+    {
+      "strategy": "D13",
+      "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0043_d13_exp2_gate_path.json",
+      "solution_name": "gdn_decode_codex_20260425_0043_d13_exp2_gate_path",
+      "definition": "gdn_decode_qk4_v8_d128_k_last",
+      "primary_metrics_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/multi_strategy_explorer_smoke_20260425/02_D13_gdn_decode_codex_20260425_0043_d13_exp2_gate_path_primary.json",
+      "primary_log": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/multi_strategy_explorer_smoke_20260425/02_D13_gdn_decode_codex_20260425_0043_d13_exp2_gate_path_primary.log",
+      "primary_metrics": {
+        "compile_ok": null,
+        "correctness_ok": null,
+        "decision": "dry_run",
+        "reason": "dry run; benchmark not executed",
+        "geomean_speedup": null,
+        "speedup_by_batch": {},
+        "latency_by_batch": {}
+      },
+      "final_metrics": {
+        "compile_ok": null,
+        "correctness_ok": null,
+        "decision": "dry_run",
+        "reason": "dry run; benchmark not executed",
+        "geomean_speedup": null,
+        "speedup_by_batch": {},
+        "latency_by_batch": {}
+      },
+      "primary_summary": {
+        "compile_ok": null,
+        "correctness_ok": null,
+        "decision": "dry_run",
+        "reason": "dry run; benchmark not executed",
+        "geomean_speedup": null,
+        "worst_batch_speedup": null,
+        "max_output_abs": null,
+        "max_state_abs": null,
+        "latency_by_batch": {},
+        "speedup_by_batch": {}
+      },
+      "retest_summary": null,
+      "final_summary": {
+        "compile_ok": null,
+        "correctness_ok": null,
+        "decision": "dry_run",
+        "reason": "dry run; benchmark not executed",
+        "geomean_speedup": null,
+        "worst_batch_speedup": null,
+        "max_output_abs": null,
+        "max_state_abs": null,
+        "latency_by_batch": {},
+        "speedup_by_batch": {}
+      }
+    }
+  ],
+  "recommended_commit_candidate": null
+}

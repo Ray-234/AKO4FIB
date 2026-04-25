@@ -1,0 +1,73 @@
+{
+  "created_at": "2026-04-24T03:24:32.568800",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_cuda_warp8",
+  "candidate_solution": "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds.json",
+  "compile_ok": true,
+  "correctness_ok": true,
+  "latency_by_batch": {
+    "1": {
+      "baseline_ms": 0.01443839967250824,
+      "candidate_ms": 0.014028799533843995
+    },
+    "8": {
+      "baseline_ms": 0.014131200313568116,
+      "candidate_ms": 0.013926400244235993
+    },
+    "32": {
+      "baseline_ms": 0.014643199741840363,
+      "candidate_ms": 0.014233599603176116
+    }
+  },
+  "speedup_by_batch": {
+    "1": 1.029197091146402,
+    "8": 1.014705887073502,
+    "32": 1.0287769889615868
+  },
+  "geomean_speedup": 1.0242044472258578,
+  "max_output_abs": 3.0517578125e-05,
+  "max_state_abs": 7.62939453125e-06,
+  "decision": "keep",
+  "reason": "candidate improves baseline with geomean speedup 1.024204x",
+  "compile_records": {
+    "gdn_decode_cuda_warp8": {
+      "built": true
+    },
+    "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds": {
+      "built": true
+    }
+  },
+  "runtime_errors": [],
+  "rows": [
+    {
+      "batch_size": 1,
+      "baseline_ms": 0.01443839967250824,
+      "candidate_ms": 0.014028799533843995,
+      "speedup": 1.029197091146402,
+      "output_max_abs": 0.0,
+      "state_max_abs": 3.814697265625e-06
+    },
+    {
+      "batch_size": 8,
+      "baseline_ms": 0.014131200313568116,
+      "candidate_ms": 0.013926400244235993,
+      "speedup": 1.014705887073502,
+      "output_max_abs": 3.0517578125e-05,
+      "state_max_abs": 3.814697265625e-06
+    },
+    {
+      "batch_size": 32,
+      "baseline_ms": 0.014643199741840363,
+      "candidate_ms": 0.014233599603176116,
+      "speedup": 1.0287769889615868,
+      "output_max_abs": 1.1920928955078125e-07,
+      "state_max_abs": 7.62939453125e-06
+    }
+  ],
+  "correctness_thresholds": {
+    "output_abs_tol": 0.0005,
+    "state_abs_tol": 0.0001
+  }
+}

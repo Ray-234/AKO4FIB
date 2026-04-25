@@ -1,0 +1,91 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "worker_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_032621",
+  "session_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032621/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032621",
+  "init": {
+    "status": "reused",
+    "paths": {
+      "task_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last",
+      "manifest": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/init/strategy_manifest.json",
+      "memory": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/experiment_memory.jsonl",
+      "tree": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/tree.json",
+      "lineage_state": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/lineage/lineage_state.json"
+    }
+  },
+  "incumbent_before": "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+  "incumbent_after": "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+  "commit_made": false,
+  "commit_snapshot": null,
+  "attempt_count": 1,
+  "latest_profile": null,
+  "latest_supervisor": {
+    "task": "gdn_decode_qk4_v8_d128_k_last",
+    "decision": "redirect",
+    "stagnation_reason": "compile_failure_loop",
+    "profile_bottleneck": "memory_bound_state_traffic",
+    "new_directions": [
+      {
+        "id": "minimal_contract_repair",
+        "goal": "Narrow patch scope and preserve official contract before further tuning."
+      },
+      {
+        "id": "reduce_template_surface",
+        "goal": "Remove ambitious code motion and stabilize build path first."
+      }
+    ],
+    "recent_attempt_count": 1,
+    "rationale": "Supervisor redirect produced from recent failed/plateaued attempts plus latest profile hint."
+  },
+  "attempts": [
+    {
+      "task": "gdn_decode_qk4_v8_d128_k_last",
+      "worker_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_032621",
+      "attempt_index": 1,
+      "attempt_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_032621_attempt_001",
+      "strategy": "fma_launchbounds",
+      "baseline_solution": "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+      "candidate_name": "",
+      "candidate_json": null,
+      "report_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032621/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032621/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032621",
+      "compile_ok": null,
+      "correctness_ok": null,
+      "decision": null,
+      "reason": null,
+      "geomean_speedup": null,
+      "relative_gain": 0.0,
+      "search_policy": {
+        "task": "gdn_decode_qk4_v8_d128_k_last",
+        "selected_strategy": "fma_launchbounds",
+        "rationale": [
+          "manifest primary bottleneck matches state update simplification"
+        ],
+        "candidates": [
+          {
+            "strategy": "fma_launchbounds",
+            "score": -1.0,
+            "reasons": [
+              "manifest primary bottleneck matches state update simplification"
+            ]
+          }
+        ],
+        "profile_bottleneck": null
+      },
+      "generator": "codex"
+    }
+  ],
+  "lineage_state": {
+    "task": "gdn_decode_qk4_v8_d128_k_last",
+    "created_at": "2026-04-24T03:22:19.823766",
+    "updated_at": "2026-04-24T03:24:33.137996",
+    "incumbent_commit_id": "commit_0001",
+    "incumbent_solution_name": "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+    "incumbent_score": 1.0242044472258578,
+    "commit_count": 2,
+    "source": "strategy_init",
+    "metadata": {
+      "init_status": "reused"
+    }
+  },
+  "generator": "codex",
+  "fallback_generator": "deterministic"
+}

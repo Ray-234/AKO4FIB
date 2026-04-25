@@ -1,0 +1,6 @@
+{
+  "stagnated": true,
+  "reason": "compile_failure_loop",
+  "window": 2,
+  "suggested_action": "redirect"
+}

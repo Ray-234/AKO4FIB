@@ -1,0 +1,1 @@
+{"variants":[{"name_suffix":"warp4_fma_launchbounds","base":"gdn_decode_cuda_warp4","transforms":["fma_update","launch_bounds"],"hypothesis":"Smaller 4-warp blocks keep one-warp-per-row correctness while reducing block footprint to improve occupancy and latency hiding for state-traffic-bound decode."}]}

@@ -1,0 +1,31 @@
+{
+  "documents": [
+    {
+      "id": "ptx_isa_cn",
+      "path": "docs/hardware/ptx-isa-cn",
+      "source": "https://github.com/FdyCN/PTX-ISA",
+      "type": "community_translation",
+      "tags": ["ptx", "isa", "cuda", "chinese", "rg"]
+    },
+    {
+      "id": "ptx_isa_official",
+      "path": "docs/hardware/ptx-isa-official",
+      "source": "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html",
+      "type": "official_reference",
+      "tags": ["ptx", "isa", "nvidia", "official"]
+    },
+    {
+      "id": "local_flashinfer_notes",
+      "path": "docs/hardware/flashinfer",
+      "source": "local",
+      "type": "local_notes",
+      "tags": ["flashinfer", "bench", "gdn", "moe", "dsa"]
+    }
+  ],
+  "retrieval_policy": {
+    "prefer_local_docs": true,
+    "prefer_official_for_new_arch_features": true,
+    "default_tool": "rg",
+    "max_snippet_chars": 500
+  }
+}

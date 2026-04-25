@@ -1,0 +1,19 @@
+{
+  "provider": {
+    "model_provider": "OpenAI",
+    "base_url": "https://ccmaxshop.de5.net",
+    "wire_api": "responses",
+    "model": "gpt-5.4",
+    "review_model": "gpt-5.4",
+    "model_reasoning_effort": "xhigh",
+    "disable_response_storage": true,
+    "network_access": "enabled",
+    "model_context_window": 1000000,
+    "model_auto_compact_token_limit": 900000
+  },
+  "attempted": true,
+  "status": "http_error",
+  "code": 524,
+  "body": "error code: 524",
+  "elapsed_seconds": 126.17946720123291
+}

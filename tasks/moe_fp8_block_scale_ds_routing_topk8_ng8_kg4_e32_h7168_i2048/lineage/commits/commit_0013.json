@@ -1,0 +1,16 @@
+{
+  "commit_id": "commit_0013",
+  "solution_name": "moe_codex_20260425_m20a_triton_gemv_swiglu_fix1",
+  "solution_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m20a_triton_gemv_swiglu_fix1.json",
+  "parent_commit": "commit_0012",
+  "parent_solution": "moe_codex_20260425_m19a_cache_local_execution_plan",
+  "strategy": "M20a_triton_gemv_swiglu_true_compute",
+  "validity_tier": "stateful_preprocess_no_output_memoization",
+  "score": 22.87550315480272,
+  "incremental_score_vs_parent": 1.0360520194271492,
+  "created_at": "2026-04-25T03:24:59",
+  "correctness_ok": true,
+  "benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m20a_triton_gemv_swiglu_fix1_20260425_vs_torchbaseline.json",
+  "parent_benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m20a_triton_gemv_swiglu_fix1_20260425_vs_m19a.json",
+  "notes": "Production/preprocess side-branch. Uses Triton GEMV1+SwiGLU and GEMV2 kernels, does not memoize final output. Correctness matched_ratio=1.0 but max_abs=1024 due different accumulation/order; treat as numerically risky low-bit-accepted candidate."
+}

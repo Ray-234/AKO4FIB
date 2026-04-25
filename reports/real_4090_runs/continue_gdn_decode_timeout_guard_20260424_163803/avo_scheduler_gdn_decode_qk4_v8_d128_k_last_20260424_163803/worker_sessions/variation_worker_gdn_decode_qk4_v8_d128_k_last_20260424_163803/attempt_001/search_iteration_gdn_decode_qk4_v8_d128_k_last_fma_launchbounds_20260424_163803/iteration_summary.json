@@ -1,0 +1,141 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "strategy": "fma_launchbounds",
+  "baseline_solution": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+  "report_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_163803",
+  "python_bin": "/root/mlsys_flashinfer_challenge/.venv/bin/python3",
+  "init": {
+    "status": "reused",
+    "paths": {
+      "task_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last",
+      "init_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/init",
+      "search_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search",
+      "manifest": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/init/strategy_manifest.json",
+      "injection_plan": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/init/injection_plan.md",
+      "strategy_lock": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/init/strategy_lock.json",
+      "tree": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/tree.json",
+      "memory": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/experiment_memory.jsonl"
+    }
+  },
+  "baseline_verify": {
+    "task": "gdn_decode_qk4_v8_d128_k_last",
+    "solution": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+    "solution_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_104355_warp4_fma_launchbounds.json",
+    "passed": true,
+    "strategy_checks": [
+      {
+        "strategy_id": "warp_row_mapping",
+        "markers": [
+          "WARP_SIZE",
+          "ROWS_PER_BLOCK",
+          "warp_sum",
+          "lane",
+          "warp"
+        ],
+        "missing": [],
+        "passed": true
+      },
+      {
+        "strategy_id": "flashinfer_bench_contract",
+        "markers": [
+          "PYBIND11_MODULE",
+          "torch::Tensor output",
+          "torch::Tensor new_state"
+        ],
+        "missing": [],
+        "passed": true
+      }
+    ],
+    "contract_checks": {
+      "has_pybind": true,
+      "has_run": true,
+      "has_output_tensor": true,
+      "has_new_state_tensor": true
+    }
+  },
+  "hypothesis": "Root bottleneck is `memory_bound_state_traffic` and current parent is `gdn_decode_codex_20260424_104355_warp4_fma_launchbounds`. Use deterministic local-subagent strategy `fma_launchbounds` to preserve warp-row mapping while changing only the allowed kernel body. Current search tree has 6 nodes and history has 5 entries; 5 prior attempts recorded. Success means compile passes, correctness stays within tolerance, and measured latency beats the baseline geomean.",
+  "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_163803.json",
+  "candidate_meta_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_163803/candidate_meta.json",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_163803/candidate_solution.json",
+  "candidate_name": "gdn_decode_codex_20260424_163829_warp8_fma_launchbounds",
+  "generator": "codex",
+  "candidate_verify": {
+    "task": "gdn_decode_qk4_v8_d128_k_last",
+    "solution": "gdn_decode_codex_20260424_163829_warp8_fma_launchbounds",
+    "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_163803/candidate_solution.json",
+    "passed": true,
+    "strategy_checks": [
+      {
+        "strategy_id": "warp_row_mapping",
+        "markers": [
+          "WARP_SIZE",
+          "ROWS_PER_BLOCK",
+          "warp_sum",
+          "lane",
+          "warp"
+        ],
+        "missing": [],
+        "passed": true
+      },
+      {
+        "strategy_id": "flashinfer_bench_contract",
+        "markers": [
+          "PYBIND11_MODULE",
+          "torch::Tensor output",
+          "torch::Tensor new_state"
+        ],
+        "missing": [],
+        "passed": true
+      }
+    ],
+    "contract_checks": {
+      "has_pybind": true,
+      "has_run": true,
+      "has_output_tensor": true,
+      "has_new_state_tensor": true
+    }
+  },
+  "benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_163803/benchmark_result.json",
+  "benchmark": {
+    "workspace": "/root/mlsys_flashinfer_challenge",
+    "task": "gdn_decode_qk4_v8_d128_k_last",
+    "baseline_solution": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+    "candidate_solution": "gdn_decode_codex_20260424_163829_warp8_fma_launchbounds",
+    "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_163803/candidate_solution.json",
+    "compile_ok": false,
+    "correctness_ok": false,
+    "latency_by_batch": {
+      "1": {
+        "baseline_ms": null,
+        "candidate_ms": null
+      },
+      "8": {
+        "baseline_ms": null,
+        "candidate_ms": null
+      },
+      "32": {
+        "baseline_ms": null,
+        "candidate_ms": null
+      }
+    },
+    "speedup_by_batch": {
+      "1": null,
+      "8": null,
+      "32": null
+    },
+    "geomean_speedup": null,
+    "max_output_abs": null,
+    "max_state_abs": null,
+    "decision": "reject",
+    "reason": "benchmark command did not produce result json",
+    "error": "missing benchmark_result.json"
+  },
+  "tree_update": {
+    "tree_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/tree.json",
+    "experiment_memory_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/experiment_memory.jsonl",
+    "node_id": "node_20260424_164129_gdn_decode_codex_20260424_163829_warp8_fma_launchbounds",
+    "decision": "reject",
+    "reason": "benchmark command did not produce result json",
+    "total_nodes": 7
+  }
+}

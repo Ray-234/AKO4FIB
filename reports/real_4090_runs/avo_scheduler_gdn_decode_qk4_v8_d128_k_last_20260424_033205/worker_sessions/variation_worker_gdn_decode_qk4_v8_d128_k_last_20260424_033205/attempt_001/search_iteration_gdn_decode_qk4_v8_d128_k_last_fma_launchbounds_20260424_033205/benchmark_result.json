@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-04-24T03:32:05.377199",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds",
+  "candidate_solution": "gdn_decode_codex_20260424_033205_det_20260424_033205_fma_launchbounds",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_033205_det_20260424_033205_fma_launchbounds.json",
+  "compile_ok": true,
+  "correctness_ok": true,
+  "latency_by_batch": {
+    "1": {
+      "baseline_ms": null,
+      "candidate_ms": null
+    },
+    "8": {
+      "baseline_ms": null,
+      "candidate_ms": null
+    },
+    "32": {
+      "baseline_ms": null,
+      "candidate_ms": null
+    }
+  },
+  "speedup_by_batch": {
+    "1": null,
+    "8": null,
+    "32": null
+  },
+  "geomean_speedup": 1.0,
+  "max_output_abs": 0.0,
+  "max_state_abs": 0.0,
+  "decision": "reject",
+  "reason": "candidate source is identical to baseline",
+  "compile_records": {
+    "gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds": {
+      "built": true
+    },
+    "gdn_decode_codex_20260424_033205_det_20260424_033205_fma_launchbounds": {
+      "built": true
+    }
+  },
+  "runtime_errors": [],
+  "rows": [],
+  "correctness_thresholds": {
+    "output_abs_tol": 0.0005,
+    "state_abs_tol": 0.0001
+  }
+}

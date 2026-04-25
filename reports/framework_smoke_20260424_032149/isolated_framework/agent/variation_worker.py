@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import candidate_store
+import db as avo_db
+import lineage_store
+import policy as avo_policy
+import search_policy
+import stagnation_detector
+import strategy_supervisor
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+
+
+def resolve_python(workspace: Path) -> Path:
+    candidate = workspace / ".venv" / "bin" / "python3"
+    return candidate if candidate.exists() else Path(sys.executable).resolve()
+
+
+def load_jsonl(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    rows: list[dict[str, Any]] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line:
+            rows.append(json.loads(line))
+    return rows
+
+
+def init_paths(framework_root: Path, task: str) -> dict[str, Path]:
+    task_dir = framework_root / "tasks" / task
+    return {
+        "task_dir": task_dir,
+        "manifest": task_dir / "init" / "strategy_manifest.json",
+        "memory": task_dir / "search" / "experiment_memory.jsonl",
+        "tree": task_dir / "search" / "tree.json",
+        "lineage_state": task_dir / "lineage" / "lineage_state.json",
+    }
+
+
+def ensure_init(framework_root: Path, workspace: Path, task: str, session_dir: Path) -> dict[str, Any]:
+    paths = init_paths(framework_root, task)
+    required = [paths["manifest"], paths["tree"]]
+    if all(path.exists() for path in required):
+        return {"status": "reused", "paths": {k: str(v) for k, v in paths.items()}}
+    python_bin = resolve_python(workspace)
+    cmd = [
+        str(python_bin),
+        str(framework_root / "agent" / "run_init.py"),
+        "--framework-root",
+        str(framework_root),
+        "--workspace",
+        str(workspace),
+        "--task",
+        task,
+    ]
+    proc = subprocess.run(cmd, cwd=framework_root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    (session_dir / "logs").mkdir(parents=True, exist_ok=True)
+    (session_dir / "logs" / "run_init.log").write_text(proc.stdout)
+    if proc.returncode != 0:
+        raise RuntimeError(f"run_init failed: {proc.stdout[-4000:]}")
+    return {"status": "created", "paths": {k: str(v) for k, v in paths.items()}}
+
+
+def _parse_iteration_report_dir(stdout_text: str) -> Path | None:
+    stdout_text = stdout_text.strip()
+    if not stdout_text:
+        return None
+    try:
+        payload = json.loads(stdout_text)
+        report_dir = payload.get("report_dir")
+        return Path(report_dir).resolve() if report_dir else None
+    except json.JSONDecodeError:
+        start = stdout_text.rfind("{")
+        if start >= 0:
+            try:
+                payload = json.loads(stdout_text[start:])
+                report_dir = payload.get("report_dir")
+                return Path(report_dir).resolve() if report_dir else None
+            except json.JSONDecodeError:
+                pass
+    return None
+
+
+def _relative_gain(benchmark: dict[str, Any]) -> float:
+    gain = benchmark.get("geomean_speedup")
+    if gain is None:
+        return 0.0
+    return max(float(gain) - 1.0, 0.0)
+
+
+def run_worker_session(
+    *,
+    framework_root: Path,
+    workspace: Path,
+    task: str,
+    baseline_solution: str | None = None,
+    batch_sizes: str = "1,8,32",
+    warmup: int = 3,
+    iters: int = 30,
+    max_attempts: int = 4,
+    profile_every: int = 1,
+    session_root: Path | None = None,
+    generator: str = "deterministic",
+    fallback_generator: str = "deterministic",
+) -> dict[str, Any]:
+    python_bin = resolve_python(workspace)
+    worker_id = f"worker_{task}_{dt.datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    root = session_root or (framework_root / "reports")
+    session_dir = root / f"variation_worker_{task}_{dt.datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    session_dir.mkdir(parents=True, exist_ok=True)
+    (session_dir / "logs").mkdir(parents=True, exist_ok=True)
+
+    init_result = ensure_init(framework_root, workspace, task, session_dir)
+    paths = init_paths(framework_root, task)
+    manifest = load_json(paths["manifest"])
+    history = load_jsonl(paths["memory"])
+
+    root_solution = baseline_solution or str(manifest.get("root_solution"))
+    lineage_state = lineage_store.init_lineage(
+        framework_root,
+        task,
+        root_solution=root_solution,
+        metadata={"init_status": init_result.get("status")},
+    )
+    incumbent_solution = str(lineage_state.get("incumbent_solution_name") or root_solution)
+    parent_commit_id = str(lineage_state.get("incumbent_commit_id"))
+
+    policy = avo_policy.build_policy(framework_root, workspace, task)
+    allowed_session = avo_policy.check_write_path(policy, session_dir)
+    if not allowed_session.get("allowed"):
+        raise RuntimeError(f"worker session directory blocked by policy: {allowed_session}")
+
+    attempts: list[dict[str, Any]] = []
+    latest_profile: dict[str, Any] | None = None
+    latest_supervisor: dict[str, Any] | None = None
+    commit_snapshot: dict[str, Any] | None = None
+
+    for attempt_index in range(1, max_attempts + 1):
+        choice = search_policy.choose_next_strategy(
+            task=task,
+            manifest=manifest,
+            history=history,
+            worker_attempts=attempts,
+            latest_profile=latest_profile,
+            supervisor_hint=latest_supervisor,
+        )
+        strategy = str(choice["selected_strategy"])
+        attempt_root = session_dir / f"attempt_{attempt_index:03d}"
+        attempt_root.mkdir(parents=True, exist_ok=True)
+        prior_profile_json: Path | None = None
+        if latest_profile:
+            prior_profile_json = attempt_root / "prior_profile.json"
+            write_json(prior_profile_json, latest_profile)
+        iteration_cmd = [
+            str(python_bin),
+            str(framework_root / "agent" / "run_search_iteration.py"),
+            "--workspace",
+            str(workspace),
+            "--task",
+            task,
+            "--strategy",
+            strategy,
+            "--baseline-solution",
+            incumbent_solution,
+            "--batch-sizes",
+            batch_sizes,
+            "--warmup",
+            str(warmup),
+            "--iters",
+            str(iters),
+            "--report-dir",
+            str(attempt_root),
+            "--framework-root",
+            str(framework_root),
+            "--generator",
+            generator,
+            "--fallback-generator",
+            fallback_generator,
+        ]
+        if prior_profile_json:
+            iteration_cmd.extend(["--profile-json", str(prior_profile_json)])
+        proc = subprocess.run(iteration_cmd, cwd=framework_root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        (attempt_root / "worker_stdout.log").write_text(proc.stdout)
+        report_dir = _parse_iteration_report_dir(proc.stdout)
+        if not report_dir:
+            raise RuntimeError(f"unable to parse run_search_iteration output: {proc.stdout[-2000:]}")
+        summary = load_json(report_dir / "iteration_summary.json")
+        benchmark = summary.get("benchmark") or {}
+        candidate_name = str(summary.get("candidate_name") or "")
+        candidate_json = Path(summary.get("candidate_json")).resolve() if summary.get("candidate_json") else None
+        candidate_id = f"{worker_id}_attempt_{attempt_index:03d}"
+        attempt_record = {
+            "task": task,
+            "worker_id": worker_id,
+            "attempt_index": attempt_index,
+            "attempt_id": candidate_id,
+            "strategy": strategy,
+            "baseline_solution": incumbent_solution,
+            "candidate_name": candidate_name,
+            "candidate_json": str(candidate_json) if candidate_json else None,
+            "report_dir": str(report_dir),
+            "compile_ok": benchmark.get("compile_ok"),
+            "correctness_ok": benchmark.get("correctness_ok"),
+            "decision": benchmark.get("decision"),
+            "reason": benchmark.get("reason"),
+            "geomean_speedup": benchmark.get("geomean_speedup"),
+            "relative_gain": _relative_gain(benchmark),
+            "search_policy": choice,
+            "generator": generator,
+        }
+        attempts.append(attempt_record)
+        avo_db.append_record(framework_root, "worker_attempts", attempt_record)
+
+        if candidate_json and candidate_json.exists():
+            metadata = {
+                "task": task,
+                "candidate_name": candidate_name,
+                "generator": generator,
+                "strategy": strategy,
+                "baseline_solution": incumbent_solution,
+                "worker_id": worker_id,
+                "attempt_index": attempt_index,
+                "report_dir": str(report_dir),
+            }
+            candidate_store.register_candidate(
+                framework_root,
+                task,
+                candidate_id=candidate_id,
+                candidate_json=candidate_json,
+                metadata=metadata,
+            )
+
+        if summary.get("benchmark_json") and (attempt_index % max(profile_every, 1) == 0):
+            profile_json = report_dir / "profile_result.json"
+            profile_cmd = [
+                str(python_bin),
+                str(framework_root / "agent" / "profile_candidate.py"),
+                "--framework-root",
+                str(framework_root),
+                "--task",
+                task,
+                "--benchmark-json",
+                str(report_dir / "benchmark_result.json"),
+                "--out-json",
+                str(profile_json),
+            ]
+            subprocess.run(profile_cmd, cwd=framework_root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            if profile_json.exists():
+                latest_profile = load_json(profile_json)
+
+        if benchmark.get("decision") == "keep" and candidate_json:
+            commit_snapshot = lineage_store.commit_candidate(
+                framework_root,
+                task,
+                solution_name=candidate_name,
+                candidate_json=str(candidate_json),
+                parent_commit_id=parent_commit_id,
+                benchmark=benchmark,
+                worker_id=worker_id,
+                strategy=strategy,
+                summary=f"Committed from variation worker after attempt {attempt_index}.",
+                report_dir=str(report_dir),
+                profile_summary=latest_profile or {},
+                branch_packet=summary.get("branch_packet"),
+            )
+            incumbent_solution = candidate_name
+            parent_commit_id = str(commit_snapshot["commit_id"])
+            break
+
+        stagnation = stagnation_detector.detect_stagnation(attempts, window=min(4, max_attempts))
+        if stagnation.get("stagnated"):
+            stagnation_json = attempt_root / "stagnation.json"
+            write_json(stagnation_json, stagnation)
+            latest_supervisor = strategy_supervisor.propose_strategy_redirect(
+                task=task,
+                manifest=manifest,
+                stagnation=stagnation,
+                latest_profile=latest_profile,
+                attempts=attempts,
+            )
+            supervisor_json = attempt_root / "supervisor.json"
+            write_json(supervisor_json, latest_supervisor)
+            avo_db.append_record(
+                framework_root,
+                "supervisor_events",
+                {
+                    "task": task,
+                    "worker_id": worker_id,
+                    "attempt_index": attempt_index,
+                    "stagnation": stagnation,
+                    "supervisor": latest_supervisor,
+                },
+            )
+            if latest_supervisor.get("decision") == "stop":
+                break
+
+    result = {
+        "task": task,
+        "worker_id": worker_id,
+        "session_dir": str(session_dir),
+        "init": init_result,
+        "incumbent_before": root_solution,
+        "incumbent_after": incumbent_solution,
+        "commit_made": bool(commit_snapshot),
+        "commit_snapshot": commit_snapshot,
+        "attempt_count": len(attempts),
+        "latest_profile": latest_profile,
+        "latest_supervisor": latest_supervisor,
+        "attempts": attempts,
+        "lineage_state": lineage_store.load_state(framework_root, task),
+        "generator": generator,
+        "fallback_generator": fallback_generator,
+    }
+    write_json(session_dir / "worker_summary.json", result)
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run one AVO-style bounded variation worker session.")
+    parser.add_argument("--framework-root", default=str(Path(__file__).resolve().parents[1]))
+    parser.add_argument("--workspace", required=True)
+    parser.add_argument("--task", required=True)
+    parser.add_argument("--baseline-solution")
+    parser.add_argument("--batch-sizes", default="1,8,32")
+    parser.add_argument("--warmup", type=int, default=3)
+    parser.add_argument("--iters", type=int, default=30)
+    parser.add_argument("--max-attempts", type=int, default=4)
+    parser.add_argument("--profile-every", type=int, default=1)
+    parser.add_argument("--session-root")
+    parser.add_argument("--generator", default="deterministic")
+    parser.add_argument("--fallback-generator", default="deterministic")
+    args = parser.parse_args()
+
+    framework_root = Path(args.framework_root).resolve()
+    workspace = Path(args.workspace).resolve()
+    result = run_worker_session(
+        framework_root=framework_root,
+        workspace=workspace,
+        task=args.task,
+        baseline_solution=args.baseline_solution,
+        batch_sizes=args.batch_sizes,
+        warmup=args.warmup,
+        iters=args.iters,
+        max_attempts=args.max_attempts,
+        profile_every=args.profile_every,
+        session_root=Path(args.session_root).resolve() if args.session_root else None,
+        generator=args.generator,
+        fallback_generator=args.fallback_generator,
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,879 @@
+{
+  "branch_id": "branch_20260424_231957",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "target_gpu": {
+    "name": "B200",
+    "sm": "sm_100a"
+  },
+  "parent_variant": "gdn_decode_codex_20260424_184701_fma_launchbounds_balance",
+  "strategy": "d10_batch_regime_specialization",
+  "strategy_plan": {
+    "created_at": "2026-04-24T23:19:57.471862",
+    "task": "gdn_decode_qk4_v8_d128_k_last",
+    "phase": "profile_doc_strategy_selection",
+    "latest_profile_source": "heuristic_proxy_from_benchmark",
+    "profile_bottleneck": "memory_bound",
+    "profile_signals": [
+      "low_l2_reuse",
+      "low_occupancy",
+      "memory_bound"
+    ],
+    "disasm_feedback": {
+      "recent_count": 8,
+      "signal_counts": {},
+      "rejected_signal_counts": {},
+      "kept_signal_counts": {},
+      "examples": {}
+    },
+    "microbench_feedback": {
+      "created_at": "2026-04-24T23:19:57.003306",
+      "task": "gdn_decode_qk4_v8_d128_k_last",
+      "baseline_solution": "gdn_decode_codex_20260424_184701_fma_launchbounds_balance",
+      "matrix_entry_count": 6,
+      "control_results": {
+        "rows_per_block": {
+          "variant_count": 3,
+          "valid_count": 3,
+          "best_valid_candidate": "gdn_decode_cuda_warp4",
+          "best_valid_geomean_speedup": 1.0193459959254432
+        },
+        "reduction_path": {
+          "variant_count": 1,
+          "valid_count": 1,
+          "best_valid_candidate": "gdn_decode_cuda_parallel",
+          "best_valid_geomean_speedup": 0.7189803492663444
+        },
+        "gva_reuse": {
+          "variant_count": 1,
+          "valid_count": 1,
+          "best_valid_candidate": "gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1",
+          "best_valid_geomean_speedup": 0.9632154987596608
+        },
+        "vectorized_state_io": {
+          "variant_count": 1,
+          "valid_count": 0,
+          "best_valid_candidate": null,
+          "best_valid_geomean_speedup": null
+        }
+      },
+      "strategy_bias": {
+        "d10_batch_regime_specialization": {
+          "score_delta": 6.5,
+          "reason": "rows_per_block control shows different winners across batch regimes | d03_gva_reuse helps small/medium batch but regresses large batch",
+          "evidence": "{\"1\": \"16\", \"8\": \"4\", \"32\": \"4\"} | gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1"
+        },
+        "d11_register_pressure_control": {
+          "score_delta": 1.0,
+          "reason": "rows_per_block control suggests launch/register tuning remains active",
+          "evidence": "best rows_per_block candidate=gdn_decode_cuda_warp4"
+        },
+        "d03_gva_reuse": {
+          "score_delta": -0.8,
+          "reason": "microbench best candidate is still below baseline geomean",
+          "evidence": "gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1"
+        },
+        "d05_vectorized_state_rw": {
+          "score_delta": -1.2,
+          "reason": "microbench family had no correctness-passing candidate",
+          "evidence": "gdn_decode_codex_20260424_204421_d05_vectorized_state_rw_fix3"
+        }
+      },
+      "recommendations": [
+        "rows_per_block winners differ by batch; favor D10 batch-regime specialization",
+        "d03_gva_reuse shows strong batch split; favor D10 over standalone rollout",
+        "d05_vectorized_state_rw family failed correctness in microbench"
+      ]
+    },
+    "injected_strategy_ids": [
+      "d02_k_last_thread_mapping",
+      "flashinfer_bench_contract",
+      "k_last_thread_mapping",
+      "warp_row_mapping"
+    ],
+    "attempted_strategy_ids": [
+      "d01_one_kernel_full_step_fusion",
+      "fma_launchbounds",
+      "fma_update",
+      "gdn_decode_memory_bound_state_fusion",
+      "launch_bounds"
+    ],
+    "committed_strategy_ids": [
+      "d01_one_kernel_full_step_fusion",
+      "fma_launchbounds",
+      "fma_launchbounds_warp8_recovery",
+      "fma_update",
+      "gdn_decode_memory_bound_state_fusion",
+      "launch_bounds"
+    ],
+    "used_strategy_ids": [
+      "d01_one_kernel_full_step_fusion",
+      "d02_k_last_thread_mapping",
+      "flashinfer_bench_contract",
+      "fma_launchbounds",
+      "fma_launchbounds_warp8_recovery",
+      "fma_update",
+      "gdn_decode_memory_bound_state_fusion",
+      "k_last_thread_mapping",
+      "launch_bounds",
+      "warp_row_mapping"
+    ],
+    "supervisor_hint": {},
+    "selected_strategy": "d10_batch_regime_specialization",
+    "selected_mutation_id": "D10",
+    "selected_query": "gdn decode flashinfer d10_batch_regime_specialization D10 gdn decode batch regime small batch large batch specialization low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+    "selected_doc_snippets": [
+      {
+        "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+        "line": 40,
+        "snippet": "4. `D10_batch_regime_specialization`: treat small, medium, and large batch as different regimes; do not accept a candidate that only wins one regime unless the target score weights it.",
+        "score": 11
+      },
+      {
+        "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+        "line": 1278,
+        "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+        "score": 9
+      },
+      {
+        "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+        "line": 48,
+        "snippet": "- `D07_persistent_decode_scheduler`: use for small-batch launch/scheduler overhead, but validate large-batch regressions.",
+        "score": 9
+      },
+      {
+        "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+        "line": 4,
+        "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+        "score": 7
+      },
+      {
+        "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+        "line": 5,
+        "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_002\",\"title\":\"GDN prefill priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"prefill\",\"chunk scan\",\"matrixize\"],\"text\":\"GDN prefill is the natural place to explore chunk scan, chunk-local reuse, and CuTe or CUTLASS if chunking turns the workload into matrix-like block work.\"}",
+        "score": 6
+      },
+      {
+        "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+        "line": 22,
+        "snippet": "你正在为 FlashInfer-Bench / MLSys NVIDIA Track 在 NVIDIA B200/SM100 上优化 Gated Delta Net（GDN）相关算子。GDN 的主要困难不是公式复杂，而是状态：decode 阶段是单 token 的 recurrent state read-modify-write，通常受 state 读写带宽、访存合并、launch/occupancy 和数值稳定性共同限制；prefill 阶段必须把 token-by-token recurrence 改写为 chunkwise / scan / block recurrence，才能获得足够并行度和更高算术强度。",
+        "score": 6
+      }
+    ],
+    "selected_requires_source_replacement": true,
+    "selection_rationale": [
+      "manifest primary bottleneck is memory-bound state traffic",
+      "retrieved 6 supporting markdown/KB snippets",
+      "microbench bias +6.50: rows_per_block control shows different winners across batch regimes | d03_gva_reuse helps small/medium batch but regresses large batch"
+    ],
+    "exhausted_all_new_strategies": false,
+    "candidates": [
+      {
+        "strategy": "d10_batch_regime_specialization",
+        "mutation_id": "D10",
+        "title": "Batch-regime specialization",
+        "requires_source_replacement": true,
+        "risk": "medium",
+        "score": 9.5,
+        "blocked": false,
+        "blocked_reason": null,
+        "reasons": [
+          "manifest primary bottleneck is memory-bound state traffic",
+          "retrieved 6 supporting markdown/KB snippets",
+          "microbench bias +6.50: rows_per_block control shows different winners across batch regimes | d03_gva_reuse helps small/medium batch but regresses large batch"
+        ],
+        "query": "gdn decode flashinfer d10_batch_regime_specialization D10 gdn decode batch regime small batch large batch specialization low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+            "line": 40,
+            "snippet": "4. `D10_batch_regime_specialization`: treat small, medium, and large batch as different regimes; do not accept a candidate that only wins one regime unless the target score weights it.",
+            "score": 11
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 9
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+            "line": 48,
+            "snippet": "- `D07_persistent_decode_scheduler`: use for small-batch launch/scheduler overhead, but validate large-batch regressions.",
+            "score": 9
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 5,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_002\",\"title\":\"GDN prefill priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"prefill\",\"chunk scan\",\"matrixize\"],\"text\":\"GDN prefill is the natural place to explore chunk scan, chunk-local reuse, and CuTe or CUTLASS if chunking turns the workload into matrix-like block work.\"}",
+            "score": 6
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 22,
+            "snippet": "你正在为 FlashInfer-Bench / MLSys NVIDIA Track 在 NVIDIA B200/SM100 上优化 Gated Delta Net（GDN）相关算子。GDN 的主要困难不是公式复杂，而是状态：decode 阶段是单 token 的 recurrent state read-modify-write，通常受 state 读写带宽、访存合并、launch/occupancy 和数值稳定性共同限制；prefill 阶段必须把 token-by-token recurrence 改写为 chunkwise / scan / block recurrence，才能获得足够并行度和更高算术强度。",
+            "score": 6
+          }
+        ]
+      },
+      {
+        "strategy": "d04_smem_swizzle_state_tile",
+        "mutation_id": "D04",
+        "title": "Shared-memory state tile staging and swizzle",
+        "requires_source_replacement": true,
+        "risk": "high",
+        "score": 8.5,
+        "blocked": false,
+        "blocked_reason": null,
+        "reasons": [
+          "profile signal match: low_l2_reuse, memory_bound",
+          "manifest primary bottleneck is memory-bound state traffic",
+          "retrieved 6 supporting markdown/KB snippets",
+          "high-risk mutation; require stronger evidence"
+        ],
+        "query": "gdn decode flashinfer d04_smem_swizzle_state_tile D04 gdn decode shared memory swizzle bank conflict state tile low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1173,
+            "snippet": "  \"query\": \"GDN decode one pass state update k-last coalesced vectorized load shared memory swizzle B200\"",
+            "score": 9
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 9
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1281,
+            "snippet": "B200: tcgen05 is powerful for matmul, but decode GEMV usually cannot use it effectively. Shared memory is large but not enough to hold full state; use tiles.",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/hardware/memory_hierarchy_bank_conflict.md",
+            "line": 11,
+            "snippet": "3. shared memory bandwidth and bank conflict risk",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/workflow/ncu_guided_micro_tuning.md",
+            "line": 62,
+            "snippet": "shared memory bank conflict swizzle register pressure occupancy",
+            "score": 7
+          }
+        ]
+      },
+      {
+        "strategy": "d03_gva_reuse",
+        "mutation_id": "D03",
+        "title": "GVA q/k reuse across value heads",
+        "requires_source_replacement": true,
+        "risk": "medium",
+        "score": 8.2,
+        "blocked": false,
+        "blocked_reason": null,
+        "reasons": [
+          "profile signal match: low_l2_reuse, memory_bound",
+          "manifest primary bottleneck is memory-bound state traffic",
+          "retrieved 6 supporting markdown/KB snippets",
+          "microbench bias -0.80: microbench best candidate is still below baseline geomean"
+        ],
+        "query": "gdn decode flashinfer d03_gva_reuse D03 gdn decode gva q k reuse value heads load reuse low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 10
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 5,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_002\",\"title\":\"GDN prefill priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"prefill\",\"chunk scan\",\"matrixize\"],\"text\":\"GDN prefill is the natural place to explore chunk scan, chunk-local reuse, and CuTe or CUTLASS if chunking turns the workload into matrix-like block work.\"}",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1173,
+            "snippet": "  \"query\": \"GDN decode one pass state update k-last coalesced vectorized load shared memory swizzle B200\"",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+            "line": 45,
+            "snippet": "- `D03_gva_reuse_qk_across_v_heads`: reuse q/k for value-head groups when `num_v_heads > num_q_heads`.",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 22,
+            "snippet": "你正在为 FlashInfer-Bench / MLSys NVIDIA Track 在 NVIDIA B200/SM100 上优化 Gated Delta Net（GDN）相关算子。GDN 的主要困难不是公式复杂，而是状态：decode 阶段是单 token 的 recurrent state read-modify-write，通常受 state 读写带宽、访存合并、launch/occupancy 和数值稳定性共同限制；prefill 阶段必须把 token-by-token recurrence 改写为 chunkwise / scan / block recurrence，才能获得足够并行度和更高算术强度。",
+            "score": 6
+          }
+        ]
+      },
+      {
+        "strategy": "d05_vectorized_state_rw",
+        "mutation_id": "D05",
+        "title": "Vectorized state load/store",
+        "requires_source_replacement": true,
+        "risk": "medium",
+        "score": 7.8,
+        "blocked": false,
+        "blocked_reason": null,
+        "reasons": [
+          "profile signal match: low_l2_reuse, memory_bound",
+          "manifest primary bottleneck is memory-bound state traffic",
+          "retrieved 6 supporting markdown/KB snippets",
+          "microbench bias -1.20: microbench family had no correctness-passing candidate"
+        ],
+        "query": "gdn decode flashinfer d05_vectorized_state_rw D05 gdn decode vectorized state load state store coalesced low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 9
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+            "line": 46,
+            "snippet": "- `D05_vectorized_state_load_store`: try vectorized state copies only with alignment proof and scalar fallback.",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 5,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_002\",\"title\":\"GDN prefill priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"prefill\",\"chunk scan\",\"matrixize\"],\"text\":\"GDN prefill is the natural place to explore chunk scan, chunk-local reuse, and CuTe or CUTLASS if chunking turns the workload into matrix-like block work.\"}",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 815,
+            "snippet": "mutation_id: D05_vectorized_state_load_store",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1173,
+            "snippet": "  \"query\": \"GDN decode one pass state update k-last coalesced vectorized load shared memory swizzle B200\"",
+            "score": 7
+          }
+        ]
+      },
+      {
+        "strategy": "d11_register_pressure_control",
+        "mutation_id": "D11",
+        "title": "Register pressure and occupancy control",
+        "requires_source_replacement": true,
+        "risk": "medium",
+        "score": 7.0,
+        "blocked": false,
+        "blocked_reason": null,
+        "reasons": [
+          "profile signal match: low_occupancy",
+          "manifest primary bottleneck is memory-bound state traffic",
+          "retrieved 6 supporting markdown/KB snippets",
+          "microbench bias +1.00: rows_per_block control suggests launch/register tuning remains active"
+        ],
+        "query": "gdn decode flashinfer d11_register_pressure_control D11 gdn decode register pressure occupancy launch bounds spills low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+            "line": 41,
+            "snippet": "5. `D11_register_pressure_control`: use launch bounds, fewer concurrent rows, or reduced accumulators when spills or low occupancy dominate.",
+            "score": 10
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 22,
+            "snippet": "你正在为 FlashInfer-Bench / MLSys NVIDIA Track 在 NVIDIA B200/SM100 上优化 Gated Delta Net（GDN）相关算子。GDN 的主要困难不是公式复杂，而是状态：decode 阶段是单 token 的 recurrent state read-modify-write，通常受 state 读写带宽、访存合并、launch/occupancy 和数值稳定性共同限制；prefill 阶段必须把 token-by-token recurrence 改写为 chunkwise / scan / block recurrence，才能获得足够并行度和更高算术强度。",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+            "line": 48,
+            "snippet": "- `D07_persistent_decode_scheduler`: use for small-batch launch/scheduler overhead, but validate large-batch regressions.",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 3,
+            "snippet": "{\"doc_id\":\"cutlass_cute\",\"chunk_id\":\"cutlass_cute_001\",\"title\":\"When CUTLASS CuTe fits\",\"path\":\"docs/reference/cutlass/CUTLASS_CUTE_B200_NOTES.md\",\"keywords\":[\"cutlass\",\"cute\",\"grouped gemm\",\"epilogue\",\"tile\"],\"text\":\"CUTLASS and CuTe are strong fits for grouped GEMM and matrixized chunk work, but weak fits for tiny recurrent decode kernels dominated by state traffic or launch overhead.\"}",
+            "score": 6
+          }
+        ]
+      },
+      {
+        "strategy": "d09_output_accum_fusion",
+        "mutation_id": "D09",
+        "title": "Output accumulation fused with state update",
+        "requires_source_replacement": true,
+        "risk": "low",
+        "score": 6.6,
+        "blocked": false,
+        "blocked_reason": null,
+        "reasons": [
+          "profile signal match: memory_bound",
+          "manifest primary bottleneck is memory-bound state traffic",
+          "retrieved 6 supporting markdown/KB snippets",
+          "low-risk mutation"
+        ],
+        "query": "gdn decode flashinfer d09_output_accum_fusion D09 gdn decode output accumulation updated state fusion state reread low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 5,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_002\",\"title\":\"GDN prefill priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"prefill\",\"chunk scan\",\"matrixize\"],\"text\":\"GDN prefill is the natural place to explore chunk scan, chunk-local reuse, and CuTe or CUTLASS if chunking turns the workload into matrix-like block work.\"}",
+            "score": 6
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 22,
+            "snippet": "你正在为 FlashInfer-Bench / MLSys NVIDIA Track 在 NVIDIA B200/SM100 上优化 Gated Delta Net（GDN）相关算子。GDN 的主要困难不是公式复杂，而是状态：decode 阶段是单 token 的 recurrent state read-modify-write，通常受 state 读写带宽、访存合并、launch/occupancy 和数值稳定性共同限制；prefill 阶段必须把 token-by-token recurrence 改写为 chunkwise / scan / block recurrence，才能获得足够并行度和更高算术强度。",
+            "score": 6
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1173,
+            "snippet": "  \"query\": \"GDN decode one pass state update k-last coalesced vectorized load shared memory swizzle B200\"",
+            "score": 6
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1277,
+            "snippet": "GDN differs from attention because its core resource is recurrent state, not just matrix multiply.",
+            "score": 6
+          }
+        ]
+      },
+      {
+        "strategy": "d06_prefetch_double_buffer",
+        "mutation_id": "D06",
+        "title": "Prefetch or double-buffer next state tile",
+        "requires_source_replacement": true,
+        "risk": "high",
+        "score": 5.5,
+        "blocked": false,
+        "blocked_reason": null,
+        "reasons": [
+          "profile signal match: memory_bound",
+          "manifest primary bottleneck is memory-bound state traffic",
+          "retrieved 6 supporting markdown/KB snippets",
+          "high-risk mutation; require stronger evidence"
+        ],
+        "query": "gdn decode flashinfer d06_prefetch_double_buffer D06 gdn decode prefetch double buffer state tile latency hiding low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 3,
+            "snippet": "{\"doc_id\":\"cutlass_cute\",\"chunk_id\":\"cutlass_cute_001\",\"title\":\"When CUTLASS CuTe fits\",\"path\":\"docs/reference/cutlass/CUTLASS_CUTE_B200_NOTES.md\",\"keywords\":[\"cutlass\",\"cute\",\"grouped gemm\",\"epilogue\",\"tile\"],\"text\":\"CUTLASS and CuTe are strong fits for grouped GEMM and matrixized chunk work, but weak fits for tiny recurrent decode kernels dominated by state traffic or launch overhead.\"}",
+            "score": 6
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 5,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_002\",\"title\":\"GDN prefill priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"prefill\",\"chunk scan\",\"matrixize\"],\"text\":\"GDN prefill is the natural place to explore chunk scan, chunk-local reuse, and CuTe or CUTLASS if chunking turns the workload into matrix-like block work.\"}",
+            "score": 6
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 22,
+            "snippet": "你正在为 FlashInfer-Bench / MLSys NVIDIA Track 在 NVIDIA B200/SM100 上优化 Gated Delta Net（GDN）相关算子。GDN 的主要困难不是公式复杂，而是状态：decode 阶段是单 token 的 recurrent state read-modify-write，通常受 state 读写带宽、访存合并、launch/occupancy 和数值稳定性共同限制；prefill 阶段必须把 token-by-token recurrence 改写为 chunkwise / scan / block recurrence，才能获得足够并行度和更高算术强度。",
+            "score": 6
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 586,
+            "snippet": "  - persistent scheduling may hurt if total tiles already large and balanced",
+            "score": 6
+          }
+        ]
+      },
+      {
+        "strategy": "d07_persistent_decode_scheduler",
+        "mutation_id": "D07",
+        "title": "Persistent decode scheduler",
+        "requires_source_replacement": true,
+        "risk": "high",
+        "score": 2.5,
+        "blocked": false,
+        "blocked_reason": null,
+        "reasons": [
+          "manifest primary bottleneck is memory-bound state traffic",
+          "retrieved 6 supporting markdown/KB snippets",
+          "high-risk mutation; require stronger evidence"
+        ],
+        "query": "gdn decode flashinfer d07_persistent_decode_scheduler D07 gdn decode persistent kernel scheduler small batch launch overhead low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+            "line": 48,
+            "snippet": "- `D07_persistent_decode_scheduler`: use for small-batch launch/scheduler overhead, but validate large-batch regressions.",
+            "score": 13
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 11
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 9
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 3,
+            "snippet": "{\"doc_id\":\"cutlass_cute\",\"chunk_id\":\"cutlass_cute_001\",\"title\":\"When CUTLASS CuTe fits\",\"path\":\"docs/reference/cutlass/CUTLASS_CUTE_B200_NOTES.md\",\"keywords\":[\"cutlass\",\"cute\",\"grouped gemm\",\"epilogue\",\"tile\"],\"text\":\"CUTLASS and CuTe are strong fits for grouped GEMM and matrixized chunk work, but weak fits for tiny recurrent decode kernels dominated by state traffic or launch overhead.\"}",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/doc_retrieval_and_self_reflection.md",
+            "line": 28,
+            "snippet": "slow decode -> launch overhead small batch persistent kernel",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 22,
+            "snippet": "你正在为 FlashInfer-Bench / MLSys NVIDIA Track 在 NVIDIA B200/SM100 上优化 Gated Delta Net（GDN）相关算子。GDN 的主要困难不是公式复杂，而是状态：decode 阶段是单 token 的 recurrent state read-modify-write，通常受 state 读写带宽、访存合并、launch/occupancy 和数值稳定性共同限制；prefill 阶段必须把 token-by-token recurrence 改写为 chunkwise / scan / block recurrence，才能获得足够并行度和更高算术强度。",
+            "score": 7
+          }
+        ]
+      },
+      {
+        "strategy": "d08_warp_specialization",
+        "mutation_id": "D08",
+        "title": "Warp-specialized load/compute/store pipeline",
+        "requires_source_replacement": true,
+        "risk": "high",
+        "score": 2.5,
+        "blocked": false,
+        "blocked_reason": null,
+        "reasons": [
+          "manifest primary bottleneck is memory-bound state traffic",
+          "retrieved 6 supporting markdown/KB snippets",
+          "high-risk mutation; require stronger evidence"
+        ],
+        "query": "gdn decode flashinfer d08_warp_specialization D08 gdn decode warp specialization load compute store pipeline low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+            "line": 49,
+            "snippet": "- `D08_warp_specialization_load_compute_store`: only after simpler occupancy/register fixes plateau.",
+            "score": 10
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 849,
+            "snippet": "mutation_id: D08_warp_specialization_load_compute_store",
+            "score": 9
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 9
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 5,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_002\",\"title\":\"GDN prefill priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"prefill\",\"chunk scan\",\"matrixize\"],\"text\":\"GDN prefill is the natural place to explore chunk scan, chunk-local reuse, and CuTe or CUTLASS if chunking turns the workload into matrix-like block work.\"}",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 128,
+            "snippet": "- state 是 k-last layout，逻辑可理解为 `[B, HV, V, K]`，最后一维 K 连续，适合 lane 沿 K 维并行、向量化 load/store 和 warp reduction。",
+            "score": 7
+          }
+        ]
+      },
+      {
+        "strategy": "d02_k_last_thread_mapping",
+        "mutation_id": "D02",
+        "title": "K-last contiguous thread mapping",
+        "requires_source_replacement": true,
+        "risk": "medium",
+        "score": -999.0,
+        "blocked": true,
+        "blocked_reason": "already_used",
+        "reasons": [
+          "blocked: already injected/attempted/committed via d02_k_last_thread_mapping"
+        ],
+        "query": "gdn decode flashinfer d02_k_last_thread_mapping D02 gdn decode k-last coalesced state layout thread mapping low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+            "line": 38,
+            "snippet": "2. `D02_k_last_thread_mapping`: map lanes along contiguous K for `[B, HV, V, K]` state and preserve coalesced state IO.",
+            "score": 9
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1173,
+            "snippet": "  \"query\": \"GDN decode one pass state update k-last coalesced vectorized load shared memory swizzle B200\"",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 5,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_002\",\"title\":\"GDN prefill priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"prefill\",\"chunk scan\",\"matrixize\"],\"text\":\"GDN prefill is the natural place to explore chunk scan, chunk-local reuse, and CuTe or CUTLASS if chunking turns the workload into matrix-like block work.\"}",
+            "score": 6
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 22,
+            "snippet": "你正在为 FlashInfer-Bench / MLSys NVIDIA Track 在 NVIDIA B200/SM100 上优化 Gated Delta Net（GDN）相关算子。GDN 的主要困难不是公式复杂，而是状态：decode 阶段是单 token 的 recurrent state read-modify-write，通常受 state 读写带宽、访存合并、launch/occupancy 和数值稳定性共同限制；prefill 阶段必须把 token-by-token recurrence 改写为 chunkwise / scan / block recurrence，才能获得足够并行度和更高算术强度。",
+            "score": 6
+          }
+        ]
+      },
+      {
+        "strategy": "fma_launchbounds",
+        "mutation_id": "D01/D11",
+        "title": "FMA state update plus launch bounds",
+        "requires_source_replacement": false,
+        "risk": "low",
+        "score": -999.0,
+        "blocked": true,
+        "blocked_reason": "already_used",
+        "reasons": [
+          "blocked: already injected/attempted/committed via d01_one_kernel_full_step_fusion"
+        ],
+        "query": "gdn decode flashinfer fma_launchbounds D01/D11 gdn decode fma launch bounds state update occupancy low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+        "doc_snippets": [
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 4,
+            "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 22,
+            "snippet": "你正在为 FlashInfer-Bench / MLSys NVIDIA Track 在 NVIDIA B200/SM100 上优化 Gated Delta Net（GDN）相关算子。GDN 的主要困难不是公式复杂，而是状态：decode 阶段是单 token 的 recurrent state read-modify-write，通常受 state 读写带宽、访存合并、launch/occupancy 和数值稳定性共同限制；prefill 阶段必须把 token-by-token recurrence 改写为 chunkwise / scan / block recurrence，才能获得足够并行度和更高算术强度。",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1278,
+            "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+            "score": 8
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+            "line": 1173,
+            "snippet": "  \"query\": \"GDN decode one pass state update k-last coalesced vectorized load shared memory swizzle B200\"",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+            "line": 48,
+            "snippet": "- `D07_persistent_decode_scheduler`: use for small-batch launch/scheduler overhead, but validate large-batch regressions.",
+            "score": 7
+          },
+          {
+            "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+            "line": 3,
+            "snippet": "{\"doc_id\":\"cutlass_cute\",\"chunk_id\":\"cutlass_cute_001\",\"title\":\"When CUTLASS CuTe fits\",\"path\":\"docs/reference/cutlass/CUTLASS_CUTE_B200_NOTES.md\",\"keywords\":[\"cutlass\",\"cute\",\"grouped gemm\",\"epilogue\",\"tile\"],\"text\":\"CUTLASS and CuTe are strong fits for grouped GEMM and matrixized chunk work, but weak fits for tiny recurrent decode kernels dominated by state traffic or launch overhead.\"}",
+            "score": 6
+          }
+        ]
+      }
+    ]
+  },
+  "selected_query": "gdn decode flashinfer d10_batch_regime_specialization D10 gdn decode batch regime small batch large batch specialization low_l2_reuse low_occupancy memory_bound Prioritize state layout, vectorized state IO, and coalesced access. If small-batch latency is weak, try persistent scheduling or launch-overhead reductions.",
+  "used_strategy_ids": [
+    "d01_one_kernel_full_step_fusion",
+    "d02_k_last_thread_mapping",
+    "flashinfer_bench_contract",
+    "fma_launchbounds",
+    "fma_launchbounds_warp8_recovery",
+    "fma_update",
+    "gdn_decode_memory_bound_state_fusion",
+    "k_last_thread_mapping",
+    "launch_bounds",
+    "warp_row_mapping"
+  ],
+  "forbidden_strategy_ids": [
+    "d01_one_kernel_full_step_fusion",
+    "d02_k_last_thread_mapping",
+    "flashinfer_bench_contract",
+    "fma_launchbounds",
+    "fma_launchbounds_warp8_recovery",
+    "fma_update",
+    "gdn_decode_memory_bound_state_fusion",
+    "k_last_thread_mapping",
+    "launch_bounds",
+    "warp_row_mapping"
+  ],
+  "hypothesis": "Root bottleneck is `memory_bound_state_traffic` and current parent is `gdn_decode_codex_20260424_184701_fma_launchbounds_balance`. Use profile-doc selected strategy `d10_batch_regime_specialization` to preserve the task contract while changing only the allowed kernel body. Current search tree has 11 nodes and history has 10 entries; no prior memory.  Strategy planner selected `d10_batch_regime_specialization` / `D10` from profile signals ['low_l2_reuse', 'low_occupancy', 'memory_bound'] after excluding used strategies ['d01_one_kernel_full_step_fusion', 'd02_k_last_thread_mapping', 'flashinfer_bench_contract', 'fma_launchbounds', 'fma_launchbounds_warp8_recovery', 'fma_update', 'gdn_decode_memory_bound_state_fusion', 'k_last_thread_mapping', 'launch_bounds', 'warp_row_mapping']. Rationale: ['manifest primary bottleneck is memory-bound state traffic', 'retrieved 6 supporting markdown/KB snippets', 'microbench bias +6.50: rows_per_block control shows different winners across batch regimes | d03_gva_reuse helps small/medium batch but regresses large batch']. Success means compile passes, correctness stays within tolerance, and measured latency beats the baseline geomean.",
+  "allowed_files": [
+    "solution/kernel.cu",
+    "solution JSON source content"
+  ],
+  "forbidden_changes": [
+    "split state update into multiple kernels unless explicitly benchmarking that path",
+    "change output dtype",
+    "change new_state dtype",
+    "change run signature"
+  ],
+  "skills": [
+    "gdn_decode_memory_bound.md",
+    "ptx_isa_retrieval.md",
+    "b200_ncu_interpretation.md",
+    "flashinfer_bench_correctness_debug.md"
+  ],
+  "relevant_skills": [
+    "gdn_decode_memory_bound.md",
+    "ptx_isa_retrieval.md",
+    "b200_ncu_interpretation.md",
+    "flashinfer_bench_correctness_debug.md"
+  ],
+  "doc_snippets": [
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+      "line": 40,
+      "snippet": "4. `D10_batch_regime_specialization`: treat small, medium, and large batch as different regimes; do not accept a candidate that only wins one regime unless the target score weights it.",
+      "score": 11
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+      "line": 1278,
+      "snippet": "Decode: single-token, state read-modify-write, AI ~1 FLOP/byte, memory-bound. Optimize one-pass fusion, k-last coalescing, vectorized state load/store, SMEM swizzle if staged, GVA q/k reuse, small-batch launch overhead.",
+      "score": 9
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_agent_mutation_catalog.md",
+      "line": 48,
+      "snippet": "- `D07_persistent_decode_scheduler`: use for small-batch launch/scheduler overhead, but validate large-batch regressions.",
+      "score": 9
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+      "line": 4,
+      "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_001\",\"title\":\"GDN decode priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"decode\",\"state traffic\",\"warp row mapping\"],\"text\":\"GDN decode optimization should focus on single-step state traffic, launch overhead, warp-local reduction quality, and state layout before any Tensor Core path.\"}",
+      "score": 7
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/knowledge_bootstrap_chunks.jsonl",
+      "line": 5,
+      "snippet": "{\"doc_id\":\"gdn_playbook\",\"chunk_id\":\"gdn_playbook_002\",\"title\":\"GDN prefill priority\",\"path\":\"docs/operators/gdn/GDN_B200_PLAYBOOK.md\",\"keywords\":[\"gdn\",\"prefill\",\"chunk scan\",\"matrixize\"],\"text\":\"GDN prefill is the natural place to explore chunk scan, chunk-local reuse, and CuTe or CUTLASS if chunking turns the workload into matrix-like block work.\"}",
+      "score": 6
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+      "line": 22,
+      "snippet": "你正在为 FlashInfer-Bench / MLSys NVIDIA Track 在 NVIDIA B200/SM100 上优化 Gated Delta Net（GDN）相关算子。GDN 的主要困难不是公式复杂，而是状态：decode 阶段是单 token 的 recurrent state read-modify-write，通常受 state 读写带宽、访存合并、launch/occupancy 和数值稳定性共同限制；prefill 阶段必须把 token-by-token recurrence 改写为 chunkwise / scan / block recurrence，才能获得足够并行度和更高算术强度。",
+      "score": 6
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+      "line": 586,
+      "snippet": "  - persistent scheduling may hurt if total tiles already large and balanced",
+      "score": 6
+    },
+    {
+      "path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/operators/gdn/gdn_agent_init_docpack.md",
+      "line": 877,
+      "snippet": "mutation_id: D10_batch_regime_specialization",
+      "score": 6
+    }
+  ],
+  "code_examples": [
+    "gdn_decode_cuda_warp8"
+  ],
+  "eval_command": "/root/mlsys_flashinfer_challenge/.venv/bin/python3 /root/mlsys_flashinfer_challenge/ako4all_v2_framework/agent/benchmark_gdn_decode_candidate.py --workspace <workspace> --candidate-json <candidate_json> --baseline-solution gdn_decode_codex_20260424_184701_fma_launchbounds_balance --batch-sizes 1,8,32 --warmup 3 --iters 40 --repeats 2 --min-accept-speedup 1.005 --min-batch-speedup 0.99 --out-json <out_json>",
+  "eval_commands": [
+    "/root/mlsys_flashinfer_challenge/.venv/bin/python3 /root/mlsys_flashinfer_challenge/ako4all_v2_framework/agent/benchmark_gdn_decode_candidate.py --workspace <workspace> --candidate-json <candidate_json> --baseline-solution gdn_decode_codex_20260424_184701_fma_launchbounds_balance --batch-sizes 1,8,32 --warmup 3 --iters 40 --repeats 2 --min-accept-speedup 1.005 --min-batch-speedup 0.99 --out-json <out_json>",
+    "flashinfer-bench run --local smoke_dataset --definitions <definition> --solutions <candidate>"
+  ],
+  "success_criteria": [
+    "correctness passes",
+    "latency improves on target workloads",
+    "no official contract violation"
+  ]
+}

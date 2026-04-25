@@ -1,0 +1,36 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "solution": "gdn_decode_codex_20260424_103222_warp4_fma_launchbounds",
+  "solution_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/manual_codex_iteration_20260424_103143/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_103144/candidate_solution.json",
+  "passed": true,
+  "strategy_checks": [
+    {
+      "strategy_id": "warp_row_mapping",
+      "markers": [
+        "WARP_SIZE",
+        "ROWS_PER_BLOCK",
+        "warp_sum",
+        "lane",
+        "warp"
+      ],
+      "missing": [],
+      "passed": true
+    },
+    {
+      "strategy_id": "flashinfer_bench_contract",
+      "markers": [
+        "PYBIND11_MODULE",
+        "torch::Tensor output",
+        "torch::Tensor new_state"
+      ],
+      "missing": [],
+      "passed": true
+    }
+  ],
+  "contract_checks": {
+    "has_pybind": true,
+    "has_run": true,
+    "has_output_tensor": true,
+    "has_new_state_tensor": true
+  }
+}

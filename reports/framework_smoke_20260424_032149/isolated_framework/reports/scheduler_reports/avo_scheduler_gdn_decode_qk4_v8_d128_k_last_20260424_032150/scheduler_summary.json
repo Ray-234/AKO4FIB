@@ -1,0 +1,189 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "rounds_requested": 1,
+  "rounds_completed": 1,
+  "profile_every": 1,
+  "report_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/reports/scheduler_reports/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032150",
+  "rounds": [
+    {
+      "round_index": 1,
+      "commit_made": false,
+      "attempt_count": 1,
+      "incumbent_after": "gdn_decode_cuda_warp8",
+      "session_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/reports/scheduler_reports/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032150/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150"
+    }
+  ],
+  "lineage_state": {
+    "task": "gdn_decode_qk4_v8_d128_k_last",
+    "created_at": "2026-04-24T03:21:49.354552",
+    "updated_at": "2026-04-24T03:21:49.354552",
+    "incumbent_commit_id": "commit_root",
+    "incumbent_solution_name": "gdn_decode_cuda_warp8",
+    "incumbent_score": null,
+    "commit_count": 1,
+    "source": "strategy_init",
+    "metadata": {
+      "init_status": "reused"
+    }
+  },
+  "db_summary": {
+    "task": "gdn_decode_qk4_v8_d128_k_last",
+    "tables": {
+      "tasks": {
+        "rows": 1,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "event": "scheduler_start",
+          "workspace": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/mock_workspace",
+          "baseline_solution": "gdn_decode_cuda_warp8",
+          "rounds_requested": 1,
+          "generator": "codex",
+          "fallback_generator": "deterministic",
+          "created_at": "2026-04-24T03:21:50.161128"
+        }
+      },
+      "lineage_commits": {
+        "rows": 1,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "commit_id": "commit_root",
+          "parent_commit_id": null,
+          "solution_name": "gdn_decode_cuda_warp8",
+          "decision": "root",
+          "source": "strategy_init",
+          "summary": "Root incumbent initialized from strategy injection phase.",
+          "metrics": {},
+          "created_at": "2026-04-24T03:21:49.354552"
+        }
+      },
+      "worker_attempts": {
+        "rows": 3,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "worker_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150",
+          "attempt_index": 1,
+          "attempt_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150_attempt_001",
+          "strategy": "fma_launchbounds",
+          "baseline_solution": "gdn_decode_cuda_warp8",
+          "candidate_name": "gdn_decode_codex_20260424_032150_det_20260424_032150_fma_launchbounds",
+          "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/reports/scheduler_reports/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032150/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032150/candidate_solution.json",
+          "report_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/reports/scheduler_reports/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032150/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032150",
+          "compile_ok": false,
+          "correctness_ok": false,
+          "decision": "reject",
+          "reason": "benchmark script failed before producing metrics",
+          "geomean_speedup": null,
+          "relative_gain": 0.0,
+          "search_policy": {
+            "task": "gdn_decode_qk4_v8_d128_k_last",
+            "selected_strategy": "fma_launchbounds",
+            "rationale": [
+              "manifest primary bottleneck matches state update simplification"
+            ],
+            "candidates": [
+              {
+                "strategy": "fma_launchbounds",
+                "score": -1.0,
+                "reasons": [
+                  "manifest primary bottleneck matches state update simplification"
+                ]
+              }
+            ],
+            "profile_bottleneck": null
+          },
+          "generator": "codex",
+          "created_at": "2026-04-24T03:21:50.558592"
+        }
+      },
+      "supervisor_events": {
+        "rows": 2,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "worker_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150",
+          "attempt_index": 1,
+          "stagnation": {
+            "stagnated": true,
+            "reason": "compile_failure_loop",
+            "window": 1,
+            "suggested_action": "redirect"
+          },
+          "supervisor": {
+            "task": "gdn_decode_qk4_v8_d128_k_last",
+            "decision": "redirect",
+            "stagnation_reason": "compile_failure_loop",
+            "profile_bottleneck": "memory_bound",
+            "new_directions": [
+              {
+                "id": "minimal_contract_repair",
+                "goal": "Narrow patch scope and preserve official contract before further tuning."
+              },
+              {
+                "id": "reduce_template_surface",
+                "goal": "Remove ambitious code motion and stabilize build path first."
+              }
+            ],
+            "recent_attempt_count": 1,
+            "rationale": "Supervisor redirect produced from recent failed/plateaued attempts plus latest profile hint."
+          },
+          "created_at": "2026-04-24T03:21:50.598132"
+        }
+      },
+      "profile_events": {
+        "rows": 4,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/reports/scheduler_reports/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032150/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032150/benchmark_result.json",
+          "profile_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/reports/scheduler_reports/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032150/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032150/profile_result.json",
+          "ncu_file": null,
+          "created_at": "2026-04-24T03:21:50.592755",
+          "source": "heuristic_proxy_from_benchmark",
+          "profile_ok": true,
+          "requires_true_ncu": true,
+          "bottleneck": "memory_bound",
+          "metrics": {
+            "dram_throughput_pct": 0.92,
+            "occupancy": 0.48,
+            "eligible_warps_per_cycle": 3.1,
+            "l2_hit_rate": 0.58
+          },
+          "recommendations": [
+            "Prioritize state layout, vectorized state IO, and coalesced access.",
+            "If small-batch latency is weak, try persistent scheduling or launch-overhead reductions."
+          ],
+          "benchmark_ref": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/reports/scheduler_reports/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032150/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032150/candidate_solution.json"
+        }
+      },
+      "score_events": {
+        "rows": 0,
+        "latest": null
+      },
+      "branch_events": {
+        "rows": 1,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "round_index": 1,
+          "event": "worker_round_completed",
+          "commit_made": false,
+          "attempt_count": 1,
+          "incumbent_after": "gdn_decode_cuda_warp8",
+          "session_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/reports/scheduler_reports/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032150/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150",
+          "created_at": "2026-04-24T03:21:50.598632"
+        }
+      },
+      "candidate_artifacts": {
+        "rows": 3,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "candidate_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150_attempt_001",
+          "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/candidates/gdn_decode_qk4_v8_d128_k_last/worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150_attempt_001/solution.json",
+          "metadata_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/candidates/gdn_decode_qk4_v8_d128_k_last/worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150_attempt_001/metadata.json",
+          "source_candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/framework_smoke_20260424_032149/isolated_framework/reports/scheduler_reports/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032150/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032150/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032150/candidate_solution.json",
+          "generator": "codex",
+          "strategy": "fma_launchbounds",
+          "baseline_solution": "gdn_decode_cuda_warp8",
+          "created_at": "2026-04-24T03:21:50.559199"
+        }
+      }
+    }
+  }
+}

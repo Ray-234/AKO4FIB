@@ -1,0 +1,101 @@
+{
+  "dataset": "/root/mlsys_flashinfer_challenge/mlsys26-contest",
+  "task": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "rows": [
+    {
+      "seq_len": 1,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 7,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 14,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 15,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 16,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 32,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 52,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 53,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 54,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 55,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 56,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 57,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 58,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 59,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 62,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 80,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 901,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 11948,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    },
+    {
+      "seq_len": 14107,
+      "candidates": {},
+      "error": "Error while deserializing header: header too large"
+    }
+  ]
+}

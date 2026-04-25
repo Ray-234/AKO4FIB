@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-04-25T03:22:49.979601",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "baseline_solution": "moe_codex_20260425_m19a_cache_local_execution_plan",
+  "candidate_solution": "moe_codex_20260425_m20a_triton_gemv_swiglu",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m20a_triton_gemv_swiglu.json",
+  "compile_ok": true,
+  "correctness_ok": false,
+  "latency_by_seq_len": {
+    "1": {
+      "baseline_ms": null,
+      "candidate_ms": null
+    }
+  },
+  "speedup_by_seq_len": {
+    "1": null
+  },
+  "geomean_speedup": null,
+  "max_abs": null,
+  "min_matched_ratio": null,
+  "decision": "reject",
+  "reason": "runtime error while collecting correctness or latency",
+  "compile_records": {
+    "moe_codex_20260425_m19a_cache_local_execution_plan": {
+      "built": true
+    },
+    "moe_codex_20260425_m20a_triton_gemv_swiglu": {
+      "built": true
+    }
+  },
+  "runtime_errors": [
+    {
+      "seq_len": 1,
+      "error": "at 7:23:\ndef _gemv1_swiglu_kernel(A_ptr, W13_ptr, C_ptr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr):\n    pid = tl.program_id(0)\n    offs_n = pid * BLOCK_N + tl.arange(0, BLOCK_N)\n    offs_k = tl.arange(0, BLOCK_K)\n    acc1 = tl.full((BLOCK_N,), 0.0, tl.float32)\n    acc2 = tl.full((BLOCK_N,), 0.0, tl.float32)\n    for kb in range(0, HIDDEN_SIZE // BLOCK_K):\n                       ^\nNameError(\"Cannot access global variable HIDDEN_SIZE from within @jit'ed function. Triton kernels can only access global variables that are instanstiated as constexpr (`x = triton.language.constexpr(42)`). Note that this is different from annotating a variable as constexpr (`x: triton.language.constexpr = 42`), which is not supported.  Alternatively, set the envvar TRITON_ALLOW_NON_CONSTEXPR_GLOBALS=1, but we do not promise to support this forever.\")"
+    }
+  ],
+  "rows": [
+    {
+      "seq_len": 1,
+      "baseline_ms": null,
+      "candidate_ms": null,
+      "speedup": null,
+      "max_abs": null,
+      "matched_ratio": null,
+      "repeat_rows": []
+    }
+  ],
+  "benchmark_repeats": 1,
+  "correctness_thresholds": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "required_matched_ratio": 0.95,
+    "min_accept_speedup": 1.005,
+    "min_seq_speedup": 0.99
+  }
+}

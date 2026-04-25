@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "steps": [
+    {
+      "name": "retrieve_docs",
+      "returncode": 0,
+      "log": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/smoke_retrieve_docs.log",
+      "tail": "nippet\": \"python3 agent/retrieve_docs.py --query \\\"warp shuffle reduction memory coalesced\\\" --top-k 8\",\n      \"score\": 5\n    },\n    {\n      \"path\": \"/root/mlsys_flashinfer_challenge/ako4all_v2_framework/prompts/system_doc_retriever.md\",\n      \"line\": 17,\n      \"snippet\": \"warp shuffle reduction\",\n      \"score\": 3\n    },\n    {\n      \"path\": \"/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/README.md\",\n      \"line\": 31,\n      \"snippet\": \"- `debugging/shared_memory_reduction_race.md`: shared memory reduction race 与 warp-level reduction 问题。\",\n      \"score\": 3\n    },\n    {\n      \"path\": \"/root/mlsys_flashinfer_challenge/ako4all_v2_framework/skills/operator/gdn_decode_memory_bound.md\",\n      \"line\": 41,\n      \"snippet\": \"warp shuffle reduction\",\n      \"score\": 3\n    },\n    {\n      \"path\": \"/root/mlsys_flashinfer_challenge/ako4all_v2_framework/docs/hardware/README.md\",\n      \"line\": 16,\n      \"snippet\": \"rg -n -i \\\"shfl|shuffle|warp\\\" docs/hardware\",\n      \"score\": 2\n    }\n  ]\n}\n"
+    },
+    {
+      "name": "run_init",
+      "returncode": 0,
+      "log": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/smoke_run_init.log",
+      "tail": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/init/strategy_manifest.json\n"
+    },
+    {
+      "name": "verify_injection",
+      "returncode": 0,
+      "log": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/smoke_verify_injection.log",
+      "tail": "{\n  \"task\": \"gdn_decode_qk4_v8_d128_k_last\",\n  \"solution\": \"gdn_decode_cuda_warp8\",\n  \"passed\": true,\n  \"strategy_checks\": [\n    {\n      \"strategy_id\": \"warp_row_mapping\",\n      \"markers\": [\n        \"WARP_SIZE\",\n        \"ROWS_PER_BLOCK\",\n        \"warp_sum\",\n        \"lane\",\n        \"warp\"\n      ],\n      \"missing\": [],\n      \"passed\": true\n    },\n    {\n      \"strategy_id\": \"flashinfer_bench_contract\",\n      \"markers\": [\n        \"PYBIND11_MODULE\",\n        \"torch::Tensor output\",\n        \"torch::Tensor new_state\"\n      ],\n      \"missing\": [],\n      \"passed\": true\n    }\n  ],\n  \"contract_checks\": {\n    \"has_pybind\": true,\n    \"has_run\": true,\n    \"has_output_tensor\": true,\n    \"has_new_state_tensor\": true\n  }\n}\n"
+    },
+    {
+      "name": "package_branch_task",
+      "returncode": 0,
+      "log": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/smoke_package_branch_task.log",
+      "tail": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260423_185951.json\n"
+    }
+  ]
+}

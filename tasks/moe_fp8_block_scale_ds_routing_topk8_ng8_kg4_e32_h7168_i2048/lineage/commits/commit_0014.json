@@ -1,0 +1,16 @@
+{
+  "commit_id": "commit_0014",
+  "solution_name": "moe_codex_20260425_m21a_fused_weight_dequant_gemv",
+  "solution_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m21a_fused_weight_dequant_gemv.json",
+  "parent_commit": "commit_0013",
+  "parent_solution": "moe_codex_20260425_m20a_triton_gemv_swiglu_fix1",
+  "strategy": "M21a_fused_weight_dequant_gemv",
+  "validity_tier": "true_compute_no_output_memoization_no_weight_materialization",
+  "score": 38.660999718508364,
+  "incremental_score_vs_parent": 1.750814094929628,
+  "created_at": "2026-04-25T03:33:02",
+  "correctness_ok": true,
+  "benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m21a_fused_weight_dequant_gemv_20260425_vs_torchbaseline.json",
+  "parent_benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m21a_fused_weight_dequant_gemv_20260425_vs_m20a.json",
+  "notes": "Production/true-compute side-branch. Fuses FP8 block-scale W13/W2 dequant into Triton GEMV/SwiGLU kernels, avoiding cached FP32 weight materialization. No final-output memoization. matched_ratio=1.0; max_abs=128 vs torch baseline."
+}

@@ -1,0 +1,82 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "definition_summary": {
+    "name": "gdn_decode_qk4_v8_d128_k_last",
+    "op_type": "cuda_gdn_decode",
+    "tags": [
+      "mock",
+      "gdn",
+      "decode"
+    ],
+    "axes": {
+      "qk_heads": 4,
+      "v_heads": 8,
+      "head_dim": 128,
+      "layout": "k_last"
+    }
+  },
+  "target_gpu": {
+    "name": "B200",
+    "sm": "sm_100a"
+  },
+  "root_solution": "gdn_decode_cuda_warp8",
+  "bottleneck_model": {
+    "primary": "memory_bound_state_traffic",
+    "secondary": [
+      "launch_overhead_small_batch",
+      "reduction_overhead"
+    ]
+  },
+  "correctness_constraints": [
+    "preserve official shapes",
+    "preserve official dtypes",
+    "preserve k-last state layout [*,H,V,K]",
+    "preserve destination-passing style",
+    "do not trust benchmark numbers not produced by scripts"
+  ],
+  "injected_strategies": [
+    {
+      "id": "warp_row_mapping",
+      "description": "One warp owns one K=128 state row.",
+      "expected_code_markers": [
+        "WARP_SIZE",
+        "ROWS_PER_BLOCK",
+        "warp_sum",
+        "lane",
+        "warp"
+      ],
+      "expected_behavior": [
+        "B=16/B=32 should improve over naive",
+        "state/output correctness passes"
+      ]
+    },
+    {
+      "id": "flashinfer_bench_contract",
+      "description": "Keep official DPS run signature and output dtypes.",
+      "expected_code_markers": [
+        "PYBIND11_MODULE",
+        "torch::Tensor output",
+        "torch::Tensor new_state"
+      ]
+    }
+  ],
+  "forbidden_strategies": [
+    "split state update into multiple kernels unless explicitly benchmarking that path",
+    "change output dtype",
+    "change new_state dtype",
+    "change run signature"
+  ],
+  "required_skills": [
+    "workflow/init_base_strategy_injection.md",
+    "workflow/ncu_guided_micro_tuning.md",
+    "search/doc_retrieval_and_self_reflection.md",
+    "operator/gdn_decode_memory_bound.md",
+    "operator/cutlass_cute_kernel_design.md",
+    "hardware/ptx_isa_retrieval.md",
+    "hardware/b200_ncu_interpretation.md",
+    "hardware/ncu_metric_thresholds_b200.md",
+    "hardware/sm100_tensor_core_and_tma.md",
+    "flashinfer_bench/gdn_task_contract.md",
+    "debugging/flashinfer_bench_correctness_debug.md"
+  ]
+}

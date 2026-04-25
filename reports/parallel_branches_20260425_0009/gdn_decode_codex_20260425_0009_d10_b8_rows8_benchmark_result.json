@@ -1,0 +1,118 @@
+{
+  "created_at": "2026-04-25T00:27:26.072878",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+  "candidate_solution": "gdn_decode_codex_20260425_0009_d10_b8_rows8",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260425_0009_d10_b8_rows8.json",
+  "compile_ok": true,
+  "correctness_ok": true,
+  "latency_by_batch": {
+    "1": {
+      "baseline_ms": 0.013043200224637987,
+      "candidate_ms": 0.012006400153040886
+    },
+    "8": {
+      "baseline_ms": 0.012467199936509132,
+      "candidate_ms": 0.011980399861931801
+    },
+    "32": {
+      "baseline_ms": 0.012057600170373916,
+      "candidate_ms": 0.012466400116682052
+    }
+  },
+  "speedup_by_batch": {
+    "1": 1.0863539494254244,
+    "8": 1.0406330406486815,
+    "32": 0.9672078593273213
+  },
+  "geomean_speedup": 1.0302190867923373,
+  "max_output_abs": 0.0,
+  "max_state_abs": 0.0,
+  "decision": "reject",
+  "reason": "candidate has per-batch regression below 0.990000x, worst 0.967208x",
+  "compile_records": {
+    "gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4": {
+      "built": true
+    },
+    "gdn_decode_codex_20260425_0009_d10_b8_rows8": {
+      "built": true
+    }
+  },
+  "runtime_errors": [],
+  "rows": [
+    {
+      "batch_size": 1,
+      "baseline_ms": 0.013043200224637987,
+      "candidate_ms": 0.012006400153040886,
+      "speedup": 1.0863539494254244,
+      "output_max_abs": 0.0,
+      "state_max_abs": 0.0,
+      "repeat_rows": [
+        {
+          "repeat_index": 1,
+          "baseline_ms": 0.014131200313568116,
+          "candidate_ms": 0.011980800330638886,
+          "speedup": 1.179487173108957
+        },
+        {
+          "repeat_index": 2,
+          "baseline_ms": 0.011955200135707856,
+          "candidate_ms": 0.012031999975442886,
+          "speedup": 0.9936170345834626
+        }
+      ]
+    },
+    {
+      "batch_size": 8,
+      "baseline_ms": 0.012467199936509132,
+      "candidate_ms": 0.011980399861931801,
+      "speedup": 1.0406330406486815,
+      "output_max_abs": 0.0,
+      "state_max_abs": 0.0,
+      "repeat_rows": [
+        {
+          "repeat_index": 1,
+          "baseline_ms": 0.013081599771976472,
+          "candidate_ms": 0.011979199945926666,
+          "speedup": 1.0920261646041445
+        },
+        {
+          "repeat_index": 2,
+          "baseline_ms": 0.011852800101041793,
+          "candidate_ms": 0.011981599777936936,
+          "speedup": 0.9892502103823968
+        }
+      ]
+    },
+    {
+      "batch_size": 32,
+      "baseline_ms": 0.012057600170373916,
+      "candidate_ms": 0.012466400116682052,
+      "speedup": 0.9672078593273213,
+      "output_max_abs": 0.0,
+      "state_max_abs": 0.0,
+      "repeat_rows": [
+        {
+          "repeat_index": 1,
+          "baseline_ms": 0.012031999975442886,
+          "candidate_ms": 0.012902399897575379,
+          "speedup": 0.9325396880392726
+        },
+        {
+          "repeat_index": 2,
+          "baseline_ms": 0.012083200365304947,
+          "candidate_ms": 0.012030400335788727,
+          "speedup": 1.0043888838311679
+        }
+      ]
+    }
+  ],
+  "benchmark_repeats": 2,
+  "correctness_thresholds": {
+    "output_abs_tol": 0.0005,
+    "state_abs_tol": 0.0001,
+    "min_accept_speedup": 1.005,
+    "min_batch_speedup": 0.99
+  }
+}

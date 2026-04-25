@@ -1,0 +1,16 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_cuda_warp8",
+  "strategy": "fma_launchbounds",
+  "candidate_name": "gdn_decode_ako4allv2_20260424_000053_fma_launchbounds_warp8",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_ako4allv2_20260424_000053_fma_launchbounds_warp8.json",
+  "transforms": [
+    "fma_update",
+    "launch_bounds"
+  ],
+  "hypothesis": "Preserve warp-row mapping, fold state remove/update into a single FMA-form update, and add launch bounds for the fixed 256-thread CTA.",
+  "expected_markers": {
+    "fma_update": "fmaf(k_vals[i], new_v - old_v, old_states[i])",
+    "launch_bounds": "__launch_bounds__(ROWS_PER_BLOCK * WARP_SIZE, 2)"
+  }
+}

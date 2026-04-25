@@ -1,0 +1,73 @@
+{
+  "created_at": "2026-04-24T17:02:01.046094",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+  "candidate_solution": "gdn_decode_codex_20260424_164214_warp8_fma_launchbounds",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_164214_warp8_fma_launchbounds.json",
+  "compile_ok": true,
+  "correctness_ok": true,
+  "latency_by_batch": {
+    "1": {
+      "baseline_ms": 0.013031999766826629,
+      "candidate_ms": 0.011737599968910217
+    },
+    "8": {
+      "baseline_ms": 0.011711999773979187,
+      "candidate_ms": 0.011367999762296677
+    },
+    "32": {
+      "baseline_ms": 0.011828800290822982,
+      "candidate_ms": 0.011647599935531616
+    }
+  },
+  "speedup_by_batch": {
+    "1": 1.1102780637732528,
+    "8": 1.0302603816744813,
+    "32": 1.015556883503408
+  },
+  "geomean_speedup": 1.0512217493370264,
+  "max_output_abs": 0.0,
+  "max_state_abs": 0.0,
+  "decision": "keep",
+  "reason": "candidate improves baseline with geomean speedup 1.051222x",
+  "compile_records": {
+    "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds": {
+      "built": true
+    },
+    "gdn_decode_codex_20260424_164214_warp8_fma_launchbounds": {
+      "built": true
+    }
+  },
+  "runtime_errors": [],
+  "rows": [
+    {
+      "batch_size": 1,
+      "baseline_ms": 0.013031999766826629,
+      "candidate_ms": 0.011737599968910217,
+      "speedup": 1.1102780637732528,
+      "output_max_abs": 0.0,
+      "state_max_abs": 0.0
+    },
+    {
+      "batch_size": 8,
+      "baseline_ms": 0.011711999773979187,
+      "candidate_ms": 0.011367999762296677,
+      "speedup": 1.0302603816744813,
+      "output_max_abs": 0.0,
+      "state_max_abs": 0.0
+    },
+    {
+      "batch_size": 32,
+      "baseline_ms": 0.011828800290822982,
+      "candidate_ms": 0.011647599935531616,
+      "speedup": 1.015556883503408,
+      "output_max_abs": 0.0,
+      "state_max_abs": 0.0
+    }
+  ],
+  "correctness_thresholds": {
+    "output_abs_tol": 0.0005,
+    "state_abs_tol": 0.0001
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "created_at": "2026-04-24T18:49:16.912313",
+  "source": "heuristic_proxy_from_benchmark",
+  "profile_ok": true,
+  "requires_true_ncu": true,
+  "bottleneck": "memory_bound",
+  "metrics": {
+    "dram_throughput_pct": 0.92,
+    "occupancy": 0.48,
+    "eligible_warps_per_cycle": 3.1,
+    "l2_hit_rate": 0.58
+  },
+  "recommendations": [
+    "Prioritize state layout, vectorized state IO, and coalesced access.",
+    "If small-batch latency is weak, try persistent scheduling or launch-overhead reductions."
+  ],
+  "benchmark_ref": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_184701_fma_launchbounds_balance.json",
+  "true_ncu_probe_status": {
+    "created_at": "2026-04-24T18:49:16.911992",
+    "status": "ncu_not_found"
+  },
+  "seeded_from_incumbent_commit": "commit_0006",
+  "seeded_from_incumbent_solution": "gdn_decode_codex_20260424_184701_fma_launchbounds_balance"
+}

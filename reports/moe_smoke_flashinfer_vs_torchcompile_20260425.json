@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-04-25T01:20:46.114278",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "baseline_solution": "moe_torch_compile_flashinfer_baseline",
+  "candidate_solution": "flashinfer_wrapper_9sdjf3",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/flashinfer_wrapper_9sdjf3.json",
+  "compile_ok": true,
+  "correctness_ok": false,
+  "latency_by_seq_len": {
+    "1": {
+      "baseline_ms": null,
+      "candidate_ms": null
+    }
+  },
+  "speedup_by_seq_len": {
+    "1": null
+  },
+  "geomean_speedup": null,
+  "max_abs": null,
+  "min_matched_ratio": null,
+  "decision": "reject",
+  "reason": "runtime error while collecting correctness or latency",
+  "compile_records": {
+    "moe_torch_compile_flashinfer_baseline": {
+      "built": true
+    },
+    "flashinfer_wrapper_9sdjf3": {
+      "built": true
+    }
+  },
+  "runtime_errors": [
+    {
+      "seq_len": 1,
+      "error": "No supported CUDA architectures found for major versions [10, 12]."
+    }
+  ],
+  "rows": [
+    {
+      "seq_len": 1,
+      "baseline_ms": null,
+      "candidate_ms": null,
+      "speedup": null,
+      "max_abs": null,
+      "matched_ratio": null,
+      "repeat_rows": []
+    }
+  ],
+  "benchmark_repeats": 1,
+  "correctness_thresholds": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "required_matched_ratio": 0.95,
+    "min_accept_speedup": 1.001,
+    "min_seq_speedup": 0.95
+  }
+}

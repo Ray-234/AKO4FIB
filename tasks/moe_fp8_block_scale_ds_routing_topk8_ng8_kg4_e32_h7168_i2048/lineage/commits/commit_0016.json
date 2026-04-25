@@ -1,0 +1,16 @@
+{
+  "commit_id": "commit_0016",
+  "solution_name": "moe_codex_20260425_m22b_reuse_output_workspace",
+  "solution_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m22b_reuse_output_workspace.json",
+  "parent_commit": "commit_0015",
+  "parent_solution": "moe_codex_20260425_m22a_reuse_c_scratch",
+  "strategy": "M22b_reuse_output_workspace",
+  "validity_tier": "true_compute_stateful_workspace_no_output_memoization",
+  "score": 42.60741928850119,
+  "incremental_score_vs_parent": 1.0337322606541888,
+  "created_at": "2026-04-25T03:43:12",
+  "correctness_ok": true,
+  "benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m22b_reuse_output_workspace_20260425_vs_torchbaseline.json",
+  "parent_benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m22b_reuse_output_workspace_20260425_vs_m22a.json",
+  "notes": "Production/true-compute side-branch. Reuses float32 output workspace and zeroes it each run, then returns a fresh bf16 tensor. No final-output memoization. Direct vs M22a exact; max_abs=128 vs torch baseline."
+}

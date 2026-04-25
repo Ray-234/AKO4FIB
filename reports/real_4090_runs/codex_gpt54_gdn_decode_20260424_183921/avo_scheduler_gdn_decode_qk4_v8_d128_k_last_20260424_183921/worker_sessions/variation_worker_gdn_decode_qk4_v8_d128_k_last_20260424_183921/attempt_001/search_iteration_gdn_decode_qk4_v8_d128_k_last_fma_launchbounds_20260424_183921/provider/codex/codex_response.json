@@ -1,0 +1,1 @@
+{"variants":[{"base":"gdn_decode_cuda_warp4","hypothesis":"Preserve the stable warp-row update and numerics, but lower rows per block to reduce block footprint and improve occupancy against state-traffic latency.","name_suffix":"warp4_fma_launchbounds_occ","transforms":["fma_update","launch_bounds"]}]}

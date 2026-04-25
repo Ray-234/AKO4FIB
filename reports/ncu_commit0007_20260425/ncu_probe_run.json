@@ -1,0 +1,10 @@
+{
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "solution_name": "gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+  "batch_size": 32,
+  "warmup": 2,
+  "profiled_launches": 1,
+  "build_manifest": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/ncu_commit0007_20260425/ncu_prebuild_manifest.json",
+  "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395.so"
+}

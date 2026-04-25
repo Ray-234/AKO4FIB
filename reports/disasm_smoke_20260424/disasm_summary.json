@@ -1,0 +1,112 @@
+{
+  "created_at": "2026-04-24T21:33:49.585314",
+  "manifest_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/disasm_smoke_20260424/disasm_manifest.json",
+  "baseline_solution": "gdn_decode_codex_20260424_184701_fma_launchbounds_balance",
+  "candidate_solution": "gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1",
+  "baseline": {
+    "solution_name": "gdn_decode_codex_20260424_184701_fma_launchbounds_balance",
+    "build_ok": true,
+    "artifacts": {
+      "build_dir": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_184701_fma_launchbounds_balance_6b8e27",
+      "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_184701_fma_launchbounds_balance_6b8e27/torch_gdn_decode_codex_20260424_184701_fma_launchbounds_balance_6b8e27.so",
+      "kernel_cu": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_184701_fma_launchbounds_balance_6b8e27/kernel.cu",
+      "kernel_cuda_o": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_184701_fma_launchbounds_balance_6b8e27/kernel.cuda.o",
+      "build_ninja": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_184701_fma_launchbounds_balance_6b8e27/build.ninja"
+    },
+    "tool_status": {
+      "cuobjdump": "/usr/local/cuda/bin/cuobjdump",
+      "nvdisasm": "/usr/local/cuda/bin/nvdisasm"
+    },
+    "ptx_counts": {
+      "ld_global": 17,
+      "st_global": 5,
+      "ld_shared": 0,
+      "st_shared": 0,
+      "ld_local": 0,
+      "st_local": 0,
+      "shfl": 12,
+      "bar_sync": 0,
+      "cp_async": 0
+    },
+    "sass_counts": {
+      "ld_global": 17,
+      "st_global": 5,
+      "ld_shared": 0,
+      "st_shared": 0,
+      "ld_local": 0,
+      "st_local": 0,
+      "shfl": 12,
+      "bar_sync": 0
+    },
+    "ptx_available": true,
+    "sass_available": true
+  },
+  "candidate": {
+    "solution_name": "gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1",
+    "build_ok": true,
+    "artifacts": {
+      "build_dir": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1_a30c61",
+      "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1_a30c61/torch_gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1_a30c61.so",
+      "kernel_cu": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1_a30c61/kernel.cu",
+      "kernel_cuda_o": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1_a30c61/kernel.cuda.o",
+      "build_ninja": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1_a30c61/build.ninja"
+    },
+    "tool_status": {
+      "cuobjdump": "/usr/local/cuda/bin/cuobjdump",
+      "nvdisasm": "/usr/local/cuda/bin/nvdisasm"
+    },
+    "ptx_counts": {
+      "ld_global": 11,
+      "st_global": 5,
+      "ld_shared": 10,
+      "st_shared": 4,
+      "ld_local": 0,
+      "st_local": 0,
+      "shfl": 12,
+      "bar_sync": 1,
+      "cp_async": 0
+    },
+    "sass_counts": {
+      "ld_global": 11,
+      "st_global": 5,
+      "ld_shared": 0,
+      "st_shared": 0,
+      "ld_local": 0,
+      "st_local": 0,
+      "shfl": 12,
+      "bar_sync": 1
+    },
+    "ptx_available": true,
+    "sass_available": true
+  },
+  "ptx_delta": {
+    "bar_sync": 1,
+    "cp_async": 0,
+    "ld_global": -6,
+    "ld_local": 0,
+    "ld_shared": 10,
+    "shfl": 0,
+    "st_global": 0,
+    "st_local": 0,
+    "st_shared": 4
+  },
+  "sass_delta": {
+    "bar_sync": 1,
+    "ld_global": -6,
+    "ld_local": 0,
+    "ld_shared": 0,
+    "shfl": 0,
+    "st_global": 0,
+    "st_local": 0,
+    "st_shared": 0
+  },
+  "signals": [
+    "shared_staging_overhead"
+  ],
+  "summary_lines": [
+    "sass bar_sync delta = +1",
+    "sass global ldst delta = -6",
+    "ptx shared ldst delta = +14",
+    "signals = shared_staging_overhead"
+  ]
+}

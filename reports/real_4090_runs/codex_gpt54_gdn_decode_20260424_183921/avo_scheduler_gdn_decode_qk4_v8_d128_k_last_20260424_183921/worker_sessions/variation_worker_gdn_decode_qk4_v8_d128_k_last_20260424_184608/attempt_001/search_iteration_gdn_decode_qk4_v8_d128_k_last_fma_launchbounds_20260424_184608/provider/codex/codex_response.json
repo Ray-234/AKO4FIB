@@ -1,0 +1,1 @@
+{"variants":[{"base":"gdn_decode_cuda_warp8","hypothesis":"Preserve the same math and k-last warp-row mapping, but cut block size versus warp16 to improve occupancy and latency hiding for state-traffic-bound decode with minimal correctness risk.","name_suffix":"fma_launchbounds_balance","transforms":["fma_update","launch_bounds"]}]}

@@ -1,0 +1,73 @@
+{
+  "created_at": "2026-04-24T03:30:29.717668",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds",
+  "candidate_solution": "gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds.json",
+  "compile_ok": true,
+  "correctness_ok": true,
+  "latency_by_batch": {
+    "1": {
+      "baseline_ms": 0.013823999464511872,
+      "candidate_ms": 0.013619199395179749
+    },
+    "8": {
+      "baseline_ms": 0.014233599603176116,
+      "candidate_ms": 0.013312000036239623
+    },
+    "32": {
+      "baseline_ms": 0.013414399325847625,
+      "candidate_ms": 0.013312000036239623
+    }
+  },
+  "speedup_by_batch": {
+    "1": 1.0150375997435361,
+    "8": 1.0692307365104865,
+    "32": 1.0076922543065834
+  },
+  "geomean_speedup": 1.0302923970404938,
+  "max_output_abs": 0.0,
+  "max_state_abs": 0.0,
+  "decision": "keep",
+  "reason": "candidate improves baseline with geomean speedup 1.030292x",
+  "compile_records": {
+    "gdn_decode_deterministic_20260424_032220_det_20260424_032220_fma_launchbounds": {
+      "built": true
+    },
+    "gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds": {
+      "built": true
+    }
+  },
+  "runtime_errors": [],
+  "rows": [
+    {
+      "batch_size": 1,
+      "baseline_ms": 0.013823999464511872,
+      "candidate_ms": 0.013619199395179749,
+      "speedup": 1.0150375997435361,
+      "output_max_abs": 0.0,
+      "state_max_abs": 0.0
+    },
+    {
+      "batch_size": 8,
+      "baseline_ms": 0.014233599603176116,
+      "candidate_ms": 0.013312000036239623,
+      "speedup": 1.0692307365104865,
+      "output_max_abs": 0.0,
+      "state_max_abs": 0.0
+    },
+    {
+      "batch_size": 32,
+      "baseline_ms": 0.013414399325847625,
+      "candidate_ms": 0.013312000036239623,
+      "speedup": 1.0076922543065834,
+      "output_max_abs": 0.0,
+      "state_max_abs": 0.0
+    }
+  ],
+  "correctness_thresholds": {
+    "output_abs_tol": 0.0005,
+    "state_abs_tol": 0.0001
+  }
+}

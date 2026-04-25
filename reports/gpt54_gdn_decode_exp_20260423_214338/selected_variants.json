@@ -1,0 +1,28 @@
+[
+  {
+    "name_suffix": "fma_warp8",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update"
+    ],
+    "hypothesis": "Fold remove/update into fmaf(k, new_v-old_v, old_state) to reduce arithmetic instructions without changing memory traffic."
+  },
+  {
+    "name_suffix": "fma_launchbounds_warp8",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Keep warp-row mapping and add launch bounds to help register/occupancy decisions on fixed 256-thread blocks."
+  },
+  {
+    "name_suffix": "fma_fastmath_warp8",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update",
+      "fast_exp"
+    ],
+    "hypothesis": "Use approximate device exponentials for gate computation while preserving FP32 state update."
+  }
+]

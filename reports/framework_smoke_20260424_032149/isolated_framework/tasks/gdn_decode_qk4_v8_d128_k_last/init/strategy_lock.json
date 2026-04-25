@@ -1,0 +1,6 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "root_solution": "gdn_decode_cuda_warp8",
+  "status": "initialized",
+  "next_required_step": "verify_injection"
+}

@@ -1,0 +1,69 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_cuda_warp8",
+  "candidate_name": "gdn_decode_codex_20260424_032816_det_20260424_032816_fma_launchbounds",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032816/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032816/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032816/candidate_solution.json",
+  "variant": {
+    "name_suffix": "det_20260424_032816_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance."
+  },
+  "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance.",
+  "strategy": "fma_launchbounds",
+  "generator": "codex",
+  "fallback_used": true,
+  "provider_record": {
+    "provider": {
+      "name": "deterministic"
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1
+  },
+  "primary_provider_record": {
+    "provider": {
+      "name": "codex",
+      "binary": "/usr/local/bin/codex",
+      "model": null
+    },
+    "attempted": true,
+    "status": "codex_exec_failed",
+    "returncode": 1,
+    "stderr_tail": "torch::Tensor A_log,\n    torch::Tensor a,\n    torch::Tensor dt_bias,\n    torch::Tensor b,\n    double scale,\n    torch::Tensor output,\n    torch::Tensor new_state) {\n  TORCH_CHECK(q.is_cuda(), \"q must be CUDA\");\n  TORCH_CHECK(k.is_cuda(), \"k must be CUDA\");\n  TORCH_CHECK(v.is_cuda(), \"v must be CUDA\");\n  TORCH_CHECK(state.is_cuda(), \"state must be CUDA\");\n  TORCH_CHECK(output.is_cuda(), \"output must be CUDA\");\n  TORCH_CHECK(new_state.is_cuda(), \"new_state must be CUDA\");\n  TORCH_CHECK(q.is_contiguous() && k.is_contiguous() && v.is_contiguous(), \"q/k/v must be contiguous\");\n  TORCH_CHECK(state.is_contiguous() && new_state.is_contiguous(), \"state tensors must be contiguous\");\n\n  const int B = static_cast<int>(q.size(0));\n  const dim3 grid(B * NUM_V_HEADS * (HEAD_SIZE / ROWS_PER_BLOCK));\n  const dim3 block(ROWS_PER_BLOCK * WARP_SIZE);\n  cudaStream_t stream = at::cuda::getCurrentCUDAStream();\n\n  gdn_decode_warp8_kernel<<<grid, block, 0, stream>>>(\n      reinterpret_cast<const __nv_bfloat16*>(q.data_ptr()),\n      reinterpret_cast<const __nv_bfloat16*>(k.data_ptr()),\n      reinterpret_cast<const __nv_bfloat16*>(v.data_ptr()),\n      state.data_ptr<float>(),\n      A_log.data_ptr<float>(),\n      reinterpret_cast<const __nv_bfloat16*>(a.data_ptr()),\n      dt_bias.data_ptr<float>(),\n      reinterpret_cast<const __nv_bfloat16*>(b.data_ptr()),\n      static_cast<float>(scale),\n      reinterpret_cast<__nv_bfloat16*>(output.data_ptr()),\n      new_state.data_ptr<float>(),\n      B);\n}\n\nPYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {\n  m.def(\"run\", &run, \"Warp-per-row CUDA GDN decode for MLSys FlashInfer contest\");\n}\n\n        ```\nwarning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the vendored bubblewrap in the meantime.\nERROR: Missing environment variable: `OPENAI_API_KEY`.\nERROR: Missing environment variable: `OPENAI_API_KEY`.\n"
+  },
+  "fallback_provider_record": {
+    "provider": {
+      "name": "deterministic"
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1
+  },
+  "selected_variant": {
+    "name_suffix": "det_20260424_032816_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp8",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance."
+  },
+  "all_variants": [
+    {
+      "name_suffix": "det_20260424_032816_fma_launchbounds",
+      "base": "gdn_decode_cuda_warp8",
+      "transforms": [
+        "fma_update",
+        "launch_bounds"
+      ],
+      "hypothesis": "Preserve warp-row mapping and reduce arithmetic/update overhead with launch-bounds guidance."
+    }
+  ],
+  "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_032816.json",
+  "profile_json": null,
+  "prompt_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_032816/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_032816/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_032816/provider/prompt.md"
+}

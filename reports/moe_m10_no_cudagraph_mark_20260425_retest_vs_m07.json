@@ -1,0 +1,71 @@
+{
+  "created_at": "2026-04-25T02:36:55.043327",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "baseline_solution": "moe_codex_20260425_m07_triton_idx_torch_weights",
+  "candidate_solution": "moe_codex_20260425_m10_no_cudagraph_mark",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m10_no_cudagraph_mark.json",
+  "compile_ok": true,
+  "correctness_ok": true,
+  "latency_by_seq_len": {
+    "1": {
+      "baseline_ms": 7.175263977050781,
+      "candidate_ms": 7.189913940429688
+    }
+  },
+  "speedup_by_seq_len": {
+    "1": 0.9979624285491752
+  },
+  "geomean_speedup": 0.9979624285491752,
+  "max_abs": 0.0,
+  "min_matched_ratio": 1.0,
+  "decision": "reject",
+  "reason": "candidate does not meet min accept speedup 1.001000x, geomean speedup 0.997962x",
+  "compile_records": {
+    "moe_codex_20260425_m07_triton_idx_torch_weights": {
+      "built": true
+    },
+    "moe_codex_20260425_m10_no_cudagraph_mark": {
+      "built": true
+    }
+  },
+  "runtime_errors": [],
+  "rows": [
+    {
+      "seq_len": 1,
+      "baseline_ms": 7.175263977050781,
+      "candidate_ms": 7.189913940429688,
+      "speedup": 0.9979624285491752,
+      "max_abs": 0.0,
+      "matched_ratio": 1.0,
+      "repeat_rows": [
+        {
+          "repeat_index": 1,
+          "baseline_ms": 7.183411407470703,
+          "candidate_ms": 7.197440338134766,
+          "speedup": 0.9980508444662288
+        },
+        {
+          "repeat_index": 2,
+          "baseline_ms": 7.175263977050781,
+          "candidate_ms": 7.155967712402344,
+          "speedup": 1.0026965276289599
+        },
+        {
+          "repeat_index": 3,
+          "baseline_ms": 7.160832214355469,
+          "candidate_ms": 7.189913940429688,
+          "speedup": 0.9959552052618197
+        }
+      ]
+    }
+  ],
+  "benchmark_repeats": 3,
+  "correctness_thresholds": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "required_matched_ratio": 0.95,
+    "min_accept_speedup": 1.001,
+    "min_seq_speedup": 0.99
+  }
+}

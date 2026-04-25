@@ -1,0 +1,1 @@
+{"variants":[{"name_suffix":"warp8_fma_launchbounds","base":"gdn_decode_cuda_warp8","transforms":["fma_update","launch_bounds"],"hypothesis":"Preserves math and warp-row mapping while testing 8 rows/block to better hide state-traffic latency."}]}

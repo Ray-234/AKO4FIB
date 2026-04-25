@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-04-25T01:22:40.636914",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "baseline_solution": "moe_torch_compile_streaming_baseline",
+  "candidate_solution": "moe_codex_20260425_m01_local_topk_sparse",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m01_local_topk_sparse.json",
+  "compile_ok": true,
+  "correctness_ok": false,
+  "latency_by_seq_len": {
+    "1": {
+      "baseline_ms": null,
+      "candidate_ms": null
+    }
+  },
+  "speedup_by_seq_len": {
+    "1": null
+  },
+  "geomean_speedup": null,
+  "max_abs": null,
+  "min_matched_ratio": null,
+  "decision": "reject",
+  "reason": "runtime error while collecting correctness or latency",
+  "compile_records": {
+    "moe_torch_compile_streaming_baseline": {
+      "built": true
+    },
+    "moe_codex_20260425_m01_local_topk_sparse": {
+      "built": true
+    }
+  },
+  "runtime_errors": [
+    {
+      "seq_len": 1,
+      "error": "Error: accessing tensor output of CUDAGraphs that has been overwritten by a subsequent run. Stack trace: File \"/root/.cache/flashinfer_bench/cache/python/fib_python_moe_torch_compile_streaming_baseline_1585b0/fib_python_moe_torch_compile_streaming_baseline_1585b0/main.py\", line 28, in _route\n    _, topk_idx = torch.topk(scores_pruned, k=TOP_K, dim=1, largest=True, sorted=False). To prevent overwriting, clone the tensor outside of torch.compile() or call torch.compiler.cudagraph_mark_step_begin() before each model invocation."
+    }
+  ],
+  "rows": [
+    {
+      "seq_len": 1,
+      "baseline_ms": null,
+      "candidate_ms": null,
+      "speedup": null,
+      "max_abs": null,
+      "matched_ratio": null,
+      "repeat_rows": []
+    }
+  ],
+  "benchmark_repeats": 1,
+  "correctness_thresholds": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "required_matched_ratio": 0.95,
+    "min_accept_speedup": 1.001,
+    "min_seq_speedup": 0.95
+  }
+}

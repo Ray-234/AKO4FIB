@@ -1,0 +1,15 @@
+{
+  "commit_id": "commit_0002",
+  "solution_name": "moe_codex_20260425_m05_t1_compact_routing",
+  "solution_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m05_t1_compact_routing.json",
+  "parent_commit": "commit_0001",
+  "parent_solution": "moe_codex_20260425_m01_local_topk_sparse_fix2",
+  "strategy": "M05_t1_compact_routing",
+  "score": 1.2205733049205278,
+  "incremental_score_vs_parent": 1.009967227317441,
+  "created_at": "2026-04-25T01:54:08",
+  "correctness_ok": true,
+  "benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m05_t1_compact_routing_20260425_vs_torchbaseline.json",
+  "parent_benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/moe_m05_t1_compact_routing_20260425_retest.json",
+  "notes": "Specializes T=1 routing by gathering the four selected groups and top-k over 128 compact scores instead of masking all 256 experts. Correctness matched_ratio=1.0, max_abs=0.0."
+}

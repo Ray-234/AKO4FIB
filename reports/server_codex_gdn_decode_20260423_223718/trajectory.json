@@ -1,0 +1,75 @@
+{
+  "created_at": "20260423_223718",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline": "gdn_decode_cuda_warp8",
+  "candidate": "gdn_decode_server_codex_20260423_223718_fma_launchbounds_warp8",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_server_codex_20260423_223718_fma_launchbounds_warp8.json",
+  "steps": [
+    {
+      "step": "create_candidate_json",
+      "status": "ok",
+      "path": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_server_codex_20260423_223718_fma_launchbounds_warp8.json",
+      "transforms": [
+        "fma_update",
+        "launch_bounds"
+      ]
+    },
+    {
+      "step": "build_baseline",
+      "status": "ok"
+    },
+    {
+      "step": "build_candidate",
+      "status": "ok"
+    }
+  ],
+  "compile_records": {
+    "gdn_decode_cuda_warp8": true,
+    "gdn_decode_server_codex_20260423_223718_fma_launchbounds_warp8": true
+  },
+  "benchmarks": [
+    {
+      "batch_size": 1,
+      "baseline_ms": 0.011623680591583252,
+      "candidate_ms": 0.011816960573196412,
+      "speedup": 0.9836438498363477,
+      "output_max_abs": 0.0,
+      "state_max_abs": 3.814697265625e-06
+    },
+    {
+      "batch_size": 8,
+      "baseline_ms": 0.011856640577316285,
+      "candidate_ms": 0.013056960105895996,
+      "speedup": 0.9080705218638375,
+      "output_max_abs": 3.0517578125e-05,
+      "state_max_abs": 3.814697265625e-06
+    },
+    {
+      "batch_size": 32,
+      "baseline_ms": 0.011704319715499878,
+      "candidate_ms": 0.0118886399269104,
+      "speedup": 0.9844961061531263,
+      "output_max_abs": 1.1920928955078125e-07,
+      "state_max_abs": 7.62939453125e-06
+    },
+    {
+      "batch_size": 128,
+      "baseline_ms": 0.1472195243835449,
+      "candidate_ms": 0.14950400352478027,
+      "speedup": 0.984719612268733,
+      "output_max_abs": 0.0001220703125,
+      "state_max_abs": 7.62939453125e-06
+    }
+  ],
+  "elapsed_seconds": 132.3200135231018,
+  "best_batch": {
+    "batch_size": 128,
+    "speedup": 0.984719612268733
+  },
+  "worst_batch": {
+    "batch_size": 8,
+    "speedup": 0.9080705218638375
+  },
+  "geomean_speedup": 0.9646527623097859,
+  "all_exact_match": false
+}

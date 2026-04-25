@@ -1,0 +1,1 @@
+{"variants":[{"base":"gdn_decode_cuda_warp4","hypothesis":"No-op metadata-only variant.","name_suffix":"meta_only","transforms":["fma_update"]}]}

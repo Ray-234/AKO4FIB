@@ -1,0 +1,10 @@
+{
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "solution_name": "gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "entry_symbol": "run",
+  "module_name": "torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395",
+  "binary": "/root/.cache/flashinfer_bench/cache/torch/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395/torch_gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4_a3b395.so",
+  "solution_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_232214_d10_batch_regime_w16_w4.json",
+  "removed_stale_locks": []
+}

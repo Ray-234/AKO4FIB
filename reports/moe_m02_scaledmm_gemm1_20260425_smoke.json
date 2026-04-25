@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-04-25T01:31:30.003087",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "baseline_solution": "moe_codex_20260425_m01_local_topk_sparse_fix2",
+  "candidate_solution": "moe_codex_20260425_m02_scaledmm_gemm1",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/torch_compile_moe/moe_codex_20260425_m02_scaledmm_gemm1.json",
+  "compile_ok": true,
+  "correctness_ok": false,
+  "latency_by_seq_len": {
+    "1": {
+      "baseline_ms": null,
+      "candidate_ms": null
+    }
+  },
+  "speedup_by_seq_len": {
+    "1": null
+  },
+  "geomean_speedup": null,
+  "max_abs": null,
+  "min_matched_ratio": null,
+  "decision": "reject",
+  "reason": "runtime error while collecting correctness or latency",
+  "compile_records": {
+    "moe_codex_20260425_m01_local_topk_sparse_fix2": {
+      "built": true
+    },
+    "moe_codex_20260425_m02_scaledmm_gemm1": {
+      "built": true
+    }
+  },
+  "runtime_errors": [
+    {
+      "seq_len": 1,
+      "error": "Invalid scaling configuration.\n- For TensorWise scaling, a and b should be float8, scales should be float and singletons.\n- For RowWise scaling, a and b should be float8, scales should be float, scale_a should be (1, 1) and scale_b should be (1, 4096), and both should be contiguous.\n- For BlockWise 1x128 scaling, a and b should be float8, scales should be float, scale_a should be (1, 56) and scale_b should be (56, 4096), and both should be outer-dim-major.\n- For BlockWise 128x128 scaling, a and b should be float8, scales should be float, scale_a should be (1, 56) and scale_b should be (56, 32), and both should be near-inner-dim-major (with 16-byte aligned strides).\n- For Blockwise 1x32 scaling, a and b should be float8, scales should be float8_e8m0fnu, scale_a should have 28672 elements and scale_b should have 917504 elements, and both should be contiguous.\n- For Blockwise 1x16 scaling, a and b should be float4 (packed 2x), scales should be float8_e4m3fn, scale_a should have 114688 elements and scale_b should have 3670016 elements, and both should be contiguous.\nGot a.dtype()=Float8_e4m3fn, scale_a.dtype()=Float, scale_a.size()=[1, 56], scale_a.stride()=[1, 1], b.dtype()=Float8_e4m3fn, scale_b.dtype()=Float, scale_b.size()=[56, 32] and scale_b.stride()=[32, 1]"
+    }
+  ],
+  "rows": [
+    {
+      "seq_len": 1,
+      "baseline_ms": null,
+      "candidate_ms": null,
+      "speedup": null,
+      "max_abs": null,
+      "matched_ratio": null,
+      "repeat_rows": []
+    }
+  ],
+  "benchmark_repeats": 1,
+  "correctness_thresholds": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "required_matched_ratio": 0.95,
+    "min_accept_speedup": 1.001,
+    "min_seq_speedup": 0.95
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "decision": "redirect",
+  "stagnation_reason": "repeated_no_improvement",
+  "profile_bottleneck": "memory_bound",
+  "new_directions": [
+    {
+      "id": "state_layout",
+      "goal": "Revisit state layout, vectorized IO, and coalesced access."
+    },
+    {
+      "id": "persistent_kernel",
+      "goal": "If small-batch overhead dominates, try persistent or lower-launch-overhead direction."
+    }
+  ],
+  "recent_attempt_count": 1,
+  "rationale": "Supervisor redirect produced from recent failed/plateaued attempts plus latest profile hint."
+}

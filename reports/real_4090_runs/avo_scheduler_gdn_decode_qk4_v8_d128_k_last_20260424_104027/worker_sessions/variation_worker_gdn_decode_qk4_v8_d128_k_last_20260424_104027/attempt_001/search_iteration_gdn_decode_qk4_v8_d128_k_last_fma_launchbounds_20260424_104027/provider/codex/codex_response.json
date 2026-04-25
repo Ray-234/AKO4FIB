@@ -1,0 +1,1 @@
+{"variants":[{"name_suffix":"warp16_fma_launchbounds","base":"gdn_decode_cuda_warp16","transforms":["fma_update","launch_bounds"],"hypothesis":"Increase rows per block to 16 to amortize repeated q/k traffic and launch cost while preserving one-warp-per-row FP32 update semantics."}]}

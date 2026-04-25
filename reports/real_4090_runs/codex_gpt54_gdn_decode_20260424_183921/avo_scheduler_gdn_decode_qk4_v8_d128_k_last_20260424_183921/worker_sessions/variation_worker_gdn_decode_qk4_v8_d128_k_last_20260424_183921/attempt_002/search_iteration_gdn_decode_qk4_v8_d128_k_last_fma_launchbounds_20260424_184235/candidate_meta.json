@@ -1,0 +1,71 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_cuda_warp16",
+  "candidate_name": "gdn_decode_codex_20260424_184352_warp16_fma_launchbounds",
+  "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/codex_gpt54_gdn_decode_20260424_183921/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_183921/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_183921/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_184235/candidate_solution.json",
+  "variant": {
+    "name_suffix": "warp16_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp16",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Higher rows per CTA may improve q/k reuse and reduce launch overhead while preserving warp-row mapping."
+  },
+  "hypothesis": "Higher rows per CTA may improve q/k reuse and reduce launch overhead while preserving warp-row mapping.",
+  "strategy": "fma_launchbounds",
+  "generator": "codex",
+  "fallback_used": false,
+  "provider_record": {
+    "provider": {
+      "name": "codex",
+      "binary": "/usr/local/bin/codex",
+      "model": null
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1,
+    "elapsed_seconds": 77.13400518335402,
+    "process_stop_status": "terminated",
+    "returncode": -15,
+    "output_ready_before_exit": true
+  },
+  "primary_provider_record": {
+    "provider": {
+      "name": "codex",
+      "binary": "/usr/local/bin/codex",
+      "model": null
+    },
+    "attempted": true,
+    "status": "ok",
+    "variant_count": 1,
+    "elapsed_seconds": 77.13400518335402,
+    "process_stop_status": "terminated",
+    "returncode": -15,
+    "output_ready_before_exit": true
+  },
+  "fallback_provider_record": null,
+  "selected_variant": {
+    "name_suffix": "warp16_fma_launchbounds",
+    "base": "gdn_decode_cuda_warp16",
+    "transforms": [
+      "fma_update",
+      "launch_bounds"
+    ],
+    "hypothesis": "Higher rows per CTA may improve q/k reuse and reduce launch overhead while preserving warp-row mapping."
+  },
+  "all_variants": [
+    {
+      "name_suffix": "warp16_fma_launchbounds",
+      "base": "gdn_decode_cuda_warp16",
+      "transforms": [
+        "fma_update",
+        "launch_bounds"
+      ],
+      "hypothesis": "Higher rows per CTA may improve q/k reuse and reduce launch overhead while preserving warp-row mapping."
+    }
+  ],
+  "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_184235.json",
+  "profile_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/codex_gpt54_gdn_decode_20260424_183921/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_183921/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_183921/attempt_002/prior_profile.json",
+  "prompt_path": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/codex_gpt54_gdn_decode_20260424_183921/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_183921/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_183921/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_184235/provider/prompt.md"
+}

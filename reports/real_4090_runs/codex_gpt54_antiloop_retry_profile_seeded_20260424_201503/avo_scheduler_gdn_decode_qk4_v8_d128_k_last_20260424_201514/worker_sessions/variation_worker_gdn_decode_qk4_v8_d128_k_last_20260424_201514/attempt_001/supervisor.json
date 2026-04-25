@@ -1,0 +1,18 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "decision": "redirect",
+  "stagnation_reason": "compile_failure_loop",
+  "profile_bottleneck": "memory_bound",
+  "new_directions": [
+    {
+      "id": "minimal_contract_repair",
+      "goal": "Narrow patch scope and preserve official contract before further tuning."
+    },
+    {
+      "id": "reduce_template_surface",
+      "goal": "Remove ambitious code motion and stabilize build path first."
+    }
+  ],
+  "recent_attempt_count": 1,
+  "rationale": "Supervisor redirect produced from recent failed/plateaued attempts plus latest profile hint."
+}

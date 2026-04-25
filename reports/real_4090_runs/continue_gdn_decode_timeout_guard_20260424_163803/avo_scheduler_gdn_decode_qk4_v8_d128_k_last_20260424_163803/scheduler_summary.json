@@ -1,0 +1,234 @@
+{
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "rounds_requested": 1,
+  "rounds_completed": 1,
+  "profile_every": 1,
+  "report_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803",
+  "rounds": [
+    {
+      "round_index": 1,
+      "commit_made": false,
+      "attempt_count": 2,
+      "incumbent_after": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+      "session_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803"
+    }
+  ],
+  "lineage_state": {
+    "task": "gdn_decode_qk4_v8_d128_k_last",
+    "created_at": "2026-04-24T03:22:19.823766",
+    "updated_at": "2026-04-24T10:46:09.537197",
+    "incumbent_commit_id": "commit_0003",
+    "incumbent_solution_name": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+    "incumbent_score": 1.112722531596379,
+    "commit_count": 4,
+    "source": "strategy_init",
+    "metadata": {
+      "init_status": "reused",
+      "rewound_from_noise_commit": {
+        "commit_id": "commit_0002",
+        "reason": "source-identical candidate accepted before identical-source guard was added",
+        "rewound_at": "2026-04-24T10:42:28.780846"
+      }
+    }
+  },
+  "db_summary": {
+    "task": "gdn_decode_qk4_v8_d128_k_last",
+    "tables": {
+      "tasks": {
+        "rows": 16,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "event": "scheduler_start",
+          "workspace": "/root/mlsys_flashinfer_challenge",
+          "baseline_solution": null,
+          "rounds_requested": 1,
+          "generator": "codex",
+          "fallback_generator": "deterministic",
+          "created_at": "2026-04-24T16:38:03.590674"
+        }
+      },
+      "lineage_commits": {
+        "rows": 4,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "commit_id": "commit_0003",
+          "parent_commit_id": "commit_0001",
+          "solution_name": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+          "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_104241/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_104241/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_104241/candidate_solution.json",
+          "worker_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_104241",
+          "strategy": "fma_launchbounds",
+          "decision": "keep",
+          "summary": "Committed from variation worker after attempt 1.",
+          "metrics": {
+            "compile_ok": true,
+            "correctness_ok": true,
+            "geomean_speedup": 1.112722531596379,
+            "max_output_abs": 0.0,
+            "max_state_abs": 0.0,
+            "speedup_by_batch": {
+              "1": 1.0608675113293176,
+              "8": 1.1838235349190855,
+              "32": 1.0970149026813534
+            }
+          },
+          "profile_summary": {
+            "task": "gdn_decode_qk4_v8_d128_k_last",
+            "created_at": "2026-04-24T10:46:09.532264",
+            "source": "heuristic_proxy_from_benchmark",
+            "profile_ok": true,
+            "requires_true_ncu": true,
+            "bottleneck": "memory_bound",
+            "metrics": {
+              "dram_throughput_pct": 0.92,
+              "occupancy": 0.48,
+              "eligible_warps_per_cycle": 3.1,
+              "l2_hit_rate": 0.58
+            },
+            "recommendations": [
+              "Prioritize state layout, vectorized state IO, and coalesced access.",
+              "If small-batch latency is weak, try persistent scheduling or launch-overhead reductions."
+            ],
+            "benchmark_ref": "/root/mlsys_flashinfer_challenge/smoke_dataset/solutions/cuda_gdn/gdn_decode_codex_20260424_104355_warp4_fma_launchbounds.json"
+          },
+          "report_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_104241/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_104241/attempt_001/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_104241",
+          "branch_packet": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/tasks/gdn_decode_qk4_v8_d128_k_last/search/branch_packets/branch_20260424_104241.json",
+          "created_at": "2026-04-24T10:46:09.537197"
+        }
+      },
+      "worker_attempts": {
+        "rows": 7,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "worker_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803",
+          "attempt_index": 2,
+          "attempt_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803_attempt_002",
+          "strategy": "fma_launchbounds",
+          "baseline_solution": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+          "candidate_name": "gdn_decode_codex_20260424_164214_warp8_fma_launchbounds",
+          "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_164130/candidate_solution.json",
+          "report_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_164130",
+          "compile_ok": false,
+          "correctness_ok": false,
+          "decision": "reject",
+          "reason": "benchmark command did not produce result json",
+          "geomean_speedup": null,
+          "relative_gain": 0.0,
+          "search_policy": {
+            "task": "gdn_decode_qk4_v8_d128_k_last",
+            "selected_strategy": "fma_launchbounds",
+            "rationale": [
+              "memory-bound profile matches launch/occupancy tuning",
+              "manifest primary bottleneck matches state update simplification"
+            ],
+            "candidates": [
+              {
+                "strategy": "fma_launchbounds",
+                "score": -3.5,
+                "reasons": [
+                  "memory-bound profile matches launch/occupancy tuning",
+                  "manifest primary bottleneck matches state update simplification"
+                ]
+              }
+            ],
+            "profile_bottleneck": "memory_bound"
+          },
+          "generator": "codex",
+          "created_at": "2026-04-24T16:45:14.457599"
+        }
+      },
+      "supervisor_events": {
+        "rows": 3,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "worker_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803",
+          "attempt_index": 2,
+          "stagnation": {
+            "stagnated": true,
+            "reason": "compile_failure_loop",
+            "window": 2,
+            "suggested_action": "redirect"
+          },
+          "supervisor": {
+            "task": "gdn_decode_qk4_v8_d128_k_last",
+            "decision": "redirect",
+            "stagnation_reason": "compile_failure_loop",
+            "profile_bottleneck": "memory_bound",
+            "new_directions": [
+              {
+                "id": "minimal_contract_repair",
+                "goal": "Narrow patch scope and preserve official contract before further tuning."
+              },
+              {
+                "id": "reduce_template_surface",
+                "goal": "Remove ambitious code motion and stabilize build path first."
+              }
+            ],
+            "recent_attempt_count": 2,
+            "rationale": "Supervisor redirect produced from recent failed/plateaued attempts plus latest profile hint."
+          },
+          "created_at": "2026-04-24T16:45:14.500257"
+        }
+      },
+      "profile_events": {
+        "rows": 9,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "benchmark_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_164130/benchmark_result.json",
+          "profile_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_164130/profile_result.json",
+          "ncu_file": null,
+          "created_at": "2026-04-24T16:45:14.494983",
+          "source": "heuristic_proxy_from_benchmark",
+          "profile_ok": true,
+          "requires_true_ncu": true,
+          "bottleneck": "memory_bound",
+          "metrics": {
+            "dram_throughput_pct": 0.92,
+            "occupancy": 0.48,
+            "eligible_warps_per_cycle": 3.1,
+            "l2_hit_rate": 0.58
+          },
+          "recommendations": [
+            "Prioritize state layout, vectorized state IO, and coalesced access.",
+            "If small-batch latency is weak, try persistent scheduling or launch-overhead reductions."
+          ],
+          "benchmark_ref": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_164130/candidate_solution.json",
+          "true_ncu_probe_status": {
+            "created_at": "2026-04-24T16:45:14.494698",
+            "status": "ncu_not_found"
+          }
+        }
+      },
+      "score_events": {
+        "rows": 0,
+        "latest": null
+      },
+      "branch_events": {
+        "rows": 6,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "round_index": 1,
+          "event": "worker_round_completed",
+          "commit_made": false,
+          "attempt_count": 2,
+          "incumbent_after": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+          "session_dir": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803",
+          "created_at": "2026-04-24T16:45:14.500797"
+        }
+      },
+      "candidate_artifacts": {
+        "rows": 6,
+        "latest": {
+          "task": "gdn_decode_qk4_v8_d128_k_last",
+          "candidate_id": "worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803_attempt_002",
+          "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/candidates/gdn_decode_qk4_v8_d128_k_last/worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803_attempt_002/solution.json",
+          "metadata_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/candidates/gdn_decode_qk4_v8_d128_k_last/worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803_attempt_002/metadata.json",
+          "source_candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_164130/candidate_solution.json",
+          "generator": "codex",
+          "strategy": "fma_launchbounds",
+          "baseline_solution": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+          "created_at": "2026-04-24T16:45:14.458353"
+        }
+      }
+    }
+  }
+}

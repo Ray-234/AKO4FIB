@@ -1,0 +1,1 @@
+{"variants":[{"base":"gdn_decode_cuda_warp16","hypothesis":"Higher rows per CTA may improve q/k reuse and reduce launch overhead while preserving warp-row mapping.","name_suffix":"warp16_fma_launchbounds","transforms":["fma_update","launch_bounds"]}]}

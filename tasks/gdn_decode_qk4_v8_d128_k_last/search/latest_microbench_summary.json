@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-04-24T23:19:57.003306",
+  "task": "gdn_decode_qk4_v8_d128_k_last",
+  "baseline_solution": "gdn_decode_codex_20260424_184701_fma_launchbounds_balance",
+  "matrix_entry_count": 6,
+  "control_results": {
+    "rows_per_block": {
+      "variant_count": 3,
+      "valid_count": 3,
+      "best_valid_candidate": "gdn_decode_cuda_warp4",
+      "best_valid_geomean_speedup": 1.0193459959254432
+    },
+    "reduction_path": {
+      "variant_count": 1,
+      "valid_count": 1,
+      "best_valid_candidate": "gdn_decode_cuda_parallel",
+      "best_valid_geomean_speedup": 0.7189803492663444
+    },
+    "gva_reuse": {
+      "variant_count": 1,
+      "valid_count": 1,
+      "best_valid_candidate": "gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1",
+      "best_valid_geomean_speedup": 0.9632154987596608
+    },
+    "vectorized_state_io": {
+      "variant_count": 1,
+      "valid_count": 0,
+      "best_valid_candidate": null,
+      "best_valid_geomean_speedup": null
+    }
+  },
+  "strategy_bias": {
+    "d10_batch_regime_specialization": {
+      "score_delta": 6.5,
+      "reason": "rows_per_block control shows different winners across batch regimes | d03_gva_reuse helps small/medium batch but regresses large batch",
+      "evidence": "{\"1\": \"16\", \"8\": \"4\", \"32\": \"4\"} | gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1"
+    },
+    "d11_register_pressure_control": {
+      "score_delta": 1.0,
+      "reason": "rows_per_block control suggests launch/register tuning remains active",
+      "evidence": "best rows_per_block candidate=gdn_decode_cuda_warp4"
+    },
+    "d03_gva_reuse": {
+      "score_delta": -0.8,
+      "reason": "microbench best candidate is still below baseline geomean",
+      "evidence": "gdn_decode_codex_20260424_211025_d03_gva_reuse_pair_tile_fix1"
+    },
+    "d05_vectorized_state_rw": {
+      "score_delta": -1.2,
+      "reason": "microbench family had no correctness-passing candidate",
+      "evidence": "gdn_decode_codex_20260424_204421_d05_vectorized_state_rw_fix3"
+    }
+  },
+  "recommendations": [
+    "rows_per_block winners differ by batch; favor D10 batch-regime specialization",
+    "d03_gva_reuse shows strong batch split; favor D10 over standalone rollout",
+    "d05_vectorized_state_rw family failed correctness in microbench"
+  ]
+}

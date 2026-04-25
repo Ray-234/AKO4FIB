@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-04-24T16:46:46.290036",
+  "workspace": "/root/mlsys_flashinfer_challenge",
+  "task": null,
+  "baseline_solution": "gdn_decode_codex_20260424_104355_warp4_fma_launchbounds",
+  "candidate_solution": null,
+  "candidate_json": "/root/mlsys_flashinfer_challenge/ako4all_v2_framework/reports/real_4090_runs/continue_gdn_decode_timeout_guard_20260424_163803/avo_scheduler_gdn_decode_qk4_v8_d128_k_last_20260424_163803/worker_sessions/variation_worker_gdn_decode_qk4_v8_d128_k_last_20260424_163803/attempt_002/search_iteration_gdn_decode_qk4_v8_d128_k_last_fma_launchbounds_20260424_164130/candidate_solution.json",
+  "compile_ok": false,
+  "correctness_ok": false,
+  "latency_by_batch": {
+    "1": {
+      "baseline_ms": null,
+      "candidate_ms": null
+    }
+  },
+  "speedup_by_batch": {
+    "1": null
+  },
+  "geomean_speedup": null,
+  "max_output_abs": null,
+  "max_state_abs": null,
+  "decision": "reject",
+  "reason": "benchmark script failed before producing metrics",
+  "error": "No module named 'torch'",
+  "compile_records": {},
+  "rows": [],
+  "correctness_thresholds": {
+    "output_abs_tol": 0.0005,
+    "state_abs_tol": 0.0001
+  }
+}

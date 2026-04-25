@@ -1,0 +1,5 @@
+==PROF== Connected to process 261264 (/usr/bin/python3.10)
+==PROF== Received signal
+==PROF== Trying to shutdown target application
+==WARNING== No kernels were profiled.
+==WARNING== Profiling kernels launched by child processes requires the --target-processes all option.
